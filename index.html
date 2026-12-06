@@ -333,11 +333,12 @@ $("#bBack").onclick=()=>go(Q.step-1);
 $("#bRestart").onclick=()=>ask("تمسح التسعيرة الحالية وتبدأ من البداية؟",()=>{Q=blankQ();go(0);toast("بدأنا تسعيرة جديدة")});
 $("#bNext").onclick=()=>{if(!canNext())return;
  if(Q.step===4)Q.pax.forEach(p=>{const a=p.dob?ageAt(p.dob,Q.date):null;if(a!=null&&!p._catSet)p.cat=catFor(a);fillPrice(p,!p._manual)});
- if(Q.step===5&&!ROOMS.some(([k])=>Q.rooms[k]))autoRooms();
+ if(Q.step===5){if(!ROOMS.some(([k])=>Q.rooms[k]))autoRooms();if(!num(Q.single))syncSingle()}
  if(Q.step===6){if(Q.rooms.single&&!num(Q.single)&&singleDiff())Q.single=singleDiff()*Q.rooms.single}
  go(Q.step+1)};
 $("#dots").onclick=e=>{const g=e.target.dataset.go;if(g!=null&&+g<Q.step)go(+g)};
 function fillPrice(p,force){if(force||p.price===""||p.price==null){const v=priceFor(p.cat);if(v!==""||force)p.price=v;p._manual=false}if(Q.mode==="office"&&(force||!p.comm))p.comm=commFor(p.cat)}
+function syncSingle(){const s=singleDiff();if(!Q.rooms.single){Q.single="";return}if(s)Q.single=s*Q.rooms.single}
 function autoRooms(){const b=bedInfo();let n=b.need;const r={single:0,dbl:0,twin:0,tri:0};
  if(n===1)r.single=1;else{if(n%2===1){r.tri=1;n-=3}r.dbl=Math.max(0,n/2)}Q.rooms=r}
 
@@ -356,8 +357,8 @@ $("#app").addEventListener("click",e=>{if(e.target.id==="bOut"){e.preventDefault
  if(d.edit!=null){Q.pax[+d.edit]._edit=!Q.pax[+d.edit]._edit;render();return}
  if(d.done!=null){Q.pax[+d.done]._edit=false;render();return}
  if(t.id==="bSavePrices"){savePrices();return}
- if(d.rm){Q.rooms[d.rm]=Math.max(0,(Q.rooms[d.rm]||0)+ +d.d);if(d.rm==="single"&&singleDiff())Q.single=singleDiff()*Q.rooms.single;render();return}
- if(t.id==="bAutoRooms"){autoRooms();render();return}
+ if(d.rm){Q.rooms[d.rm]=Math.max(0,(Q.rooms[d.rm]||0)+ +d.d);if(d.rm==="single")syncSingle();render();return}
+ if(t.id==="bAutoRooms"){autoRooms();syncSingle();render();return}
  if(d.tg){Q[d.tg]=!Q[d.tg];render();return}
  if(d.cur){if(curK()===d.cur)return;Q.cur=d.cur;Q.pax.forEach(p=>{fillPrice(p,true)});if(Q.rooms.single)Q.single=singleDiff()*Q.rooms.single;else Q.single="";["paid","disc","fine"].forEach(k=>{if(num(Q[k]))Q[k]=Math.round((d.cur==="bhd"?num(Q[k])/10:num(Q[k])*10)*100)/100});render();toast(d.cur==="bhd"?"صارت الأسعار بالدينار البحريني":"صارت الأسعار بالريال السعودي");return}
  if(d.inc){Q.inc[d.inc]=Q.inc[d.inc]?0:1;render();return}
