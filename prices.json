@@ -1,0 +1,540 @@
+{
+ "trips": [
+  {
+   "id": "evn-shirak",
+   "dest": "أرمينيا",
+   "hotel": "فندق شيراك",
+   "from": "البحرين",
+   "airline": "FlyOne",
+   "days": [
+    7
+   ],
+   "weekday": 5,
+   "comm": {},
+   "seasons": [
+    {
+     "month": "2026-12",
+     "dates": [
+      "2026-12-11",
+      "2026-12-18",
+      "2026-12-25"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2700,
+       "childBed": 2600,
+       "childNoBed": 2000,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 270,
+       "childBed": 260,
+       "childNoBed": 200,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    },
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-01",
+      "2027-01-08",
+      "2027-01-15",
+      "2027-01-22",
+      "2027-01-29"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2990,
+       "childBed": 2900,
+       "childNoBed": 2200,
+       "infant": 800,
+       "singleDiff": 900
+      },
+      "bhd": {
+       "adult": 299,
+       "childBed": 290,
+       "childNoBed": 220,
+       "infant": 80,
+       "singleDiff": 90
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "evn-anicentral",
+   "dest": "أرمينيا",
+   "hotel": "فندق آني سنترال (4 نجوم)",
+   "from": "البحرين",
+   "airline": "FlyOne",
+   "days": [
+    7
+   ],
+   "weekday": 5,
+   "comm": {},
+   "seasons": [
+    {
+     "month": "2026-12",
+     "dates": [
+      "2026-12-11",
+      "2026-12-18",
+      "2026-12-25"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2990,
+       "childBed": 2900,
+       "childNoBed": 2200,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 299,
+       "childBed": 290,
+       "childNoBed": 220,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    },
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-01",
+      "2027-01-08",
+      "2027-01-15",
+      "2027-01-22",
+      "2027-01-29"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 3200,
+       "childBed": 3100,
+       "childNoBed": 2500,
+       "infant": 800,
+       "singleDiff": 900
+      },
+      "bhd": {
+       "adult": 320,
+       "childBed": 310,
+       "childNoBed": 250,
+       "infant": 80,
+       "singleDiff": 90
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "evn-anigrand",
+   "dest": "أرمينيا",
+   "hotel": "فندق آني قراند (5 نجوم)",
+   "from": "البحرين",
+   "airline": "FlyOne",
+   "days": [
+    7
+   ],
+   "weekday": 5,
+   "comm": {},
+   "seasons": [
+    {
+     "month": "2026-12",
+     "dates": [
+      "2026-12-11",
+      "2026-12-18",
+      "2026-12-25"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 3200,
+       "childBed": 3100,
+       "childNoBed": 2500,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 320,
+       "childBed": 310,
+       "childNoBed": 250,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    },
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-01",
+      "2027-01-08",
+      "2027-01-15",
+      "2027-01-22",
+      "2027-01-29"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 3500,
+       "childBed": 3400,
+       "childNoBed": 2800,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 350,
+       "childBed": 340,
+       "childNoBed": 280,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tzx-aselia",
+   "dest": "طرابزون",
+   "hotel": "فندق اسيليا",
+   "from": "البحرين",
+   "airline": "Pegasus",
+   "days": [
+    7
+   ],
+   "weekday": 5,
+   "comm": {},
+   "seasons": [
+    {
+     "month": "2026-12",
+     "dates": [
+      "2026-12-11",
+      "2026-12-18",
+      "2026-12-25"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2200,
+       "childBed": 2100,
+       "childNoBed": 1700,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 220,
+       "childBed": 210,
+       "childNoBed": 170,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    },
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-01",
+      "2027-01-08",
+      "2027-01-15",
+      "2027-01-22",
+      "2027-01-29"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2600,
+       "childBed": 2500,
+       "childNoBed": 1900,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 260,
+       "childBed": 250,
+       "childNoBed": 190,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tzx-oxseya-dmm",
+   "dest": "طرابزون",
+   "hotel": "فندق أوكسيا",
+   "from": "الدمام",
+   "airline": "AJet",
+   "days": [
+    7
+   ],
+   "comm": {},
+   "seasons": [
+    {
+     "month": "2026-12",
+     "dates": [
+      "2026-12-11",
+      "2026-12-18",
+      "2026-12-25"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 1890,
+       "childBed": 1800,
+       "childNoBed": 1500,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 189,
+       "childBed": 180,
+       "childNoBed": 150,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    }
+   ],
+   "weekday": 5
+  },
+  {
+   "id": "tzx-gen",
+   "dest": "طرابزون",
+   "hotel": "",
+   "from": "",
+   "airline": "",
+   "days": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "comm": {},
+   "seasons": []
+  },
+  {
+   "id": "ist-dora",
+   "dest": "إسطنبول",
+   "hotel": "فندق دورا (4 نجوم)",
+   "from": "البحرين",
+   "airline": "AJet",
+   "days": [
+    7
+   ],
+   "weekday": 6,
+   "comm": {},
+   "seasons": [
+    {
+     "month": "2026-12",
+     "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-26"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2350,
+       "childBed": 2280,
+       "childNoBed": 1700,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 235,
+       "childBed": 228,
+       "childNoBed": 170,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    },
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-02",
+      "2027-01-09",
+      "2027-01-16",
+      "2027-01-23"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2600,
+       "childBed": 2500,
+       "childNoBed": 2000,
+       "infant": 900,
+       "singleDiff": 900
+      },
+      "bhd": {
+       "adult": 260,
+       "childBed": 250,
+       "childNoBed": 200,
+       "infant": 90,
+       "singleDiff": 90
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ist-tzx",
+   "dest": "إسطنبول - طرابزون",
+   "hotel": "دورا (3 ليالي) + أوكسيا (4 ليالي)",
+   "from": "البحرين",
+   "airline": "AJet",
+   "days": [
+    8
+   ],
+   "weekday": 6,
+   "comm": {},
+   "seasons": [
+    {
+     "month": "2026-12",
+     "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-26"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2990,
+       "childBed": 2900,
+       "childNoBed": 2200,
+       "infant": 1000,
+       "singleDiff": 900
+      },
+      "bhd": {
+       "adult": 299,
+       "childBed": 290,
+       "childNoBed": 220,
+       "infant": 100,
+       "singleDiff": 90
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tzx-ist",
+   "dest": "طرابزون - إسطنبول",
+   "hotel": "أوكسيا (4 ليالي) + دورا (3 ليالي)",
+   "from": "البحرين",
+   "airline": "AJet",
+   "days": [
+    8
+   ],
+   "comm": {},
+   "seasons": [
+    {
+     "month": "2026-12",
+     "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-26"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2990,
+       "childBed": 2900,
+       "childNoBed": 2200,
+       "infant": 1000,
+       "singleDiff": 900
+      },
+      "bhd": {
+       "adult": 299,
+       "childBed": 290,
+       "childNoBed": 220,
+       "infant": 100,
+       "singleDiff": 90
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "evn-ist",
+   "dest": "أرمينيا - إسطنبول",
+   "hotel": "شيراك (3 ليالي) + دورا (3 ليالي)",
+   "from": "البحرين",
+   "airline": "FlyOne · AJet",
+   "days": [
+    8
+   ],
+   "weekday": 5,
+   "comm": {},
+   "seasons": [
+    {
+     "month": "2026-12",
+     "dates": [
+      "2026-12-11",
+      "2026-12-18",
+      "2026-12-25"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 3200,
+       "childBed": 3100,
+       "childNoBed": 2500,
+       "infant": 1000,
+       "singleDiff": 900
+      },
+      "bhd": {
+       "adult": 320,
+       "childBed": 310,
+       "childNoBed": 250,
+       "infant": 100,
+       "singleDiff": 90
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ist-evn",
+   "dest": "إسطنبول - أرمينيا",
+   "hotel": "دورا (3 ليالي) + شيراك (3 ليالي)",
+   "from": "البحرين",
+   "airline": "AJet · FlyOne",
+   "days": [
+    7
+   ],
+   "weekday": 6,
+   "comm": {},
+   "seasons": [
+    {
+     "month": "2026-12",
+     "dates": [
+      "2026-12-12",
+      "2026-12-19",
+      "2026-12-26"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 3200,
+       "childBed": 3100,
+       "childNoBed": 2500,
+       "infant": 1000,
+       "singleDiff": 900
+      },
+      "bhd": {
+       "adult": 320,
+       "childBed": 310,
+       "childNoBed": 250,
+       "infant": 100,
+       "singleDiff": 90
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tzx-uzn",
+   "dest": "طرابزون - أوزنجول",
+   "hotel": "",
+   "from": "",
+   "airline": "",
+   "days": [
+    8
+   ],
+   "comm": {},
+   "seasons": []
+  }
+ ]
+}
