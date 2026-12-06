@@ -106,6 +106,8 @@ details>summary{cursor:pointer;color:light-dark(#0b5394,#9cc8f2);font-weight:800
 #gate .err{color:#b3261e;font-size:14px;min-height:20px;margin-bottom:6px}
 .qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .qrow:last-child{border:0}.qrow b{font-size:16px}.qrow .m{color:var(--mut);font-size:13px}.qrow .p{font-weight:800;color:light-dark(#0b5394,#9cc8f2);text-align:left;white-space:nowrap}
+.opt.hotopt{background:#fdecea;border:2px solid #d93025;color:#7a1410}.opt.hotopt b{color:#b3261e}.opt.hotopt small{color:#9b2c23}
+.opt.hotopt.sel,.opt.hotopt:hover{background:#fbd9d5}
 </style>
 <div id="gate"><div class="box"><img id="gLogo" alt="البيان"><h2 id="gT">أدخل الرقم السري</h2>
  <input id="gPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••">
@@ -202,12 +204,15 @@ const V=[];
 V[0]=()=>`<h2>وش نوع التسعيرة؟</h2><p class="sub">اختر وحدة عشان نبدأ.${AUTH?` · أهلاً ${esc(AUTH.name)} — <a href="#" id="bOut" style="color:inherit">تسجيل خروج</a>`:""}</p><div class="big">${Object.entries(MODES).map(([k,m])=>
  `<button class="opt ${Q.mode===k?"sel":""}" data-mode="${k}"><span class="ic">${m.ic}</span><span><b>${m.t}</b><small>${m.s}</small></span></button>`).join("")}</div>
  ${dbOk?"":`<div class="msg warn">ما قدرت أحمّل الأسعار من الموقع — تأكد من الإنترنت.</div>`}`;
-V[1]=()=>{const dests=[...new Set(CATALOG.trips.map(t=>t.dest))];
+function hotTrips(){const td=todayStr();return CATALOG.trips.filter(t=>t.hot&&(t.seasons||[]).some(s=>(s.dates||[]).some(x=>x>=td)))}
+function isHot(){const o=opt();return !!(o&&o.hot)}
+V[1]=()=>{const dests=[...new Set(CATALOG.trips.filter(t=>!t.hot).map(t=>t.dest))];const hot=hotTrips();
  return `<h2>اختر الوجهة</h2><p class="sub">الوجهات المسجلة عندنا، أو اكتب وجهة ثانية.</p>
+ ${hot.length?`<div class="big" style="margin-bottom:12px">${hot.map(h=>{const fp=fromPrice(h);const ds=(h.seasons||[]).flatMap(s=>s.dates||[]).filter(x=>x>=todayStr()).sort();return `<button class="opt hotopt" data-hot="${esc(h.id)}"><span class="ic">🔥</span><span><b>${esc(h.title||("آخر المقاعد — "+h.dest))}</b><small>${esc(h.dest)}${h.hotel?" · "+esc(h.hotel):""}${ds.length?" · "+ds.map(arD).join("، "):""}${fp?" · البالغ "+fmt(fp)+" "+CUR():""}${h.note?" · "+esc(h.note):""}</small></span></button>`}).join("")}</div>`:""}
  <div class="big">${dests.map(d=>{const n=CATALOG.trips.filter(t=>t.dest===d);const days=[...new Set(n.flatMap(t=>t.days||[]))].sort((a,b)=>a-b);
   return `<button class="opt ${Q.dest===d?"sel":""}" data-dest="${esc(d)}"><span class="ic">✈️</span><span><b>${esc(d)}</b><small>${days.length?days.join("، ")+" أيام":""}${n.some(t=>fromPrice(t))?" · فيها أسعار":""}</small></span></button>`}).join("")||`<div class="msg warn">ما فيه وجهات محفوظة لين الحين.</div>`}</div>
  <div class="card" style="margin-top:14px"><label class="f">وجهة أخرى<div class="row"><input id="newDest" placeholder="مثال: أذربيجان" style="flex:1"><button class="btn pri" id="addDest">اختيار</button></div></label></div>`};
-V[2]=()=>{const list=CATALOG.trips.filter(t=>t.dest===Q.dest);const custom=!Q.optId;
+V[2]=()=>{const list=CATALOG.trips.filter(t=>t.dest===Q.dest&&(!t.hot||t.id===Q.optId));const custom=!Q.optId;
  return `<h2>${esc(Q.dest)}: أي باقة؟</h2><p class="sub">اختر الفندق والمدة، والأيام تنعبى بروحها. أو اختر «أخرى» واكتب عدد الأيام.</p>
  <div class="big">${list.map(t=>{const fp=fromPrice(t);return `<button class="opt ${Q.optId===t.id?"sel":""}" data-opt="${esc(t.id)}"><span class="ic">🏨</span><span><b>${esc(t.hotel||"بدون فندق محدد")}</b><small>${(t.days||[]).join(" أو ")} أيام${t.from?" · من "+esc(t.from):""}${t.airline?" · "+esc(t.airline):""}${fp?" · البالغ من "+fmt(fp)+" "+CUR():" · بدون أسعار"}</small></span></button>`}).join("")}
  <button class="opt ${custom&&Q.step>=2&&Q.days?"sel":""}" data-opt=""><span class="ic">✍️</span><span><b>أخرى</b><small>أكتب الفندق وعدد الأيام بنفسي</small></span></button></div>
@@ -275,7 +280,7 @@ V[7]=()=>{const c=calc(),off=Q.mode==="office",C=CUR();
   <label class="f">غرامة / إضافات<input data-q="fine" type="number" inputmode="decimal" value="${esc(Q.fine)}"></label>
   <label class="f">فرق الغرفة المفردة<input data-q="single" type="number" inputmode="decimal" value="${esc(Q.single)}"></label>
   <label class="f">رقم التسعيرة<input data-q="qno" value="${esc(Q.qno)}"></label></div>
-  <div class="chips" style="margin-top:12px"><button class="chip ${Q.offer?"on":""}" data-tg="offer">🏷️ عرض (تخفيضات)</button><button class="chip ${Q.showDays?"on":""}" data-tg="showDays">🗓️ جدول الأيام</button></div>
+  <div class="chips" style="margin-top:12px"><button class="chip ${Q.offer||isHot()?"on":""}" data-tg="offer">🏷️ عرض (تخفيضات)${isHot()?" 🔒":""}</button><button class="chip ${Q.showDays?"on":""}" data-tg="showDays">🗓️ جدول الأيام</button></div>
   <p class="sub" style="margin:12px 0 6px">الرحلة تشمل:</p>
   <div class="chips">${INCS.map(([k,l])=>`<button class="chip ${Q.inc[k]?"on":""}" data-inc="${k}">${l}</button>`).join("")}</div></div>
  <details class="card"><summary>📌 الشروط والتنبيه</summary>
@@ -346,8 +351,9 @@ function autoRooms(){const b=bedInfo();let n=b.need;const r={single:0,dbl:0,twin
 $("#app").addEventListener("click",e=>{if(e.target.id==="bOut"){e.preventDefault();try{localStorage.removeItem("albayan_auth")}catch(_){}AUTH=null;render();return}const qr=e.target.closest("[data-qi]");if(qr&&ADM.rows){const r=ADM.rows[+qr.dataset.qi];try{const q=typeof r.q==="string"?JSON.parse(r.q):r.q;if(q&&q.mode){Q=q;Q.step=7;render();scrollTo({top:0});toast("فتحت تسعيرة "+(r.emp||""))}}catch(err){toast("ما قدرت أفتحها")}return}
  const t=e.target.closest("button");if(!t)return;const d=t.dataset;
  if(d.mode){if(Q.mode&&Q.mode!==d.mode)Q.pax.forEach(p=>{p.price="";p.comm=""});Q.mode=d.mode;Q.cur="";go(1);return}
- if(d.dest!=null){if(Q.dest!==d.dest){Q.optId="";Q.days="";Q.hotel="";Q.from=""}Q.dest=d.dest;const l=CATALOG.trips.filter(x=>x.dest===Q.dest);if(l.length===1)pickOpt(l[0].id);go(2);return}
+ if(d.dest!=null){if(Q.dest!==d.dest){Q.optId="";Q.days="";Q.hotel="";Q.from=""}Q.dest=d.dest;const l=CATALOG.trips.filter(x=>x.dest===Q.dest&&!x.hot);if(l.length===1)pickOpt(l[0].id);go(2);return}
  if(t.id==="addDest"){const v=$("#newDest").value.trim();if(!v){toast("اكتب اسم الوجهة");return}Q.dest=v;Q.optId="";Q.days="";Q.hotel="";Q.from="";go(2);return}
+ if(d.hot!=null){const h=CATALOG.trips.find(x=>x.id===d.hot);if(h){Q.dest=h.dest;pickOpt(h.id);Q.offer=true;const ds=tripDates();if(ds.length===1){Q.date=ds[0];go(4)}else go(3)}return}
  if(d.opt!=null){pickOpt(d.opt);render();return}
  if(d.days){Q.days=+d.days;render();return}
  if(d.date){Q.date=d.date;render();return}
@@ -359,7 +365,7 @@ $("#app").addEventListener("click",e=>{if(e.target.id==="bOut"){e.preventDefault
  if(t.id==="bSavePrices"){savePrices();return}
  if(d.rm){Q.rooms[d.rm]=Math.max(0,(Q.rooms[d.rm]||0)+ +d.d);if(d.rm==="single")syncSingle();render();return}
  if(t.id==="bAutoRooms"){autoRooms();syncSingle();render();return}
- if(d.tg){Q[d.tg]=!Q[d.tg];render();return}
+ if(d.tg){if(d.tg==="offer"&&isHot()){Q.offer=true;toast("عرض آخر المقاعد — التخفيض إلزامي");render();return}Q[d.tg]=!Q[d.tg];render();return}
  if(d.cur){if(curK()===d.cur)return;Q.cur=d.cur;Q.pax.forEach(p=>{fillPrice(p,true)});if(Q.rooms.single)Q.single=singleDiff()*Q.rooms.single;else Q.single="";["paid","disc","fine"].forEach(k=>{if(num(Q[k]))Q[k]=Math.round((d.cur==="bhd"?num(Q[k])/10:num(Q[k])*10)*100)/100});render();toast(d.cur==="bhd"?"صارت الأسعار بالدينار البحريني":"صارت الأسعار بالريال السعودي");return}
  if(d.inc){Q.inc[d.inc]=Q.inc[d.inc]?0:1;render();return}
  if(t.id==="bCopy"){copyImg(t);return}
@@ -370,7 +376,7 @@ $("#app").addEventListener("click",e=>{if(e.target.id==="bOut"){e.preventDefault
  if(t.id==="bResetTerms"){ask("ترجع الشروط والتنبيه للأصل؟",()=>{if(SETTINGS.terms)delete SETTINGS.terms[Q.mode];delete SETTINGS.alert;saveSettings();render()});return}
  if(t.id==="bNew"){ask("تمسح التسعيرة الحالية وتبدأ من البداية؟",()=>{Q=blankQ();go(0)});return}
 });
-function pickOpt(id){Q.optId=id;const o=opt();if(o){Q.hotel=o.hotel||"";Q.from=o.from||"";if(o.days&&o.days.length)Q.days=o.days.includes(num(Q.days))?num(Q.days):o.days[0]}}
+function pickOpt(id){Q.optId=id;const o=opt();if(o&&o.hot)Q.offer=true;if(o){Q.hotel=o.hotel||"";Q.from=o.from||"";if(o.days&&o.days.length)Q.days=o.days.includes(num(Q.days))?num(Q.days):o.days[0]}}
 $("#app").addEventListener("input",e=>{const t=e.target;if(t.id==="admF"){ADM.f=t.value;const pos=t.selectionStart;render();const n=$("#admF");n.focus();n.setSelectionRange(pos,pos);return}
  if(t.id==="fDays"){Q.days=t.value;if(Q.optId&&opt()&&!(opt().days||[]).includes(num(t.value)))Q.optId=Q.optId;}
  else if(t.id==="fHotel")Q.hotel=t.value;else if(t.id==="fFrom")Q.from=t.value;
@@ -475,7 +481,7 @@ function layout(ctx,draw){
   tx(ctx,`${Q.qno}  ·  ${arD(todayStr())}`,P,y+102,{s:20,c:GRAY,a:"left"});
 }
  y+=118;if(draw){ctx.fillStyle=BLUE;ctx.fillRect(P,y,W-2*P,5)}y+=24;
- if(Q.offer){if(draw){rr(ctx,P,y,W-2*P,50,12,"#fdecea");ctx.fillStyle="#b3261e";ctx.fillRect(W-P-8,y,8,50);tx(ctx,"🏷️ عرض (تخفيضات) — السعر المذكور سعر العرض",R-24,y+34,{s:23,w:800,c:"#b3261e"})}y+=66}
+ if(Q.offer||isHot()){if(draw){rr(ctx,P,y,W-2*P,50,12,"#fdecea");ctx.fillStyle="#b3261e";ctx.fillRect(W-P-8,y,8,50);tx(ctx,"🏷️ عرض (تخفيضات) — السعر المذكور سعر العرض",R-24,y+34,{s:23,w:800,c:"#b3261e"})}y+=66}
  if(Q.client){if(draw)tx(ctx,`${off?"المكتب":"العميل"}: ${Q.client}`,R,y+28,{s:24,w:800});y+=46}
  // info boxes
  const boxes=[["الوجهة",Q.dest||"—"],["الذهاب · "+wd(Q.date),arD(Q.date)],["الرجوع · "+wd(retDate()),arD(retDate())],["المدة",`${Q.days} أيام`],
