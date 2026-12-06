@@ -32,7 +32,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.6 Taj,-apple
 .dots i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.25);cursor:pointer}
 .dots i.done{background:rgba(255,255,255,.65)}.dots i.cur{background:#fff}
 </style>
-<header class="top"><div class="r"><h1 id="ttl">تسعيرة الركاب</h1><span class="mode" id="modeTag" hidden></span><button class="mode" id="bRestart" style="border:0;cursor:pointer;font:inherit;font-size:13px;color:#fff">🔄 من جديد</button></div><div class="dots" id="dots"></div></header>
+<header class="top"><div class="r"><h1 id="ttl">تسعيرة الركاب</h1><span class="mode" id="modeTag" hidden></span><button class="mode" id="bAdmin" hidden style="border:0;cursor:pointer;font:inherit;font-size:13px;color:#fff">📋 التسعيرات</button><button class="mode" id="bRestart" style="border:0;cursor:pointer;font:inherit;font-size:13px;color:#fff">🔄 من جديد</button></div><div class="dots" id="dots"></div></header>
 
 <style>
 main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 120px}
@@ -95,6 +95,22 @@ details>summary{cursor:pointer;color:light-dark(#0b5394,#9cc8f2);font-weight:800
 #toast{position:fixed;bottom:86px;left:50%;transform:translate(-50%,160px);background:#18232e;color:#fff;padding:11px 18px;border-radius:12px;font-size:15px;transition:.25s;z-index:99;max-width:90vw;text-align:center}
 #toast.show{transform:translate(-50%,0)}
 </style>
+<style>
+#gate{position:fixed;inset:0;z-index:80;background:linear-gradient(160deg,#0b5394,#083d6e);display:none;align-items:center;justify-content:center;padding:20px}
+#gate.show{display:flex}
+#gate .box{background:#fff;color:#18232e;border-radius:20px;padding:24px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#gate img{height:64px;margin-bottom:8px}
+#gate h2{font-size:21px;margin:4px 0 14px}
+#gate input{text-align:center;font-size:22px;letter-spacing:6px;margin-bottom:12px;background:#fff;color:#18232e}
+#gate input.nm{letter-spacing:0;font-size:17px}
+#gate .err{color:#b3261e;font-size:14px;min-height:20px;margin-bottom:6px}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.qrow:last-child{border:0}.qrow b{font-size:16px}.qrow .m{color:var(--mut);font-size:13px}.qrow .p{font-weight:800;color:light-dark(#0b5394,#9cc8f2);text-align:left;white-space:nowrap}
+</style>
+<div id="gate"><div class="box"><img id="gLogo" alt="البيان"><h2 id="gT">أدخل الرقم السري</h2>
+ <input id="gPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••">
+ <input id="gName" class="nm" placeholder="اسمك" hidden>
+ <div class="err" id="gErr"></div><button class="btn pri" id="gGo" style="width:100%">دخول</button></div></div>
 <main id="app"><p class="sub">جاري التحميل…</p></main>
 <nav class="nav" id="nav"><div class="r"><button class="btn back" id="bBack">→ رجوع</button><button class="btn pri" id="bNext">التالي ←</button></div></nav>
 
@@ -183,7 +199,7 @@ function roomsText(){return ROOMS.filter(([k])=>Q.rooms[k]).map(([k,l])=>`${Q.ro
 
 /* ---------- views ---------- */
 const V=[];
-V[0]=()=>`<h2>وش نوع التسعيرة؟</h2><p class="sub">اختر وحدة عشان نبدأ.</p><div class="big">${Object.entries(MODES).map(([k,m])=>
+V[0]=()=>`<h2>وش نوع التسعيرة؟</h2><p class="sub">اختر وحدة عشان نبدأ.${AUTH?` · أهلاً ${esc(AUTH.name)} — <a href="#" id="bOut" style="color:inherit">تسجيل خروج</a>`:""}</p><div class="big">${Object.entries(MODES).map(([k,m])=>
  `<button class="opt ${Q.mode===k?"sel":""}" data-mode="${k}"><span class="ic">${m.ic}</span><span><b>${m.t}</b><small>${m.s}</small></span></button>`).join("")}</div>
  ${dbOk?"":`<div class="msg warn">ما قدرت أحمّل الأسعار من الموقع — تأكد من الإنترنت.</div>`}`;
 V[1]=()=>{const dests=[...new Set(CATALOG.trips.map(t=>t.dest))];
@@ -216,7 +232,7 @@ V[3]=()=>{const ds=tripDates(),o=opt();const manual=Q.date&&!ds.includes(Q.date)
  ${Q.date&&o&&priceFor("adult")===""?`<div class="msg warn">ما فيه أسعار محفوظة لهالشهر — بتكتبها في خطوة التأكيد.</div>`:""}
  ${manual&&o&&o.weekday!=null&&o.weekday!==""&&wd(Q.date)!==WD[+o.weekday]?`<div class="msg warn">انتبه: هالرحلة عادةً يوم ${WD[+o.weekday]}، والتاريخ اللي اخترته ${wd(Q.date)}.</div>`:""}</div>`};
 V[4]=()=>`<h2>المسافرين</h2><p class="sub">أضف كل مسافر: الاسم الأول واسم العائلة وتاريخ الميلاد، والفئة والسعر ينحسبون بروحهم.</p>
- <div class="row" style="margin-bottom:12px">${SAMPLE?`<button class="btn pri" id="bPP">📷 ارفق صور الجوازات</button>`:""}<button class="btn" id="bMan">✍️ إضافة يدوي</button></div>
+ <div class="row" style="margin-bottom:12px"><button class="btn pri" id="bPP">📷 ارفق صور الجوازات</button><button class="btn" id="bMan">✍️ إضافة يدوي</button></div>
  
  <div id="ppStatus"></div>
  <div class="card">${Q.pax.length?Q.pax.map((p,i)=>paxRow(p,i)).join(""):`<p class="sub" style="margin:0">ما فيه مسافرين لين الحين.</p>`}</div>`;
@@ -273,11 +289,39 @@ function canNext(){switch(Q.step){
  case 4:return Q.pax.length>0;case 5:return Q.pax.every(p=>p.price!==""&&p.price!=null);
  case 6:{const b=bedInfo();return b.need>0?b.have>=b.need:true}default:return false}}
 
+const API="https://script.google.com/macros/s/AKfycbxUtuhtdYHISA2eVXANDRqj6A-S5HvAItc_cJaRLFOqq5H-GRAtKIoAOD76DkT73M4D_A/exec";
+let AUTH=null;try{AUTH=JSON.parse(localStorage.getItem("albayan_auth"))}catch(e){}
+const toEn=s=>String(s||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
+function showGate(){$("#gLogo").src=LOGO1;$("#gate").classList.add("show");$("#gPin").hidden=false;$("#gName").hidden=true;$("#gT").textContent="أدخل الرقم السري";$("#gPin").value="";$("#gErr").textContent="";setTimeout(()=>$("#gPin").focus(),50)}
+let gStage=0,gRole="";
+$("#gGo").onclick=()=>{
+ if(gStage===0){const p=toEn($("#gPin").value);if(p==="1234"||p==="3591"){gRole=p==="3591"?"admin":"emp";gStage=1;$("#gPin").hidden=true;$("#gName").hidden=false;$("#gT").textContent=gRole==="admin"?"أهلاً — اكتب اسمك":"اكتب اسمك";$("#gName").value=(AUTH&&AUTH.name)||"";$("#gErr").textContent="";setTimeout(()=>$("#gName").focus(),50)}else{$("#gErr").textContent="الرقم السري غلط"}return}
+ const n=$("#gName").value.trim();if(!n){$("#gErr").textContent="اكتب اسمك";return}
+ AUTH={role:gRole,name:n,pin:gRole==="admin"?"3591":"1234"};try{localStorage.setItem("albayan_auth",JSON.stringify(AUTH))}catch(e){}
+ gStage=0;$("#gate").classList.remove("show");render()};
+["gPin","gName"].forEach(id=>$("#"+id).addEventListener("keydown",e=>{if(e.key==="Enter")$("#gGo").click()}));
+$("#bAdmin").onclick=()=>{Q._prev=Q.step===8?Q._prev:Q.step;Q.step=8;render();loadAdmin()};
+function logQuote(){if(!API||API.startsWith("/*")||!AUTH)return;const c=calc();
+ const body={pin:AUTH.pin,emp:AUTH.name,qno:Q.qno,mode:MODES[Q.mode]?MODES[Q.mode].t:"",cur:CUR(),dest:Q.dest,hotel:Q.hotel,date:Q.date,days:Q.days,count:Q.pax.length,names:Q.pax.map(p=>shortName(p.name)).join("، "),total:c.total,remain:c.remain,client:Q.client,q:Object.assign({},Q,{_prev:undefined})};
+ try{fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).catch(()=>{})}catch(e){}}
+let ADM={rows:null,err:"",f:""};
+async function loadAdmin(){ADM.rows=null;ADM.err="";render();
+ try{const r=await fetch(API+"?pin=3591&t="+Date.now());const d=await r.json();if(!d.ok)throw 0;ADM.rows=d.rows||[]}catch(e){ADM.err="ما قدرت أجيب التسعيرات — تأكد من الإنترنت"}if(Q.step===8)render()}
+V[8]=()=>{const f=ADM.f.trim();const rows=(ADM.rows||[]).filter(r=>!f||[r.emp,r.dest,r.names,r.client,r.qno].join(" ").includes(f));
+ const dt=s=>{const d=new Date(s);return isNaN(d)?"":`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
+ return `<h2>كل التسعيرات</h2><p class="sub">${ADM.rows?rows.length+" تسعيرة":""} — اضغط على أي وحدة تفتحها.</p>
+ <div class="row" style="margin-bottom:10px"><input id="admF" placeholder="بحث: موظف، وجهة، اسم مسافر…" value="${esc(ADM.f)}" style="flex:1"><button class="btn" id="admR">🔄 تحديث</button></div>
+ ${ADM.err?`<div class="msg bad">${esc(ADM.err)}</div>`:ADM.rows?"":`<div class="msg ok"><span class="spin"></span> جاري التحميل…</div>`}
+ <div class="card">${rows.map((r,i)=>`<div class="qrow" data-qi="${(ADM.rows||[]).indexOf(r)}"><div><b>${esc(r.dest)} · ${esc(String(r.count))} ${+r.count===1?"مسافر":"مسافرين"}</b><div class="m">${esc(r.names||"")}</div><div class="m">👤 ${esc(r.emp)} · ${dt(r.t)} · ${esc(r.mode)}${r.client?" · العميل: "+esc(r.client):""}</div></div><div class="p">${fmt(num(r.total))} ${esc(r.cur)}</div></div>`).join("")||(ADM.rows?`<p class="sub" style="margin:0">ما فيه تسعيرات لين الحين.</p>`:"")}</div>
+ <button class="btn ghost" id="admBack" style="width:100%">→ رجوع للتسعيرة</button>`};
 function render(){
+ if(!AUTH){showGate()}
+ $("#bAdmin").hidden=!(AUTH&&AUTH.role==="admin");
  $("#app").innerHTML=V[Q.step]();
  $("#modeTag").hidden=!Q.mode;$("#modeTag").textContent=Q.mode?(Q.mode==="office"?"مكاتب":"أفراد")+" · "+(curK()==="bhd"?"دينار":"ريال"):"";
  $("#dots").innerHTML=STEPS.map((s,i)=>`<i title="${s}" data-go="${i}" class="${i<Q.step?"done":i===Q.step?"cur":""}"></i>`).join("");
- $("#ttl").textContent=Q.step?`${Q.step+1}/${STEPS.length} · ${STEPS[Q.step]}`:"تسعيرة الركاب";
+ $("#ttl").textContent=Q.step===8?"كل التسعيرات":Q.step?`${Q.step+1}/${STEPS.length} · ${STEPS[Q.step]}`:"تسعيرة الركاب";
+ $("#nav").style.display=Q.step===8?"none":"";
  $("#bBack").style.visibility=Q.step?"visible":"hidden";
  $("#bNext").style.display=Q.step===7?"none":"";$("#bNext").disabled=!canNext();
  $("#bNext").textContent=Q.step===6?"اعرض التسعيرة ←":"التالي ←";
@@ -298,7 +342,8 @@ function autoRooms(){const b=bedInfo();let n=b.need;const r={single:0,dbl:0,twin
  if(n===1)r.single=1;else{if(n%2===1){r.tri=1;n-=3}r.dbl=Math.max(0,n/2)}Q.rooms=r}
 
 /* ---------- events ---------- */
-$("#app").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+$("#app").addEventListener("click",e=>{if(e.target.id==="bOut"){e.preventDefault();try{localStorage.removeItem("albayan_auth")}catch(_){}AUTH=null;render();return}const qr=e.target.closest("[data-qi]");if(qr&&ADM.rows){const r=ADM.rows[+qr.dataset.qi];try{const q=typeof r.q==="string"?JSON.parse(r.q):r.q;if(q&&q.mode){Q=q;Q.step=7;render();scrollTo({top:0});toast("فتحت تسعيرة "+(r.emp||""))}}catch(err){toast("ما قدرت أفتحها")}return}
+ const t=e.target.closest("button");if(!t)return;const d=t.dataset;
  if(d.mode){if(Q.mode&&Q.mode!==d.mode)Q.pax.forEach(p=>{p.price="";p.comm=""});Q.mode=d.mode;Q.cur="";go(1);return}
  if(d.dest!=null){if(Q.dest!==d.dest){Q.optId="";Q.days="";Q.hotel="";Q.from=""}Q.dest=d.dest;const l=CATALOG.trips.filter(x=>x.dest===Q.dest);if(l.length===1)pickOpt(l[0].id);go(2);return}
  if(t.id==="addDest"){const v=$("#newDest").value.trim();if(!v){toast("اكتب اسم الوجهة");return}Q.dest=v;Q.optId="";Q.days="";Q.hotel="";Q.from="";go(2);return}
@@ -317,13 +362,15 @@ $("#app").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)
  if(d.cur){if(curK()===d.cur)return;Q.cur=d.cur;Q.pax.forEach(p=>{fillPrice(p,true)});if(Q.rooms.single)Q.single=singleDiff()*Q.rooms.single;else Q.single="";["paid","disc","fine"].forEach(k=>{if(num(Q[k]))Q[k]=Math.round((d.cur==="bhd"?num(Q[k])/10:num(Q[k])*10)*100)/100});render();toast(d.cur==="bhd"?"صارت الأسعار بالدينار البحريني":"صارت الأسعار بالريال السعودي");return}
  if(d.inc){Q.inc[d.inc]=Q.inc[d.inc]?0:1;render();return}
  if(t.id==="bCopy"){copyImg(t);return}
- if(t.id==="bSave"){makeBlob().then(saveBlob);return}
+ if(t.id==="bSave"){logQuote();makeBlob().then(saveBlob);return}
+ if(t.id==="admR"){loadAdmin();return}
+ if(t.id==="admBack"){Q.step=Q._prev!=null&&Q._prev!==8?Q._prev:0;render();return}
  if(t.id==="bSaveTerms"){SETTINGS.terms=SETTINGS.terms||{};SETTINGS.terms[Q.mode]=$("#fTerms").value;SETTINGS.alert=$("#fAlert").value;saveSettings();render();return}
  if(t.id==="bResetTerms"){ask("ترجع الشروط والتنبيه للأصل؟",()=>{if(SETTINGS.terms)delete SETTINGS.terms[Q.mode];delete SETTINGS.alert;saveSettings();render()});return}
  if(t.id==="bNew"){ask("تمسح التسعيرة الحالية وتبدأ من البداية؟",()=>{Q=blankQ();go(0)});return}
 });
 function pickOpt(id){Q.optId=id;const o=opt();if(o){Q.hotel=o.hotel||"";Q.from=o.from||"";if(o.days&&o.days.length)Q.days=o.days.includes(num(Q.days))?num(Q.days):o.days[0]}}
-$("#app").addEventListener("input",e=>{const t=e.target;
+$("#app").addEventListener("input",e=>{const t=e.target;if(t.id==="admF"){ADM.f=t.value;const pos=t.selectionStart;render();const n=$("#admF");n.focus();n.setSelectionRange(pos,pos);return}
  if(t.id==="fDays"){Q.days=t.value;if(Q.optId&&opt()&&!(opt().days||[]).includes(num(t.value)))Q.optId=Q.optId;}
  else if(t.id==="fHotel")Q.hotel=t.value;else if(t.id==="fFrom")Q.from=t.value;
  else if(t.id==="fDate"){Q.date=t.value;render();return}
@@ -339,18 +386,42 @@ $("#app").addEventListener("change",e=>{if(Q.step===4&&e.target.dataset.p==="dob
 function updSub(){const c=calc(),s=$("#app .sub");if(s&&Q.step===7)s.innerHTML=`المتبقي <b>${fmt(c.remain)} ${CUR()}</b>${Q.mode==="office"?` · صافي المطلوب من المكتب ${fmt(c.net)} ${CUR()}`:""}`}
 
 /* ---------- passports ---------- */
-$("#ppFile").onchange=async e=>{const files=[...e.target.files];if(!files.length||!SAMPLE)return;
- const st=$("#ppStatus");let lim=5;try{const L=await SAMPLE.limits();if(!L.images){st.innerHTML=`<div class="msg bad">قراءة الصور مو متاحة هنا.</div>`;return}lim=L.images.maxCount||5}catch(_){}
- let added=0,bad=0;
- for(let i=0;i<files.length;i+=lim){const part=files.slice(i,i+lim);
-  st.innerHTML=`<div class="msg ok"><span class="spin"></span> جاري قراءة ${files.length} ${files.length===1?"جواز":"جوازات"}… (${Math.min(i+lim,files.length)}/${files.length})</div>`;
-  try{const r=await SAMPLE.json(`These ${part.length} image(s) are passport photo pages of travelers booking a trip with a travel agency. For EACH passport you can read, extract the holder's FIRST given name only and the SURNAME (family name) only, in Latin letters as printed, and return them joined as "FIRSTNAME SURNAME" with no middle names or initials, date of birth, and sex. Use the machine-readable zone (MRZ) to verify the date of birth when visible. Do not return passport numbers. Reply with only a JSON array, one object per readable passport, in image order: [{"name":"MOHAMMED ALBAHRANI","dob":"YYYY-MM-DD","sex":"M"}]. For an image that is not a passport or cannot be read, add {"unreadable":true}.`,{images:part});
-   (Array.isArray(r)?r:[]).forEach(x=>{if(!x||x.unreadable||!x.name){bad++;return}
-    const dob=/^\d{4}-\d{2}-\d{2}$/.test(String(x.dob||""))?String(x.dob):"";
-    const p={name:shortName(String(x.name)).slice(0,80),dob,cat:dob&&Q.date?catFor(ageAt(dob,Q.date)):"adult",price:"",visa:"",tours:"",comm:""};Q.pax.push(p);added++});
-  }catch(err){const c=err&&err.code;st.innerHTML=`<div class="msg bad">${c==="not_granted"?"ما انسمح بقراءة الصور. تقدر تضيف يدوي.":c==="rate_limited"?"وصلت للحد — جرّب بعد شوي.":c==="image_rejected"?"وحدة من الصور ما انقبلت (الحجم أو النوع).":"ما قدرت أقرأ الصور، جرّب مرة ثانية أو أضف يدوي."}</div>`;render();if(c)return}
- }
- render();$("#ppStatus").innerHTML=`<div class="msg ${bad?"warn":"ok"}">انضاف ${added} ${added===1?"مسافر":"مسافرين"}${bad?` · ${bad} صورة ما انقرت`:""} — راجع الأسماء والأعمار.</div>`;
+/* MRZ reading on-device (tesseract.js) */
+function parseMRZ(txt){
+ const lines=txt.toUpperCase().replace(/[ «»]/g,"").split(/\n+/).map(l=>l.replace(/[^A-Z0-9<]/g,"")).filter(l=>l.length>=28);
+ let i1=-1;for(let i=0;i<lines.length;i++){if(/^P[A-Z<]/.test(lines[i])&&lines[i].includes("<<")){i1=i;break}}
+ if(i1<0)for(let i=0;i<lines.length;i++){if(/[A-Z]{3}[A-Z]+<<[A-Z]/.test(lines[i])){i1=i;break}}
+ let name="",dob="",sex="";
+ if(i1>=0){let L=lines[i1];L=L.replace(/^P./,"").slice(3);
+  const parts=L.split("<<").filter(Boolean);const sur=(parts[0]||"").replace(/</g," ").trim();const giv=((parts[1]||"").split("<")[0]||"").trim();
+  const clean=x=>x.replace(/[0-9]/g,"").replace(/K{2,}|C{3,}/g,"").trim();
+  name=[clean(giv),clean(sur.split(" ")[sur.split(" ").length-1]||sur)].filter(Boolean).join(" ")}
+ const rest=lines.slice(i1>=0?i1+1:0).concat(i1>=0?[]:lines);
+ const D=x=>x.replace(/O|Q|D/g,"0").replace(/I|L/g,"1").replace(/Z/g,"2").replace(/S/g,"5").replace(/B/g,"8").replace(/G/g,"6");
+ for(const l of rest){const m=l.match(/^.{9}[0-9OIL<][A-Z<]{3}([0-9OQDILZSBG]{6})[0-9OQDILZSBG<]([MF<])/);
+  if(m){const d=D(m[1]);const yy=+d.slice(0,2),mm=+d.slice(2,4),dd=+d.slice(4,6);
+   if(mm>=1&&mm<=12&&dd>=1&&dd<=31){const now=new Date().getFullYear()%100;const yr=yy>now?1900+yy:2000+yy;dob=`${yr}-${String(mm).padStart(2,"0")}-${String(dd).padStart(2,"0")}`}
+   sex=m[2]==="<"?"":m[2];break}}
+ return name?{name,dob,sex}:null}
+let TESS=null;
+function loadTess(){if(window.Tesseract)return Promise.resolve();return new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function getWorker(){if(TESS)return TESS;await loadTess();TESS=await Tesseract.createWorker("eng",1);await TESS.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<",tessedit_pageseg_mode:"6"});return TESS}
+function fileImg(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=u})}
+function crop(im,fromY,rot){const W0=im.naturalWidth,H0=im.naturalHeight;const sc=Math.min(1,2000/Math.max(W0,H0));
+ const c=document.createElement("canvas");const w=Math.round(W0*sc),h=Math.round(H0*sc);const r=rot%180!==0;
+ const full=document.createElement("canvas");full.width=r?h:w;full.height=r?w:h;const fx=full.getContext("2d");fx.translate(full.width/2,full.height/2);fx.rotate(rot*Math.PI/180);fx.drawImage(im,-w/2,-h/2,w,h);
+ const y0=Math.round(full.height*fromY);c.width=full.width;c.height=full.height-y0;const x=c.getContext("2d");x.filter="grayscale(1) contrast(1.6)";x.drawImage(full,0,-y0);return c}
+$("#ppFile").onchange=async e=>{const files=[...e.target.files];if(!files.length)return;
+ const st=$("#ppStatus");let added=0,bad=0;
+ st.innerHTML=`<div class="msg ok"><span class="spin"></span> جاري تجهيز القارئ… (أول مرة ياخذ ثواني)</div>`;
+ let w;try{w=await getWorker()}catch(err){st.innerHTML=`<div class="msg bad">ما قدرت أشغّل قارئ الجوازات — تأكد من الإنترنت وجرّب مرة ثانية، أو أضف يدوي.</div>`;return}
+ for(let i=0;i<files.length;i++){st.innerHTML=`<div class="msg ok"><span class="spin"></span> جاري قراءة الجواز ${i+1} من ${files.length}…</div>`;
+  let r=null;try{const im=await fileImg(files[i]);
+   for(const [y,rot] of [[0.55,0],[0.35,0],[0,0],[0.45,90],[0.45,270],[0.45,180]]){const {data}=await w.recognize(crop(im,y,rot));r=parseMRZ(data.text||"");if(r&&r.dob)break}
+  }catch(err){r=null}
+  if(!r){bad++;continue}
+  const p={name:shortName(r.name).slice(0,80),dob:r.dob,cat:r.dob&&Q.date?catFor(ageAt(r.dob,Q.date)):"adult",price:"",visa:"",tours:"",comm:""};Q.pax.push(p);added++}
+ render();$("#ppStatus").innerHTML=`<div class="msg ${bad||!added?"warn":"ok"}">انضاف ${added} ${added===1?"مسافر":"مسافرين"}${bad?` · ${bad} صورة ما انقرت (صوّر السطرين اللي تحت بوضوح، أو أضف يدوي)`:""} — راجع الأسماء والتواريخ.</div>`;
 };
 
 /* ---------- db ---------- */
@@ -378,7 +449,7 @@ render();
 const IM={};function img(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
 let fontsReady=null;
 function ensureAssets(){if(!fontsReady){const fl=s=>{try{return document.fonts&&document.fonts.load?document.fonts.load(s).catch(()=>{}):null}catch(e){return null}};fontsReady=Promise.race([Promise.all([fl("700 20px Taj"),fl("800 20px Taj"),img(LOGO1).then(i=>IM.l1=i),img(LOGO2).then(i=>IM.l2=i)]),new Promise(r=>setTimeout(r,2500))]).catch(()=>{})}return fontsReady}
-let drawT;function drawSoon(){clearTimeout(drawT);drawT=setTimeout(async()=>{try{await ensureAssets()}catch(e){}const cv=$("#cv");if(!cv)return;
+var drawT;function drawSoon(){clearTimeout(drawT);drawT=setTimeout(async()=>{try{await ensureAssets()}catch(e){}const cv=$("#cv");if(!cv)return;
  try{drawQuote(cv);const er=$("#cvErr");if(er)er.remove()}catch(e){let er=$("#cvErr");if(!er){er=document.createElement("div");er.id="cvErr";er.className="msg bad";cv.parentNode.appendChild(er)}er.textContent="صار خطأ في رسم الصورة: "+(e&&e.message||e)}
  setTimeout(()=>{const c2=$("#cv");if(c2&&c2.height<=150&&Q.step===7){try{drawQuote(c2)}catch(e){}}},1500)},60)}
 const W=1080,P=48,BLUE="#0b5394",GRAY="#6b7480",INK="#18232e",LINE="#dbe3ec",LB="#eaf1f9";
@@ -471,7 +542,7 @@ let lastBlob=null;
 async function saveBlob(b){try{const f=new File([b],fname(),{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}const u=URL.createObjectURL(b),el=document.createElement("a");el.href=u;el.download=fname();document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("⬇️ نزلت الصورة")}catch(e){if(e&&e.name==="AbortError")return;showOv(b,true)}}
 function showOv(b,noSave){lastBlob=b;$("#ovImg").src=URL.createObjectURL(b);$("#ovSave").style.display=noSave?"none":"";$("#imgOv").classList.add("show")}
 $("#ovClose").onclick=()=>$("#imgOv").classList.remove("show");$("#ovSave").onclick=()=>lastBlob&&saveBlob(lastBlob);
-async function copyImg(btn){const old=btn.textContent;btn.disabled=true;btn.innerHTML=`<span class="spin"></span> تجهيز الصورة…`;const p=makeBlob();
+async function copyImg(btn){logQuote();const old=btn.textContent;btn.disabled=true;btn.innerHTML=`<span class="spin"></span> تجهيز الصورة…`;const p=makeBlob();
  try{if(!navigator.clipboard||!window.ClipboardItem)throw 0;await navigator.clipboard.write([new ClipboardItem({"image/png":p})]);toast("✅ انسخت الصورة — الصقها في الواتساب")}
  catch(e){try{showOv(await p)}catch(_){toast("ما قدرت أسوي الصورة")}}finally{btn.disabled=false;btn.textContent=old}}
 }
