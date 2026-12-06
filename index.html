@@ -411,17 +411,22 @@ function crop(im,fromY,rot){const W0=im.naturalWidth,H0=im.naturalHeight;const s
  const c=document.createElement("canvas");const w=Math.round(W0*sc),h=Math.round(H0*sc);const r=rot%180!==0;
  const full=document.createElement("canvas");full.width=r?h:w;full.height=r?w:h;const fx=full.getContext("2d");fx.translate(full.width/2,full.height/2);fx.rotate(rot*Math.PI/180);fx.drawImage(im,-w/2,-h/2,w,h);
  const y0=Math.round(full.height*fromY);c.width=full.width;c.height=full.height-y0;const x=c.getContext("2d");x.filter="grayscale(1) contrast(1.6)";x.drawImage(full,0,-y0);return c}
+function imgB64(im){const sc=Math.min(1,1500/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);return c.toDataURL("image/jpeg",0.82).split(",")[1]}
+async function aiRead(ims){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({pin:AUTH.pin,action:"passport",images:ims.map(imgB64)})});const d=await r.json();if(!d.ok)throw new Error(d.error||"ai");return d.res||[]}
+async function mrzRead(im){const w=await getWorker();let r=null;for(const [y,rot] of [[0.55,0],[0.35,0],[0,0],[0.45,90],[0.45,270],[0.45,180]]){const {data}=await w.recognize(crop(im,y,rot));r=parseMRZ(data.text||"");if(r&&r.dob)break}return r}
 $("#ppFile").onchange=async e=>{const files=[...e.target.files];if(!files.length)return;
- const st=$("#ppStatus");let added=0,bad=0;
- st.innerHTML=`<div class="msg ok"><span class="spin"></span> جاري تجهيز القارئ… (أول مرة ياخذ ثواني)</div>`;
- let w;try{w=await getWorker()}catch(err){st.innerHTML=`<div class="msg bad">ما قدرت أشغّل قارئ الجوازات — تأكد من الإنترنت وجرّب مرة ثانية، أو أضف يدوي.</div>`;return}
- for(let i=0;i<files.length;i++){st.innerHTML=`<div class="msg ok"><span class="spin"></span> جاري قراءة الجواز ${i+1} من ${files.length}…</div>`;
-  let r=null;try{const im=await fileImg(files[i]);
-   for(const [y,rot] of [[0.55,0],[0.35,0],[0,0],[0.45,90],[0.45,270],[0.45,180]]){const {data}=await w.recognize(crop(im,y,rot));r=parseMRZ(data.text||"");if(r&&r.dob)break}
-  }catch(err){r=null}
+ const st=$("#ppStatus");let added=0,bad=0;const n=files.length;
+ st.innerHTML=`<div class="msg ok"><span class="spin"></span> جاري قراءة ${n} ${n===1?"جواز":"جوازات"}…</div>`;
+ const ims=[];for(const f of files){try{ims.push(await fileImg(f))}catch(_){ims.push(null)}}
+ const ok=ims.filter(Boolean);let res=[];
+ try{const parts=[];for(let i=0;i<ok.length;i+=4)parts.push(ok.slice(i,i+4));res=(await Promise.all(parts.map(aiRead))).flat()}catch(err){res=[]}
+ for(let i=0;i<ok.length;i++){let x=res[i],r=null;
+  if(x&&!x.unreadable&&(x.first||x.last))r={name:[x.first,x.last].filter(Boolean).join(" ").toUpperCase(),dob:/^\d{4}-\d{2}-\d{2}$/.test(String(x.dob||""))?x.dob:""};
+  if(!r){st.innerHTML=`<div class="msg ok"><span class="spin"></span> جاري المحاولة بالطريقة الاحتياطية…</div>`;try{r=await mrzRead(ok[i])}catch(_){r=null}}
   if(!r){bad++;continue}
-  const p={name:shortName(r.name).slice(0,80),dob:r.dob,cat:r.dob&&Q.date?catFor(ageAt(r.dob,Q.date)):"adult",price:"",visa:"",tours:"",comm:""};Q.pax.push(p);added++}
- render();$("#ppStatus").innerHTML=`<div class="msg ${bad||!added?"warn":"ok"}">انضاف ${added} ${added===1?"مسافر":"مسافرين"}${bad?` · ${bad} صورة ما انقرت (صوّر السطرين اللي تحت بوضوح، أو أضف يدوي)`:""} — راجع الأسماء والتواريخ.</div>`;
+  Q.pax.push({name:shortName(r.name).slice(0,80),dob:r.dob,cat:r.dob&&Q.date?catFor(ageAt(r.dob,Q.date)):"adult",price:"",visa:"",tours:"",comm:""});added++}
+ bad+=ims.length-ok.length;
+ render();$("#ppStatus").innerHTML=`<div class="msg ${bad||!added?"warn":"ok"}">انضاف ${added} ${added===1?"مسافر":"مسافرين"}${bad?` · ${bad} صورة ما انقرت — جرّب صورة أوضح أو أضف يدوي`:""} — راجع الأسماء والتواريخ.</div>`;
 };
 
 /* ---------- db ---------- */
