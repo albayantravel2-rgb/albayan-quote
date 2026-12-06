@@ -204,7 +204,8 @@ const V=[];
 V[0]=()=>`<h2>وش نوع التسعيرة؟</h2><p class="sub">اختر وحدة عشان نبدأ.${AUTH?` · أهلاً ${esc(AUTH.name)} — <a href="#" id="bOut" style="color:inherit">تسجيل خروج</a>`:""}</p><div class="big">${Object.entries(MODES).map(([k,m])=>
  `<button class="opt ${Q.mode===k?"sel":""}" data-mode="${k}"><span class="ic">${m.ic}</span><span><b>${m.t}</b><small>${m.s}</small></span></button>`).join("")}</div>
  ${dbOk?"":`<div class="msg warn">ما قدرت أحمّل الأسعار من الموقع — تأكد من الإنترنت.</div>`}`;
-function hotTrips(){const td=todayStr();return CATALOG.trips.filter(t=>t.hot&&(t.seasons||[]).some(s=>(s.dates||[]).some(x=>x>=td)))}
+function hotLive(t){return !t.until||Date.now()<Date.parse(t.until)}
+function hotTrips(){const td=todayStr();return CATALOG.trips.filter(t=>t.hot&&hotLive(t)&&(t.seasons||[]).some(s=>(s.dates||[]).some(x=>x>=td)))}
 function isHot(){const o=opt();return !!(o&&o.hot)}
 V[1]=()=>{const dests=[...new Set(CATALOG.trips.filter(t=>!t.hot).map(t=>t.dest))];const hot=hotTrips();
  return `<h2>اختر الوجهة</h2><p class="sub">الوجهات المسجلة عندنا، أو اكتب وجهة ثانية.</p>
@@ -342,7 +343,7 @@ $("#bNext").onclick=()=>{if(!canNext())return;
  if(Q.step===6){if(Q.rooms.single&&!num(Q.single)&&singleDiff())Q.single=singleDiff()*Q.rooms.single}
  go(Q.step+1)};
 $("#dots").onclick=e=>{const g=e.target.dataset.go;if(g!=null&&+g<Q.step)go(+g)};
-function fillPrice(p,force){if(force||p.price===""||p.price==null){const v=priceFor(p.cat);if(v!==""||force)p.price=v;p._manual=false}if(Q.mode==="office"&&(force||!p.comm))p.comm=commFor(p.cat)}
+function fillPrice(p,force){if(force||p.price===""||p.price==null){const v=priceFor(p.cat);if(v!==""||force)p.price=v;p._manual=false;const tv=priceFor("t_"+p.cat);if(tv!=="")p.tours=tv;else if(force&&isHot())p.tours=""}if(Q.mode==="office"&&(force||!p.comm))p.comm=commFor(p.cat)}
 function syncSingle(){const s=singleDiff();if(!Q.rooms.single){Q.single="";return}if(s)Q.single=s*Q.rooms.single}
 function autoRooms(){const b=bedInfo();let n=b.need;const r={single:0,dbl:0,twin:0,tri:0};
  if(n===1)r.single=1;else{if(n%2===1){r.tri=1;n-=3}r.dbl=Math.max(0,n/2)}Q.rooms=r}
