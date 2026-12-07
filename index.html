@@ -105,7 +105,7 @@ details>summary{cursor:pointer;color:light-dark(#0b5394,#9cc8f2);font-weight:800
 #gate input.nm{letter-spacing:0;font-size:17px}
 #gate .err{color:#b3261e;font-size:14px;min-height:20px;margin-bottom:6px}
 .qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.qrow:last-child{border:0}.qrow b{font-size:16px}.qrow .m{color:var(--mut);font-size:13px}.qrow .p{font-weight:800;color:light-dark(#0b5394,#9cc8f2);text-align:left;white-space:nowrap}
+.qrow:last-child{border:0}.qrow .who{margin:6px 0 2px;font-size:14px;color:light-dark(#0b5394,#9cc8f2)}.qrow .who b{font-size:15px}.qrow .offtag{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:999px;font-size:12px;background:light-dark(#e8f0fb,#1d2b3a);color:light-dark(#0b5394,#9cc8f2)}.qrow b{font-size:16px}.qrow .m{color:var(--mut);font-size:13px}.qrow .p{font-weight:800;color:light-dark(#0b5394,#9cc8f2);text-align:left;white-space:nowrap}
 .opt.hotopt{background:#fdecea;border:2px solid #d93025;color:#7a1410}.opt.hotopt b{color:#b3261e}.opt.hotopt small{color:#9b2c23}
 .opt.hotopt.sel,.opt.hotopt:hover{background:#fbd9d5}
 </style>
@@ -325,7 +325,7 @@ V[8]=()=>{const f=ADM.f.trim();const all=ADM.rows||[];const offOf=r=>r.office||"
  return `<h2>كل التسعيرات</h2><p class="sub">${ADM.rows?rows.length+" تسعيرة":""} — اضغط على أي وحدة تفتحها.</p>
  ${statsHtml}<div class="row" style="margin-bottom:10px"><input id="admF" placeholder="بحث: موظف، وجهة، اسم مسافر…" value="${esc(ADM.f)}" style="flex:1"><button class="btn" id="admR">🔄 تحديث</button></div>
  ${ADM.err?`<div class="msg bad">${esc(ADM.err)}</div>`:ADM.rows?"":`<div class="msg ok"><span class="spin"></span> جاري التحميل…</div>`}
- <div class="card">${rows.map((r,i)=>`<div class="qrow" data-qi="${(ADM.rows||[]).indexOf(r)}"><div><b>${esc(r.dest)} · ${esc(String(r.count))} ${+r.count===1?"مسافر":"مسافرين"}</b><div class="m">${esc(r.names||"")}</div><div class="m">${offOf(r)==="السعودية"?"🇸🇦":offOf(r)==="البحرين"?"🇧🇭":"👤"} ${esc(offOf(r))} · ${esc(r.emp)} · ${dt(r.t)} · ${esc(r.mode)}${r.client?" · العميل: "+esc(r.client):""}</div></div><div class="p">${fmt(num(r.total))} ${esc(r.cur)}</div></div>`).join("")||(ADM.rows?`<p class="sub" style="margin:0">ما فيه تسعيرات لين الحين.</p>`:"")}</div>
+ <div class="card">${rows.map((r,i)=>`<div class="qrow" data-qi="${(ADM.rows||[]).indexOf(r)}"><div><b>${esc(r.dest)} · ${esc(String(r.count))} ${+r.count===1?"مسافر":"مسافرين"}</b><div class="m">${esc(r.names||"")}</div><div class="who">👤 سوّاها: <b>${esc(r.emp||"—")}</b> <span class="offtag">${offOf(r)==="السعودية"?"🇸🇦":offOf(r)==="البحرين"?"🇧🇭":"👤"} ${esc(offOf(r))}</span></div><div class="m">🕒 ${dt(r.t)} · ${esc(r.mode)}${r.client?" · العميل: "+esc(r.client):""}</div></div><div class="p">${fmt(num(r.total))} ${esc(r.cur)}</div></div>`).join("")||(ADM.rows?`<p class="sub" style="margin:0">ما فيه تسعيرات لين الحين.</p>`:"")}</div>
  <button class="btn ghost" id="admBack" style="width:100%">→ رجوع للتسعيرة</button>`};
 function render(){
  if(!AUTH){showGate()}
