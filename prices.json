@@ -1,38 +1,6 @@
 {
  "trips": [
   {
-   "id": "hot-trab-20261211",
-   "hot": true,
-   "until": "2026-12-07T04:00:00+03:00",
-   "title": "آخر المقاعد — طرابزون 11 ديسمبر",
-   "dest": "طرابزون",
-   "hotel": "فندق أوكسيا",
-   "from": "الدمام",
-   "days": [
-    7
-   ],
-   "note": "الجولات والمواصلات 310 ريال إلزامية",
-   "seasons": [
-    {
-     "month": "2026-12",
-     "dates": [
-      "2026-12-11"
-     ],
-     "prices": {
-      "sar": {
-       "adult": 990,
-       "childBed": 990,
-       "childNoBed": 900,
-       "infant": 800,
-       "t_adult": 310,
-       "t_childBed": 310,
-       "t_childNoBed": 310
-      }
-     }
-    }
-   ]
-  },
-  {
    "id": "evn-shirak",
    "dest": "أرمينيا",
    "hotel": "فندق شيراك",
@@ -302,29 +270,28 @@
     {
      "month": "2026-12",
      "dates": [
-      "2026-12-11",
-      "2026-12-18",
-      "2026-12-25"
+      "2026-12-19",
+      "2026-12-26"
      ],
      "prices": {
       "sar": {
-       "adult": 1890,
-       "childBed": 1800,
-       "childNoBed": 1500,
+       "adult": 2290,
+       "childBed": 2200,
+       "childNoBed": 1800,
        "infant": 800,
-       "singleDiff": 800
+       "singleDiff": 810
       },
       "bhd": {
-       "adult": 189,
-       "childBed": 180,
-       "childNoBed": 150,
+       "adult": 229,
+       "childBed": 220,
+       "childNoBed": 180,
        "infant": 80,
-       "singleDiff": 80
+       "singleDiff": 81
       }
      }
     }
    ],
-   "weekday": 5
+   "weekday": 6
   },
   {
    "id": "tzx-gen",
