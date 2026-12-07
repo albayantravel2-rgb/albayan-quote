@@ -270,6 +270,28 @@
     {
      "month": "2026-12",
      "dates": [
+      "2026-12-12"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 1890,
+       "childBed": 1800,
+       "childNoBed": 1500,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 189,
+       "childBed": 180,
+       "childNoBed": 150,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    },
+    {
+     "month": "2026-12",
+     "dates": [
       "2026-12-19",
       "2026-12-26"
      ],
@@ -290,8 +312,7 @@
       }
      }
     }
-   ],
-   "weekday": 6
+   ]
   },
   {
    "id": "tzx-gen",

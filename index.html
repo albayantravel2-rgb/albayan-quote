@@ -185,7 +185,7 @@ function wd(s){const a=pd(s);return a?WD[new Date(Date.UTC(a.y,a.m-1,a.d)).getUT
 const retDate=()=>Q.date&&num(Q.days)?addDays(Q.date,num(Q.days)-1):"";
 
 /* ---------- pricing ---------- */
-function season(o,d){o=o||opt();if(!o||!Array.isArray(o.seasons))return null;const m=(d||Q.date||"").slice(0,7);return o.seasons.find(s=>s.month===m)||null}
+function season(o,d){o=o||opt();if(!o||!Array.isArray(o.seasons))return null;const dd=d||Q.date||"",m=dd.slice(0,7);return o.seasons.find(s=>(s.dates||[]).includes(dd))||o.seasons.find(s=>s.month===m)||null}
 function priceSet(o,d){o=o||opt();if(!o)return null;const s=season(o,d);const k=curK();return (s&&s.prices&&s.prices[k])||(o.prices&&o.prices[k])||null}
 function priceFor(cat){const p=priceSet();if(p&&p[cat]!=null&&p[cat]!=="")return num(p[cat]);
  if(curK()==="bhd"){const o=opt();const s=season(o);const sp=(s&&s.prices&&s.prices.sar)||(o&&o.prices&&o.prices.sar);if(sp&&sp[cat]!=null&&sp[cat]!=="")return Math.round(num(sp[cat])/10*100)/100}return ""}
