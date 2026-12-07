@@ -108,6 +108,7 @@ details>summary{cursor:pointer;color:light-dark(#0b5394,#9cc8f2);font-weight:800
 .qrow:last-child{border:0}.qrow .who{margin:6px 0 2px;font-size:14px;color:light-dark(#0b5394,#9cc8f2)}.qrow .who b{font-size:15px}.qrow .offtag{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:999px;font-size:12px;background:light-dark(#e8f0fb,#1d2b3a);color:light-dark(#0b5394,#9cc8f2)}.qrow b{font-size:16px}.qrow .m{color:var(--mut);font-size:13px}.qrow .p{font-weight:800;color:light-dark(#0b5394,#9cc8f2);text-align:left;white-space:nowrap}
 .opt.hotopt{background:#fdecea;border:2px solid #d93025;color:#7a1410}.opt.hotopt b{color:#b3261e}.opt.hotopt small{color:#9b2c23}
 .opt.hotopt.sel,.opt.hotopt:hover{background:#fbd9d5}
+.expw{color:#b3261e;background:#fdecea;border:1px solid #f3b8b2;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;margin-top:6px}
 </style>
 <div id="gate"><div class="box"><img id="gLogo" alt="البيان"><h2 id="gT">أدخل الرقم السري</h2>
  <input id="gPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••">
@@ -136,7 +137,7 @@ function ask(msg,fn){$("#cfTxt").textContent=msg;$("#cfOv").classList.add("show"
 const MODES={sar:{t:"تسعيرة أفراد بالريال",s:"للعملاء الأفراد — الأسعار بالريال السعودي",ic:"🇸🇦",cur:"ريال",k:"sar"},
   bhd:{t:"تسعيرة أفراد بالدينار البحريني",s:"للعملاء الأفراد — الأسعار بالدينار",ic:"🇧🇭",cur:"د.ب",k:"bhd"},
   office:{t:"تسعيرة مكاتب",s:"بالريال مع عمولة المكتب",ic:"🏢",cur:"ريال",k:"sar"}};
-const CAT={adult:"بالغ",childBed:"طفل بسرير",childNoBed:"طفل بدون سرير",infant:"رضيع"};
+const CAT={adult:"بالغ",childBed:"طفل بسرير",childNoBed:"طفل بدون سرير",infant:"رضيع بدون سرير"};
 const CAT_AGE={adult:"11 سنة فأكثر",childBed:"من 6 إلى أقل من 11",childNoBed:"من 2 إلى أقل من 6",infant:"أقل من سنتين"};
 const NEEDS_BED={adult:1,childBed:1,childNoBed:0,infant:0};
 const ROOMS=[["single","غرفة مفردة",1],["dbl","ثنائية مزدوجة (سرير كبير)",2],["twin","ثنائية منفصلة (سريرين)",2],["tri","ثلاثية (ثنائية + سرير إضافي)",3]];
@@ -182,6 +183,9 @@ function addDays(s,n){const a=pd(s);if(!a)return"";const d=new Date(Date.UTC(a.y
 function arD(s){const a=pd(s);return a?`${a.d}/${a.m}/${a.y}`:"—"}
 const WD=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
 function wd(s){const a=pd(s);return a?WD[new Date(Date.UTC(a.y,a.m-1,a.d)).getUTCDay()]:""}
+function addMonths(s,n){const a=pd(s);if(!a)return"";const d=new Date(Date.UTC(a.y,a.m-1+n,a.d));return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0")}
+function expBad(p){const r=retDate();return !!(p&&p.exp&&r&&p.exp<addMonths(r,6))}
+function expMsg(p){return p.exp<todayStr()?"الجواز منتهي":"الجواز ينتهي "+arD(p.exp)+" — أقل من 6 شهور من العودة"}
 const retDate=()=>Q.date&&num(Q.days)?addDays(Q.date,num(Q.days)-1):"";
 
 /* ---------- pricing ---------- */
@@ -244,18 +248,20 @@ V[4]=()=>`<h2>المسافرين</h2><p class="sub">أضف كل مسافر: ال
  <div id="ppStatus"></div>
  <div class="card">${Q.pax.length?Q.pax.map((p,i)=>paxRow(p,i)).join(""):`<p class="sub" style="margin:0">ما فيه مسافرين لين الحين.</p>`}</div>`;
 function paxRow(p,i){const age=p.dob?ageAt(p.dob,Q.date):p.age;return `<div class="pax" data-i="${i}">
- <div><div class="nm">${i+1}. ${esc(p.name)||"مسافر"}</div><div class="meta">${p.dob?"الميلاد "+arD(p.dob)+" · ":""}${age!=null&&age!==""?"العمر "+age+" سنة · ":""}<span class="tag">${CAT[p.cat]}</span></div></div>
+ <div><div class="nm">${i+1}. ${esc(p.name)||"مسافر"}</div><div class="meta">${p.dob?"الميلاد "+arD(p.dob)+" · ":""}${age!=null&&age!==""?"العمر "+age+" سنة · ":""}<span class="tag">${CAT[p.cat]}</span></div>${expBad(p)?`<div class="expw">⚠️ ${expMsg(p)}</div>`:""}</div>
  <div class="row"><button class="btn del" data-edit="${i}">تعديل</button><button class="btn del" data-del="${i}">حذف</button></div>
  ${p._edit?`<div class="conf full" style="grid-column:1/-1;margin-top:6px">
    <label class="f full">الاسم<input data-p="name" value="${esc(p.name)}"></label>
    <label class="f">تاريخ الميلاد<input data-p="dob" type="date" value="${esc(p.dob)}"></label>
+   <label class="f">انتهاء الجواز<input data-p="exp" type="date" value="${esc(p.exp||"")}"></label>
    <label class="f">الفئة<select data-p="cat">${Object.entries(CAT).map(([k,v])=>`<option value="${k}" ${p.cat===k?"selected":""}>${v}</option>`).join("")}</select></label>
    <button class="btn pri full" data-done="${i}">تم</button></div>`:""}</div>`}
 V[5]=()=>{const off=Q.mode==="office";const missing=Q.pax.some(p=>p.price===""||p.price==null);
  return `<h2>تأكيد الأعمار والأسعار</h2><p class="sub">العمر محسوب على تاريخ الرحلة ${arD(Q.date)}. عدّل أي شي قبل ما نكمل.</p><div class="card"><div class="f" style="margin-bottom:6px;color:var(--mut);font-size:13px">العملة</div><div class="chips"><button class="chip ${curK()==="sar"?"on":""}" data-cur="sar">🇸🇦 ريال سعودي</button><button class="chip ${curK()==="bhd"?"on":""}" data-cur="bhd">🇧🇭 دينار بحريني</button></div></div>
  ${Q.pax.map((p,i)=>{const age=p.dob?ageAt(p.dob,Q.date):null;return `<div class="card" data-i="${i}">
-  <div class="row" style="justify-content:space-between;margin-bottom:8px"><b style="font-size:17px">${i+1}. ${esc(p.name)||"مسافر"}</b><span class="tag">${age!=null?age+" سنة":"العمر غير معروف"}</span></div>
+  <div class="row" style="justify-content:space-between;margin-bottom:8px"><b style="font-size:17px">${i+1}. ${esc(p.name)||"مسافر"}</b><span class="tag">${age!=null?age+" سنة":"العمر غير معروف"}</span></div>${expBad(p)?`<div class="expw" style="margin-bottom:8px">⚠️ ${expMsg(p)} — تقدر تكمل، وبيطلع تنبيه للعميل في التسعيرة</div>`:""}
   <div class="conf"><label class="f">الفئة<select data-p="cat">${Object.entries(CAT).map(([k,v])=>`<option value="${k}" ${p.cat===k?"selected":""}>${v} (${CAT_AGE[k]})</option>`).join("")}</select></label>
+  <label class="f">انتهاء الجواز<input data-p="exp" type="date" value="${esc(p.exp||"")}"></label>
   <label class="f">سعر الرحلة (${CUR()})<input data-p="price" type="number" inputmode="decimal" value="${esc(p.price)}"></label>
   <label class="f">الفيزا (إذا عليها مبلغ)<input data-p="visa" type="number" inputmode="decimal" value="${esc(p.visa)}"></label>
   <label class="f">الجولات (إذا عليها مبلغ)<input data-p="tours" type="number" inputmode="decimal" value="${esc(p.tours)}"></label>
@@ -403,7 +409,7 @@ $("#app").addEventListener("input",e=>{const t=e.target;if(t.id==="admF"){ADM.f=
    if(Q.step===4&&(t.dataset.p==="cat"||t.dataset.p==="dob")){save();return}}}
  save();$("#bNext").disabled=!canNext();
 });
-$("#app").addEventListener("change",e=>{if(Q.step===4&&e.target.dataset.p==="dob")render();if(Q.step===5&&["price","visa","tours"].includes(e.target.dataset.p))render()});
+$("#app").addEventListener("change",e=>{if(e.target.dataset.p==="exp"&&(Q.step===4||Q.step===5)){render();return}if(Q.step===4&&e.target.dataset.p==="dob")render();if(Q.step===5&&["price","visa","tours"].includes(e.target.dataset.p))render()});
 function updSub(){const c=calc(),s=$("#app .sub");if(s&&Q.step===7)s.innerHTML=`المتبقي <b>${fmt(c.remain)} ${CUR()}</b>${Q.mode==="office"?` · صافي المطلوب من المكتب ${fmt(c.net)} ${CUR()}`:""}`}
 
 /* ---------- passports ---------- */
@@ -412,18 +418,18 @@ function parseMRZ(txt){
  const lines=txt.toUpperCase().replace(/[ «»]/g,"").split(/\n+/).map(l=>l.replace(/[^A-Z0-9<]/g,"")).filter(l=>l.length>=28);
  let i1=-1;for(let i=0;i<lines.length;i++){if(/^P[A-Z<]/.test(lines[i])&&lines[i].includes("<<")){i1=i;break}}
  if(i1<0)for(let i=0;i<lines.length;i++){if(/[A-Z]{3}[A-Z]+<<[A-Z]/.test(lines[i])){i1=i;break}}
- let name="",dob="",sex="";
+ let name="",dob="",sex="",exp="";
  if(i1>=0){let L=lines[i1];L=L.replace(/^P./,"").slice(3);
   const parts=L.split("<<").filter(Boolean);const sur=(parts[0]||"").replace(/</g," ").trim();const giv=((parts[1]||"").split("<")[0]||"").trim();
   const clean=x=>x.replace(/[0-9]/g,"").replace(/([KLC])\1{2,}.*$/,"").trim();
   name=[clean(giv),clean(sur.split(" ")[sur.split(" ").length-1]||sur)].filter(Boolean).join(" ")}
  const rest=lines.slice(i1>=0?i1+1:0).concat(i1>=0?[]:lines);
  const D=x=>x.replace(/O|Q|D/g,"0").replace(/I|L/g,"1").replace(/Z/g,"2").replace(/S/g,"5").replace(/B/g,"8").replace(/G/g,"6");
- for(const l of rest){const m=l.match(/^.{9}[0-9OIL<][A-Z<]{3}([0-9OQDILZSBG]{6})[0-9OQDILZSBG<]([MF<])/);
+ for(const l of rest){const m=l.match(/^.{9}[0-9OIL<][A-Z<]{3}([0-9OQDILZSBG]{6})[0-9OQDILZSBG<]([MF<])([0-9OQDILZSBG]{6})?/);
   if(m){const d=D(m[1]);const yy=+d.slice(0,2),mm=+d.slice(2,4),dd=+d.slice(4,6);
    if(mm>=1&&mm<=12&&dd>=1&&dd<=31){const now=new Date().getFullYear()%100;const yr=yy>now?1900+yy:2000+yy;dob=`${yr}-${String(mm).padStart(2,"0")}-${String(dd).padStart(2,"0")}`}
-   sex=m[2]==="<"?"":m[2];break}}
- return name?{name,dob,sex}:null}
+   sex=m[2]==="<"?"":m[2];if(m[3]){const e=D(m[3]);const em=+e.slice(2,4),ed=+e.slice(4,6);if(em>=1&&em<=12&&ed>=1&&ed<=31)exp=`${2000+ +e.slice(0,2)}-${e.slice(2,4)}-${e.slice(4,6)}`}break}}
+ return name?{name,dob,sex,exp}:null}
 let TESS=null;
 function loadTess(){if(window.Tesseract)return Promise.resolve();return new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 async function getWorker(){if(TESS)return TESS;await loadTess();TESS=await Tesseract.createWorker("eng",1);await TESS.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<",tessedit_pageseg_mode:"6"});return TESS}
@@ -442,10 +448,10 @@ $("#ppFile").onchange=async e=>{const files=[...e.target.files];if(!files.length
  const ok=ims.filter(Boolean);let res=[];
  try{const parts=[];for(let i=0;i<ok.length;i+=4)parts.push(ok.slice(i,i+4));res=(await Promise.all(parts.map(aiRead))).flat()}catch(err){res=[]}
  for(let i=0;i<ok.length;i++){let x=res[i],r=null;
-  if(x&&!x.unreadable&&(x.first||x.last))r={name:[x.first,x.last].filter(Boolean).join(" ").toUpperCase(),dob:/^\d{4}-\d{2}-\d{2}$/.test(String(x.dob||""))?x.dob:""};
+  if(x&&!x.unreadable&&(x.first||x.last))r={name:[x.first,x.last].filter(Boolean).join(" ").toUpperCase(),dob:/^\d{4}-\d{2}-\d{2}$/.test(String(x.dob||""))?x.dob:"",exp:/^\d{4}-\d{2}-\d{2}$/.test(String(x.exp||""))?x.exp:""};
   if(!r){st.innerHTML=`<div class="msg ok"><span class="spin"></span> جاري المحاولة بالطريقة الاحتياطية…</div>`;try{r=await mrzRead(ok[i])}catch(_){r=null}}
   if(!r){bad++;continue}
-  Q.pax.push({name:shortName(r.name).slice(0,80),dob:r.dob,cat:r.dob&&Q.date?catFor(ageAt(r.dob,Q.date)):"adult",price:"",visa:"",tours:"",comm:""});added++}
+  Q.pax.push({name:shortName(r.name).slice(0,80),dob:r.dob,exp:r.exp||"",cat:r.dob&&Q.date?catFor(ageAt(r.dob,Q.date)):"adult",price:"",visa:"",tours:"",comm:""});added++}
  bad+=ims.length-ok.length;
  render();$("#ppStatus").innerHTML=`<div class="msg ${bad||!added?"warn":"ok"}">انضاف ${added} ${added===1?"مسافر":"مسافرين"}${bad?` · ${bad} صورة ما انقرت — جرّب صورة أوضح أو أضف يدوي`:""} — راجع الأسماء والتواريخ.</div>`;
 };
@@ -516,10 +522,13 @@ function layout(ctx,draw){
  Q.pax.forEach((p,i)=>{const h=74;if(draw){if(i%2)ctx.fillStyle="#f6f9fc",ctx.fillRect(P,y,W-2*P,h);ctx.fillStyle=LINE;ctx.fillRect(P,y+h-1,W-2*P,1);
    const age=p.dob?ageAt(p.dob,Q.date):null;const cells=[String(i+1),shortName(p.name)||"مسافر",CAT[p.cat],fmt(num(p.price)),num(p.visa)?fmt(num(p.visa)):(Q.inc.visa?"إعفاء":"—"),num(p.tours)?fmt(num(p.tours)):(Q.inc.tours?"شامل":"—")];
    if(off)cells.push(fmt(num(p.comm)));cells.push(fmt(c.rows[i]));let x=R;
-   cols.forEach(([,w],j)=>{if(j===1){tx(ctx,cells[j],x-12,y+(age!=null?36:46),{s:23,w:800,max:w-20,shrink:1});if(age!=null)tx(ctx,`${age} سنة`,x-12,y+62,{s:17,c:GRAY})}
-    else if(j===2){tx(ctx,cells[j],x-w/2,y+36,{s:21,w:800,a:"center"});tx(ctx,CAT_AGE[p.cat],x-w/2,y+62,{s:15,c:GRAY,a:"center",max:w-8})}
+   const bad=expBad(p);cols.forEach(([,w],j)=>{if(j===1){tx(ctx,cells[j],x-12,y+(age!=null||bad?36:46),{s:23,w:800,max:w-20,shrink:1,c:bad?"#c62828":INK});if(bad)tx(ctx,"⚠️ الجواز يحتاج تجديد",x-12,y+62,{s:16,w:800,c:"#c62828",max:w-20});else if(age!=null)tx(ctx,`${age} سنة`,x-12,y+62,{s:17,c:GRAY})}
+    else if(j===2){tx(ctx,cells[j],x-w/2,y+36,{s:21,w:800,a:"center",max:w-10,shrink:1});tx(ctx,CAT_AGE[p.cat],x-w/2,y+62,{s:15,c:GRAY,a:"center",max:w-8})}
     else tx(ctx,cells[j],x-w/2,y+46,{s:j===cols.length-1?24:22,w:j===cols.length-1?800:700,a:"center"});x-=w})}y+=h});
  y+=22;
+ {const bads=Q.pax.filter(expBad);if(bads.length){const msg="⚠️ تنبيه: جواز "+bads.map(p=>shortName(p.name)||"مسافر").join("، ")+" منتهي أو ينتهي قبل مرور 6 أشهر على تاريخ العودة — يجب تجديده قبل السفر";
+  ctx.font=F(21,800);const words=msg.split(" "),ls=[];let cur="";words.forEach(wd_=>{const tt=cur?cur+" "+wd_:wd_;if(ctx.measureText(tt).width>W-2*P-40&&cur){ls.push(cur);cur=wd_}else cur=tt});if(cur)ls.push(cur);
+  const bh=ls.length*34+26;if(draw){rr(ctx,P,y,W-2*P,bh,12,"#fdecea","#e53935");ls.forEach((s,k)=>tx(ctx,s,R-20,y+38+k*34,{s:21,w:800,c:"#c62828"}))}y+=bh+20}}
  // totals (left) + rooms (right)
  const lines=[["مجموع الركاب",fmt(c.sub)+" "+C]];if(num(Q.single))lines.push(["فرق الغرفة المفردة",fmt(num(Q.single))]);if(num(Q.fine))lines.push(["غرامة / إضافات",fmt(num(Q.fine))]);if(num(Q.disc))lines.push(["خصم","− "+fmt(num(Q.disc))]);if(c.tam)lines.push([`رسوم تمارا (${num(Q.tamPct)}%)`,"+ "+fmt(c.tam)]);
  lines.push(["G",off?"المطلوب من العميل":"الإجمالي",fmt(c.total)+" "+C]);
