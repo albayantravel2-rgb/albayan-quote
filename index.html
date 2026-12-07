@@ -194,7 +194,7 @@ function singleDiff(){const v=priceFor("singleDiff");return v===""?0:v}
 function fromPrice(o){const t=todayStr();const ss=(o.seasons||[]).filter(s=>(s.dates||[]).length?(s.dates||[]).some(d=>d>=t):s.month>=t.slice(0,7)).sort((a,b)=>a.month<b.month?-1:1);
  const k=curK(),f=x=>x&&x[k]&&x[k].adult?num(x[k].adult):(k==="bhd"&&x&&x.sar&&x.sar.adult?num(x.sar.adult)/10:0);for(const s of ss){const v=f(s.prices);if(v)return v}return f(o.prices)}
 function calc(){let sub=0,comm=0;const rows=Q.pax.map(p=>{const t=num(p.price)+num(p.visa)+num(p.tours);sub+=t;comm+=num(p.comm);return t});
-  const total=sub+num(Q.single)+num(Q.fine)-num(Q.disc);const net=Q.mode==="office"?total-comm:total;return {rows,sub,comm,total,net,remain:net-num(Q.paid)}}
+  const base=sub+num(Q.single)+num(Q.fine)-num(Q.disc);const tam=Q.tamara&&num(Q.tamPct)>0?Math.round(base*num(Q.tamPct))/100:0;const total=base+tam;const net=Q.mode==="office"?total-comm:total;return {rows,sub,comm,base,tam,total,net,remain:net-num(Q.paid)}}
 function bedInfo(){const need=Q.pax.filter(p=>NEEDS_BED[p.cat]).length;const have=ROOMS.reduce((s,[k,,b])=>s+(Q.rooms[k]||0)*b,0);
   const ad=Q.pax.filter(p=>p.cat==="adult").length,cb=Q.pax.filter(p=>p.cat==="childBed").length,nb=Q.pax.length-ad-cb;return {need,have,ad,cb,nb}}
 function roomsText(){return ROOMS.filter(([k])=>Q.rooms[k]).map(([k,l])=>`${Q.rooms[k]} × ${l}`).join("، ")}
@@ -288,6 +288,9 @@ V[7]=()=>{const c=calc(),off=Q.mode==="office",C=CUR();
   <label class="f" style="margin-top:8px">الشروط (كل سطر بند) — تنحفظ لـ«${M().t}»<textarea id="fTerms">${esc(terms())}</textarea></label>
   <label class="f" style="margin-top:8px">التنبيه الأصفر<textarea id="fAlert" style="min-height:90px">${esc(alertTxt())}</textarea></label>
   <div class="row" style="margin-top:8px"><button class="btn" id="bSaveTerms">💾 احفظ الشروط</button><button class="btn ghost" id="bResetTerms">إرجاع الأصلية</button></div></details>
+ <div class="card"><button class="chip ${Q.tamara?"on":""}" data-tg="tamara" style="font-size:15px">💳 إضافة نسبة تمارا</button>
+  ${Q.tamara?`<label class="f" style="margin-top:10px">نسبة تمارا (%) — تنضاف على المبلغ<input data-q="tamPct" type="number" inputmode="decimal" step="0.1" value="${esc(Q.tamPct)}" placeholder="مثال: 7"></label>
+  <p class="sub" id="tamInfo" style="margin:6px 0 0">${num(Q.tamPct)>0?`رسوم تمارا: <b>${fmt(calc().tam)} ${CUR()}</b> · الإجمالي بعدها <b>${fmt(calc().total)} ${CUR()}</b>`:"اكتب النسبة"}</p>`:""}</div>
  <button class="btn ghost" id="bNew" style="width:100%">🔄 ابدأ من جديد</button>`};
 
 function canNext(){switch(Q.step){
@@ -373,6 +376,7 @@ $("#app").addEventListener("click",e=>{if(e.target.id==="bOut"){e.preventDefault
  if(t.id==="bSavePrices"){savePrices();return}
  if(d.rm){Q.rooms[d.rm]=Math.max(0,(Q.rooms[d.rm]||0)+ +d.d);if(d.rm==="single")syncSingle();render();return}
  if(t.id==="bAutoRooms"){autoRooms();syncSingle();render();return}
+ if(d.tg==="tamara"&&!Q.tamara&&!num(Q.tamPct)){try{Q.tamPct=localStorage.getItem("albayan_tam")||""}catch(_){}}
  if(d.tg){if(d.tg==="offer"&&isHot()){Q.offer=true;toast("عرض آخر المقاعد — التخفيض إلزامي");render();return}Q[d.tg]=!Q[d.tg];render();return}
  if(d.cur){if(curK()===d.cur)return;Q.cur=d.cur;Q.pax.forEach(p=>{fillPrice(p,true)});if(Q.rooms.single)Q.single=singleDiff()*Q.rooms.single;else Q.single="";["paid","disc","fine"].forEach(k=>{if(num(Q[k]))Q[k]=Math.round((d.cur==="bhd"?num(Q[k])/10:num(Q[k])*10)*100)/100});render();toast(d.cur==="bhd"?"صارت الأسعار بالدينار البحريني":"صارت الأسعار بالريال السعودي");return}
  if(d.inc){Q.inc[d.inc]=Q.inc[d.inc]?0:1;render();return}
@@ -391,7 +395,7 @@ $("#app").addEventListener("input",e=>{const t=e.target;if(t.id==="admF"){ADM.f=
  else if(t.id==="fHotel")Q.hotel=t.value;else if(t.id==="fFrom")Q.from=t.value;
  else if(t.id==="fDate"){Q.date=t.value;render();return}
  else if(t.id==="fSingle")Q.single=t.value;
- else if(t.dataset.q){Q[t.dataset.q]=t.value;save();drawSoon();updSub();return}
+ else if(t.dataset.q){Q[t.dataset.q]=t.value;if(t.dataset.q==="tamPct"){try{localStorage.setItem("albayan_tam",t.value)}catch(_){}}save();drawSoon();updSub();const ti=$("#tamInfo");if(ti){const c=calc();ti.innerHTML=num(Q.tamPct)>0?`رسوم تمارا: <b>${fmt(c.tam)} ${CUR()}</b> · الإجمالي بعدها <b>${fmt(c.total)} ${CUR()}</b>`:"اكتب النسبة"}return}
  else{const card=t.closest("[data-i]");if(card&&t.dataset.p){const p=Q.pax[+card.dataset.i];p[t.dataset.p]=t.value;if(t.dataset.p==="price")p._manual=true;
    if(t.dataset.p==="dob"&&Q.date){p.cat=catFor(ageAt(t.value,Q.date));p._catSet=false}
    if(t.dataset.p==="cat"){p._catSet=true;if(Q.step===5){fillPrice(p,true);render();return}}
@@ -516,7 +520,7 @@ function layout(ctx,draw){
     else tx(ctx,cells[j],x-w/2,y+46,{s:j===cols.length-1?24:22,w:j===cols.length-1?800:700,a:"center"});x-=w})}y+=h});
  y+=22;
  // totals (left) + rooms (right)
- const lines=[["مجموع الركاب",fmt(c.sub)+" "+C]];if(num(Q.single))lines.push(["فرق الغرفة المفردة",fmt(num(Q.single))]);if(num(Q.fine))lines.push(["غرامة / إضافات",fmt(num(Q.fine))]);if(num(Q.disc))lines.push(["خصم","− "+fmt(num(Q.disc))]);
+ const lines=[["مجموع الركاب",fmt(c.sub)+" "+C]];if(num(Q.single))lines.push(["فرق الغرفة المفردة",fmt(num(Q.single))]);if(num(Q.fine))lines.push(["غرامة / إضافات",fmt(num(Q.fine))]);if(num(Q.disc))lines.push(["خصم","− "+fmt(num(Q.disc))]);if(c.tam)lines.push([`رسوم تمارا (${num(Q.tamPct)}%)`,"+ "+fmt(c.tam)]);
  lines.push(["G",off?"المطلوب من العميل":"الإجمالي",fmt(c.total)+" "+C]);
  if(off){lines.push(["عمولة المكتب","− "+fmt(c.comm)]);lines.push(["صافي المطلوب من المكتب",fmt(c.net)+" "+C])}
  if(num(Q.paid))lines.push([off?"المدفوع من المكتب":"المدفوع",fmt(num(Q.paid))]);lines.push(["R","المتبقي",fmt(c.remain)+" "+C]);
