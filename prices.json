@@ -1,6 +1,49 @@
 {
  "trips": [
   {
+   "id": "hot-evn-nd-20261211",
+   "hot": true,
+   "until": "2026-12-09T00:00:00+03:00",
+   "title": "عرض اليوم الوطني — أرمينيا 11 ديسمبر",
+   "dest": "أرمينيا",
+   "hotel": "فندق شيراك",
+   "from": "البحرين",
+   "airline": "FlyOne",
+   "days": [
+    7
+   ],
+   "note": "العرض ليوم واحد فقط · بدون الجولات والمواصلات",
+   "toursOpt": {
+    "sar": 310,
+    "bhd": 31,
+    "minAge": 5
+   },
+   "seasons": [
+    {
+     "month": "2026-12",
+     "dates": [
+      "2026-12-11"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2190,
+       "childBed": 2100,
+       "childNoBed": 1700,
+       "infant": 800,
+       "singleDiff": 900
+      },
+      "bhd": {
+       "adult": 219,
+       "childBed": 210,
+       "childNoBed": 170,
+       "infant": 80,
+       "singleDiff": 90
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "evn-shirak",
    "dest": "أرمينيا",
    "hotel": "فندق شيراك",

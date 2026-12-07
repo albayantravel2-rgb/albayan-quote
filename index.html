@@ -258,6 +258,7 @@ function paxRow(p,i){const age=p.dob?ageAt(p.dob,Q.date):p.age;return `<div clas
    <button class="btn pri full" data-done="${i}">تم</button></div>`:""}</div>`}
 V[5]=()=>{const off=Q.mode==="office";const missing=Q.pax.some(p=>p.price===""||p.price==null);
  return `<h2>تأكيد الأعمار والأسعار</h2><p class="sub">العمر محسوب على تاريخ الرحلة ${arD(Q.date)}. عدّل أي شي قبل ما نكمل.</p><div class="card"><div class="f" style="margin-bottom:6px;color:var(--mut);font-size:13px">العملة</div><div class="chips"><button class="chip ${curK()==="sar"?"on":""}" data-cur="sar">🇸🇦 ريال سعودي</button><button class="chip ${curK()==="bhd"?"on":""}" data-cur="bhd">🇧🇭 دينار بحريني</button></div></div>
+ ${toursOptV()!=null?`<div class="card"><button class="chip ${Q.toursAdd?"on":""}" data-tg="toursAdd" style="font-size:15px">🚌 إضافة الجولات السياحية والمواصلات (${fmt(toursOptV())} ${CUR()} لكل مسافر ${(opt().toursOpt.minAge||0)} سنوات فأكثر)</button><p class="sub" style="margin:6px 0 0">اختياري — الرحلة بدونها افتراضياً.</p></div>`:""}
  ${Q.pax.map((p,i)=>{const age=p.dob?ageAt(p.dob,Q.date):null;return `<div class="card" data-i="${i}">
   <div class="row" style="justify-content:space-between;margin-bottom:8px"><b style="font-size:17px">${i+1}. ${esc(p.name)||"مسافر"}</b><span class="tag">${age!=null?age+" سنة":"العمر غير معروف"}</span></div>${expBad(p)?`<div class="expw" style="margin-bottom:8px">⚠️ ${expMsg(p)} — تقدر تكمل، وبيطلع تنبيه للعميل في التسعيرة</div>`:""}
   <div class="conf"><label class="f">الفئة<select data-p="cat">${Object.entries(CAT).map(([k,v])=>`<option value="${k}" ${p.cat===k?"selected":""}>${v} (${CAT_AGE[k]})</option>`).join("")}</select></label>
@@ -355,7 +356,7 @@ function go(n){Q.step=Math.max(0,Math.min(7,n));render();scrollTo({top:0,behavio
 $("#bBack").onclick=()=>go(Q.step-1);
 $("#bRestart").onclick=()=>ask("تمسح التسعيرة الحالية وتبدأ من البداية؟",()=>{Q=blankQ();go(0);toast("بدأنا تسعيرة جديدة")});
 $("#bNext").onclick=()=>{if(!canNext())return;
- if(Q.step===4)Q.pax.forEach(p=>{const a=p.dob?ageAt(p.dob,Q.date):null;if(a!=null&&!p._catSet)p.cat=catFor(a);fillPrice(p,!p._manual)});
+ if(Q.step===4){Q.pax.forEach(p=>{const a=p.dob?ageAt(p.dob,Q.date):null;if(a!=null&&!p._catSet)p.cat=catFor(a);fillPrice(p,!p._manual)});applyToursOpt()}
  if(Q.step===5){if(!ROOMS.some(([k])=>Q.rooms[k]))autoRooms();if(!num(Q.single))syncSingle()}
  if(Q.step===6){if(Q.rooms.single&&!num(Q.single)&&singleDiff())Q.single=singleDiff()*Q.rooms.single}
  go(Q.step+1)};
@@ -383,9 +384,10 @@ $("#app").addEventListener("click",e=>{if(e.target.id==="bOut"){e.preventDefault
  if(t.id==="bSavePrices"){savePrices();return}
  if(d.rm){Q.rooms[d.rm]=Math.max(0,(Q.rooms[d.rm]||0)+ +d.d);if(d.rm==="single")syncSingle();render();return}
  if(t.id==="bAutoRooms"){autoRooms();syncSingle();render();return}
+ if(d.tg==="toursAdd"){Q.toursAdd=!Q.toursAdd;applyToursOpt();render();return}
  if(d.tg==="tamara"&&!Q.tamara&&!num(Q.tamPct)){try{Q.tamPct=localStorage.getItem("albayan_tam")||""}catch(_){}}
  if(d.tg){if(d.tg==="offer"&&isHot()){Q.offer=true;toast("عرض آخر المقاعد — التخفيض إلزامي");render();return}Q[d.tg]=!Q[d.tg];render();return}
- if(d.cur){if(curK()===d.cur)return;Q.cur=d.cur;Q.pax.forEach(p=>{fillPrice(p,true)});if(Q.rooms.single)Q.single=singleDiff()*Q.rooms.single;else Q.single="";["paid","disc","fine"].forEach(k=>{if(num(Q[k]))Q[k]=Math.round((d.cur==="bhd"?num(Q[k])/10:num(Q[k])*10)*100)/100});render();toast(d.cur==="bhd"?"صارت الأسعار بالدينار البحريني":"صارت الأسعار بالريال السعودي");return}
+ if(d.cur){if(curK()===d.cur)return;Q.cur=d.cur;Q.pax.forEach(p=>{fillPrice(p,true)});applyToursOpt();if(Q.rooms.single)Q.single=singleDiff()*Q.rooms.single;else Q.single="";["paid","disc","fine"].forEach(k=>{if(num(Q[k]))Q[k]=Math.round((d.cur==="bhd"?num(Q[k])/10:num(Q[k])*10)*100)/100});render();toast(d.cur==="bhd"?"صارت الأسعار بالدينار البحريني":"صارت الأسعار بالريال السعودي");return}
  if(d.inc){Q.inc[d.inc]=Q.inc[d.inc]?0:1;render();return}
  if(t.id==="bCopy"){copyImg(t);return}
  if(t.id==="bSave"){logQuote();makeBlob().then(saveBlob);return}
@@ -396,7 +398,10 @@ $("#app").addEventListener("click",e=>{if(e.target.id==="bOut"){e.preventDefault
  if(t.id==="bResetTerms"){ask("ترجع الشروط والتنبيه للأصل؟",()=>{if(SETTINGS.terms)delete SETTINGS.terms[Q.mode];delete SETTINGS.alert;saveSettings();render()});return}
  if(t.id==="bNew"){ask("تمسح التسعيرة الحالية وتبدأ من البداية؟",()=>{Q=blankQ();go(0)});return}
 });
-function pickOpt(id){Q.optId=id;const o=opt();if(o&&o.hot)Q.offer=true;if(o){Q.hotel=o.hotel||"";Q.from=o.from||"";if(o.days&&o.days.length)Q.days=o.days.includes(num(Q.days))?num(Q.days):o.days[0]}}
+function toursOptV(){const o=opt();if(!o||!o.toursOpt)return null;const v=o.toursOpt[curK()];return v!=null?v:(curK()==="bhd"&&o.toursOpt.sar?o.toursOpt.sar/10:null)}
+function toursEligible(p){const o=opt();const min=(o&&o.toursOpt&&o.toursOpt.minAge)||0;const a=p.dob&&Q.date?ageAt(p.dob,Q.date):null;if(a!=null)return a>=min;return p.cat==="adult"||p.cat==="childBed"}
+function applyToursOpt(){const v=toursOptV();if(v==null)return;Q.pax.forEach(p=>{p.tours=Q.toursAdd&&toursEligible(p)?v:""});Q.inc.tours=Q.toursAdd?1:0;Q.inc.transport=Q.toursAdd?1:0}
+function pickOpt(id){Q.optId=id;const o=opt();if(o&&o.hot)Q.offer=true;if(o&&o.toursOpt){Q.toursAdd=false;Q.inc.tours=0;Q.inc.transport=0}if(o){Q.hotel=o.hotel||"";Q.from=o.from||"";if(o.days&&o.days.length)Q.days=o.days.includes(num(Q.days))?num(Q.days):o.days[0]}}
 $("#app").addEventListener("input",e=>{const t=e.target;if(t.id==="admF"){ADM.f=t.value;const pos=t.selectionStart;render();const n=$("#admF");n.focus();n.setSelectionRange(pos,pos);return}
  if(t.id==="fDays"){Q.days=t.value;if(Q.optId&&opt()&&!(opt().days||[]).includes(num(t.value)))Q.optId=Q.optId;}
  else if(t.id==="fHotel")Q.hotel=t.value;else if(t.id==="fFrom")Q.from=t.value;
@@ -405,7 +410,7 @@ $("#app").addEventListener("input",e=>{const t=e.target;if(t.id==="admF"){ADM.f=
  else if(t.dataset.q){Q[t.dataset.q]=t.value;if(t.dataset.q==="tamPct"){try{localStorage.setItem("albayan_tam",t.value)}catch(_){}}save();drawSoon();updSub();const ti=$("#tamInfo");if(ti){const c=calc();ti.innerHTML=num(Q.tamPct)>0?`رسوم تمارا: <b>${fmt(c.tam)} ${CUR()}</b> · الإجمالي بعدها <b>${fmt(c.total)} ${CUR()}</b>`:"اكتب النسبة"}return}
  else{const card=t.closest("[data-i]");if(card&&t.dataset.p){const p=Q.pax[+card.dataset.i];p[t.dataset.p]=t.value;if(t.dataset.p==="price")p._manual=true;
    if(t.dataset.p==="dob"&&Q.date){p.cat=catFor(ageAt(t.value,Q.date));p._catSet=false}
-   if(t.dataset.p==="cat"){p._catSet=true;if(Q.step===5){fillPrice(p,true);render();return}}
+   if(t.dataset.p==="cat"){p._catSet=true;if(Q.step===5){fillPrice(p,true);applyToursOpt();render();return}}
    if(Q.step===4&&(t.dataset.p==="cat"||t.dataset.p==="dob")){save();return}}}
  save();$("#bNext").disabled=!canNext();
 });
