@@ -194,7 +194,7 @@ function singleDiff(){const v=priceFor("singleDiff");return v===""?0:v}
 function fromPrice(o){const t=todayStr();const ss=(o.seasons||[]).filter(s=>(s.dates||[]).length?(s.dates||[]).some(d=>d>=t):s.month>=t.slice(0,7)).sort((a,b)=>a.month<b.month?-1:1);
  const k=curK(),f=x=>x&&x[k]&&x[k].adult?num(x[k].adult):(k==="bhd"&&x&&x.sar&&x.sar.adult?num(x.sar.adult)/10:0);for(const s of ss){const v=f(s.prices);if(v)return v}return f(o.prices)}
 function calc(){let sub=0,comm=0;const rows=Q.pax.map(p=>{const t=num(p.price)+num(p.visa)+num(p.tours);sub+=t;comm+=num(p.comm);return t});
-  const base=sub+num(Q.single)+num(Q.fine)-num(Q.disc);const tam=Q.tamara&&num(Q.tamPct)>0?Math.round(base*num(Q.tamPct))/100:0;const total=base+tam;const net=Q.mode==="office"?total-comm:total;return {rows,sub,comm,base,tam,total,net,remain:net-num(Q.paid)}}
+  const base=sub+num(Q.single)+num(Q.fine)-num(Q.disc);const tam=Q.tamara&&num(Q.tamPct)>0?Math.ceil(Math.round(base*num(Q.tamPct))/100-1e-9):0;const total=base+tam;const net=Q.mode==="office"?total-comm:total;return {rows,sub,comm,base,tam,total,net,remain:net-num(Q.paid)}}
 function bedInfo(){const need=Q.pax.filter(p=>NEEDS_BED[p.cat]).length;const have=ROOMS.reduce((s,[k,,b])=>s+(Q.rooms[k]||0)*b,0);
   const ad=Q.pax.filter(p=>p.cat==="adult").length,cb=Q.pax.filter(p=>p.cat==="childBed").length,nb=Q.pax.length-ad-cb;return {need,have,ad,cb,nb}}
 function roomsText(){return ROOMS.filter(([k])=>Q.rooms[k]).map(([k,l])=>`${Q.rooms[k]} × ${l}`).join("، ")}
