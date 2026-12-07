@@ -297,28 +297,35 @@ function canNext(){switch(Q.step){
 
 const API="https://script.google.com/macros/s/AKfycbxUtuhtdYHISA2eVXANDRqj6A-S5HvAItc_cJaRLFOqq5H-GRAtKIoAOD76DkT73M4D_A/exec";
 let AUTH=null;try{AUTH=JSON.parse(localStorage.getItem("albayan_auth"))}catch(e){}
+const OFFICES={"4321":"السعودية","1234":"البحرين","3591":"الإدارة"};
+if(AUTH&&!AUTH.office)AUTH.office=OFFICES[AUTH.pin]||"";
 const toEn=s=>String(s||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
 function showGate(){$("#gLogo").src=LOGO1;$("#gate").classList.add("show");$("#gPin").hidden=false;$("#gName").hidden=true;$("#gT").textContent="أدخل الرقم السري";$("#gPin").value="";$("#gErr").textContent="";setTimeout(()=>$("#gPin").focus(),50)}
-let gStage=0,gRole="";
+let gStage=0,gRole="",gPinV="";
 $("#gGo").onclick=()=>{
- if(gStage===0){const p=toEn($("#gPin").value);if(p==="1234"||p==="3591"){gRole=p==="3591"?"admin":"emp";gStage=1;$("#gPin").hidden=true;$("#gName").hidden=false;$("#gT").textContent=gRole==="admin"?"أهلاً — اكتب اسمك":"اكتب اسمك";$("#gName").value=(AUTH&&AUTH.name)||"";$("#gErr").textContent="";setTimeout(()=>$("#gName").focus(),50)}else{$("#gErr").textContent="الرقم السري غلط"}return}
+ if(gStage===0){const p=toEn($("#gPin").value);if(OFFICES[p]){gRole=p==="3591"?"admin":"emp";gPinV=p;gStage=1;$("#gPin").hidden=true;$("#gName").hidden=false;$("#gT").textContent=gRole==="admin"?"أهلاً — اكتب اسمك":"اكتب اسمك";$("#gName").value=(AUTH&&AUTH.name)||"";$("#gErr").textContent="";setTimeout(()=>$("#gName").focus(),50)}else{$("#gErr").textContent="الرقم السري غلط"}return}
  const n=$("#gName").value.trim();if(!n){$("#gErr").textContent="اكتب اسمك";return}
- AUTH={role:gRole,name:n,pin:gRole==="admin"?"3591":"1234"};try{localStorage.setItem("albayan_auth",JSON.stringify(AUTH))}catch(e){}
+ AUTH={role:gRole,name:n,pin:gPinV,office:OFFICES[gPinV]};try{localStorage.setItem("albayan_auth",JSON.stringify(AUTH))}catch(e){}
  gStage=0;$("#gate").classList.remove("show");render()};
 ["gPin","gName"].forEach(id=>$("#"+id).addEventListener("keydown",e=>{if(e.key==="Enter")$("#gGo").click()}));
 $("#bAdmin").onclick=()=>{Q._prev=Q.step===8?Q._prev:Q.step;Q.step=8;render();loadAdmin()};
 function logQuote(){if(!API||API.startsWith("/*")||!AUTH)return;const c=calc();
- const body={pin:AUTH.pin,emp:AUTH.name,qno:Q.qno,mode:MODES[Q.mode]?MODES[Q.mode].t:"",cur:CUR(),dest:Q.dest,hotel:Q.hotel,date:Q.date,days:Q.days,count:Q.pax.length,names:Q.pax.map(p=>shortName(p.name)).join("، "),total:c.total,remain:c.remain,client:Q.client,q:Object.assign({},Q,{_prev:undefined})};
+ const body={pin:AUTH.pin,office:AUTH.office||OFFICES[AUTH.pin]||"",emp:AUTH.name,qno:Q.qno,mode:MODES[Q.mode]?MODES[Q.mode].t:"",cur:CUR(),dest:Q.dest,hotel:Q.hotel,date:Q.date,days:Q.days,count:Q.pax.length,names:Q.pax.map(p=>shortName(p.name)).join("، "),total:c.total,remain:c.remain,client:Q.client,q:Object.assign({},Q,{_prev:undefined})};
  try{fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}).catch(()=>{})}catch(e){}}
-let ADM={rows:null,err:"",f:""};
+let ADM={rows:null,err:"",f:"",o:""};
 async function loadAdmin(){ADM.rows=null;ADM.err="";render();
  try{const r=await fetch(API+"?pin=3591&t="+Date.now());const d=await r.json();if(!d.ok)throw 0;ADM.rows=d.rows||[]}catch(e){ADM.err="ما قدرت أجيب التسعيرات — تأكد من الإنترنت"}if(Q.step===8)render()}
-V[8]=()=>{const f=ADM.f.trim();const rows=(ADM.rows||[]).filter(r=>!f||[r.emp,r.dest,r.names,r.client,r.qno].join(" ").includes(f));
+V[8]=()=>{const f=ADM.f.trim();const all=ADM.rows||[];const offOf=r=>r.office||"البحرين";const rows=all.filter(r=>(!ADM.o||offOf(r)===ADM.o)&&(!f||[r.emp,r.dest,r.names,r.client,r.qno].join(" ").includes(f)));
+ const td=todayStr(),mo=td.slice(0,7);const dk=r=>{const d=new Date(r.t);return isNaN(d)?"":`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+ const offs=["السعودية","البحرين","الإدارة"].filter(o=>o!=="الإدارة"||all.some(r=>offOf(r)===o));
+ const stat=o=>{const l=all.filter(r=>offOf(r)===o);return {n:l.length,t:l.filter(r=>dk(r)===td).length,m:l.filter(r=>dk(r).slice(0,7)===mo).length}};
+ const emps={};rows.forEach(r=>{const k=offOf(r)+" · "+(r.emp||"—");emps[k]=(emps[k]||0)+1});
+ const statsHtml=ADM.rows?`<div class="card" style="margin-bottom:12px"><div style="display:grid;grid-template-columns:repeat(${offs.length},minmax(0,1fr));gap:8px">${offs.map(o=>{const s=stat(o);return `<button class="opt ${ADM.o===o?"sel":""}" data-off="${o}" style="display:block;text-align:center;padding:10px 6px"><b style="font-size:15px">${o==="السعودية"?"🇸🇦":o==="البحرين"?"🇧🇭":"👤"} ${o}</b><div style="font-size:26px;font-weight:800;margin:4px 0">${s.n}</div><small>اليوم ${s.t} · الشهر ${s.m}</small></button>`}).join("")}</div>${Object.keys(emps).length?`<div class="m" style="margin-top:10px;font-size:13px;color:var(--mut)">حسب الموظف: ${Object.entries(emps).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${esc(k)} (${v})`).join(" · ")}</div>`:""}</div>`:"";
  const dt=s=>{const d=new Date(s);return isNaN(d)?"":`${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
  return `<h2>كل التسعيرات</h2><p class="sub">${ADM.rows?rows.length+" تسعيرة":""} — اضغط على أي وحدة تفتحها.</p>
- <div class="row" style="margin-bottom:10px"><input id="admF" placeholder="بحث: موظف، وجهة، اسم مسافر…" value="${esc(ADM.f)}" style="flex:1"><button class="btn" id="admR">🔄 تحديث</button></div>
+ ${statsHtml}<div class="row" style="margin-bottom:10px"><input id="admF" placeholder="بحث: موظف، وجهة، اسم مسافر…" value="${esc(ADM.f)}" style="flex:1"><button class="btn" id="admR">🔄 تحديث</button></div>
  ${ADM.err?`<div class="msg bad">${esc(ADM.err)}</div>`:ADM.rows?"":`<div class="msg ok"><span class="spin"></span> جاري التحميل…</div>`}
- <div class="card">${rows.map((r,i)=>`<div class="qrow" data-qi="${(ADM.rows||[]).indexOf(r)}"><div><b>${esc(r.dest)} · ${esc(String(r.count))} ${+r.count===1?"مسافر":"مسافرين"}</b><div class="m">${esc(r.names||"")}</div><div class="m">👤 ${esc(r.emp)} · ${dt(r.t)} · ${esc(r.mode)}${r.client?" · العميل: "+esc(r.client):""}</div></div><div class="p">${fmt(num(r.total))} ${esc(r.cur)}</div></div>`).join("")||(ADM.rows?`<p class="sub" style="margin:0">ما فيه تسعيرات لين الحين.</p>`:"")}</div>
+ <div class="card">${rows.map((r,i)=>`<div class="qrow" data-qi="${(ADM.rows||[]).indexOf(r)}"><div><b>${esc(r.dest)} · ${esc(String(r.count))} ${+r.count===1?"مسافر":"مسافرين"}</b><div class="m">${esc(r.names||"")}</div><div class="m">${offOf(r)==="السعودية"?"🇸🇦":offOf(r)==="البحرين"?"🇧🇭":"👤"} ${esc(offOf(r))} · ${esc(r.emp)} · ${dt(r.t)} · ${esc(r.mode)}${r.client?" · العميل: "+esc(r.client):""}</div></div><div class="p">${fmt(num(r.total))} ${esc(r.cur)}</div></div>`).join("")||(ADM.rows?`<p class="sub" style="margin:0">ما فيه تسعيرات لين الحين.</p>`:"")}</div>
  <button class="btn ghost" id="admBack" style="width:100%">→ رجوع للتسعيرة</button>`};
 function render(){
  if(!AUTH){showGate()}
@@ -372,6 +379,7 @@ $("#app").addEventListener("click",e=>{if(e.target.id==="bOut"){e.preventDefault
  if(t.id==="bCopy"){copyImg(t);return}
  if(t.id==="bSave"){logQuote();makeBlob().then(saveBlob);return}
  if(t.id==="admR"){loadAdmin();return}
+ if(d.off!=null){ADM.o=ADM.o===d.off?"":d.off;render();return}
  if(t.id==="admBack"){Q.step=Q._prev!=null&&Q._prev!==8?Q._prev:0;render();return}
  if(t.id==="bSaveTerms"){SETTINGS.terms=SETTINGS.terms||{};SETTINGS.terms[Q.mode]=$("#fTerms").value;SETTINGS.alert=$("#fAlert").value;saveSettings();render();return}
  if(t.id==="bResetTerms"){ask("ترجع الشروط والتنبيه للأصل؟",()=>{if(SETTINGS.terms)delete SETTINGS.terms[Q.mode];delete SETTINGS.alert;saveSettings();render()});return}
