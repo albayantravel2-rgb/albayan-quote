@@ -223,9 +223,10 @@ V[2]=()=>{const list=CATALOG.trips.filter(t=>t.dest===Q.dest&&(!t.hot||t.id===Q.
   <label class="f">الفندق<input id="fHotel" value="${esc(Q.hotel)}" placeholder="اختياري"></label>
   <label class="f">الطيران من<input id="fFrom" value="${esc(Q.from)}" placeholder="مثال: البحرين"></label></div></div>`};
 function daysPick(){const o=opt();if(!o||!o.days||o.days.length<2)return"";return `<div class="chips" style="margin-top:12px">${o.days.map(d=>`<button class="chip ${num(Q.days)===d?"on":""}" data-days="${d}">${d} أيام</button>`).join("")}</div>`}
+function hasListed(o){return (o.seasons||[]).some(s=>(s.dates||[]).length)||(o.dates||[]).length>0}
 function tripDates(){const o=opt();if(!o)return[];const today=todayStr();
- const sd=[...new Set((o.seasons||[]).flatMap(s=>s.dates||[]).concat(o.dates||[]))].filter(d=>d>=today).sort();if(sd.length)return sd;
- if(o.weekday!=null&&o.weekday!==""){const out=[];let d=today;for(let i=0;i<7;i++){if(pd(d)&&new Date(Date.UTC(pd(d).y,pd(d).m-1,pd(d).d)).getUTCDay()===+o.weekday)break;d=addDays(d,1)}
+ const sd=[...new Set((o.seasons||[]).flatMap(s=>s.dates||[]).concat(o.dates||[]))].filter(d=>d>=today).sort();if(sd.length||hasListed(o))return sd;
+ if(false){const out=[];let d=today;for(let i=0;i<7;i++){if(pd(d)&&new Date(Date.UTC(pd(d).y,pd(d).m-1,pd(d).d)).getUTCDay()===+o.weekday)break;d=addDays(d,1)}
   for(let i=0;i<10;i++)out.push(addDays(d,i*7));return out}return[]}
 const MON=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 function monthGroups(ds){const g={};ds.forEach(d=>{const a=pd(d);const k=a.y+"-"+String(a.m).padStart(2,"0");(g[k]=g[k]||[]).push(d)});
@@ -233,7 +234,7 @@ function monthGroups(ds){const g={};ds.forEach(d=>{const a=pd(d);const k=a.y+"-"
 V[3]=()=>{const ds=tripDates(),o=opt();const manual=Q.date&&!ds.includes(Q.date);
  return `<h2>تاريخ الرحلة</h2><p class="sub">${esc(Q.dest)} · ${esc(Q.days)} أيام${Q.hotel?" · "+esc(Q.hotel):""}${o&&o.weekday!=null&&o.weekday!==""&&!(o.seasons||[]).some(s=>(s.dates||[]).length)?" · الرحلات كل "+WD[+o.weekday]:""}</p>
  ${ds.length?monthGroups(ds):""}
- <div class="card">${ds.length?`<details ${manual?"open":""}><summary>تاريخ آخر</summary>`:""}<label class="f">تاريخ الذهاب<input id="fDate" type="date" value="${esc(Q.date)}" min="${todayStr()}"></label>${ds.length?`</details>`:""}
+ <div class="card">${o&&hasListed(o)?(ds.length?"":`<div class="msg warn">ما فيه تواريخ متاحة لهالرحلة حالياً.</div>`):`<label class="f">تاريخ الذهاب<input id="fDate" type="date" value="${esc(Q.date)}" min="${todayStr()}"></label>`}
  ${Q.date?`<div class="msg ok">الذهاب ${wd(Q.date)} ${arD(Q.date)} — الرجوع ${wd(retDate())} ${arD(retDate())}${priceFor("adult")!==""?` · سعر البالغ ${fmt(priceFor("adult"))} ${CUR()}`:""}</div>`:""}
  ${Q.date&&o&&priceFor("adult")===""?`<div class="msg warn">ما فيه أسعار محفوظة لهالشهر — بتكتبها في خطوة التأكيد.</div>`:""}
  ${manual&&o&&o.weekday!=null&&o.weekday!==""&&wd(Q.date)!==WD[+o.weekday]?`<div class="msg warn">انتبه: هالرحلة عادةً يوم ${WD[+o.weekday]}، والتاريخ اللي اخترته ${wd(Q.date)}.</div>`:""}</div>`};
