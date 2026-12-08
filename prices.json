@@ -1,6 +1,49 @@
 {
  "trips": [
   {
+   "id": "hot-tzx-fire-20261212",
+   "hot": true,
+   "title": "عرض نار وشرار — طرابزون 12 ديسمبر",
+   "dest": "طرابزون",
+   "hotel": "فندق أوكسيا",
+   "from": "الدمام",
+   "airline": "AJet",
+   "days": [
+    7
+   ],
+   "note": "الجولات والمواصلات 110 ريال إلزامية لكل مسافر عمره سنتين فأكثر",
+   "seasons": [
+    {
+     "month": "2026-12",
+     "dates": [
+      "2026-12-12"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 1590,
+       "childBed": 1550,
+       "childNoBed": 1450,
+       "infant": 800,
+       "singleDiff": 800,
+       "t_adult": 110,
+       "t_childBed": 110,
+       "t_childNoBed": 110
+      },
+      "bhd": {
+       "adult": 159,
+       "childBed": 155,
+       "childNoBed": 145,
+       "infant": 80,
+       "singleDiff": 80,
+       "t_adult": 11,
+       "t_childBed": 11,
+       "t_childNoBed": 11
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "hot-evn-nd-20261211",
    "hot": true,
    "title": "عرض اليوم الوطني — أرمينيا 11 ديسمبر",
