@@ -208,16 +208,17 @@ const V=[];
 V[0]=()=>`<h2>وش نوع التسعيرة؟</h2><p class="sub">اختر وحدة عشان نبدأ.${AUTH?` · أهلاً ${esc(AUTH.name)} — <a href="#" id="bOut" style="color:inherit">تسجيل خروج</a>`:""}</p><div class="big">${Object.entries(MODES).map(([k,m])=>
  `<button class="opt ${Q.mode===k?"sel":""}" data-mode="${k}"><span class="ic">${m.ic}</span><span><b>${m.t}</b><small>${m.s}</small></span></button>`).join("")}</div>
  ${dbOk?"":`<div class="msg warn">ما قدرت أحمّل الأسعار من الموقع — تأكد من الإنترنت.</div>`}`;
+function seeTrip(t){if(!t.offices)return true;const o=AUTH&&(AUTH.office||OFFICES[AUTH.pin]);return !!o&&t.offices.includes(o)}
 function hotLive(t){return !t.until||Date.now()<Date.parse(t.until)}
-function hotTrips(){const td=todayStr();return CATALOG.trips.filter(t=>t.hot&&hotLive(t)&&(t.seasons||[]).some(s=>(s.dates||[]).some(x=>x>=td)))}
+function hotTrips(){const td=todayStr();return CATALOG.trips.filter(t=>t.hot&&seeTrip(t)&&hotLive(t)&&(t.seasons||[]).some(s=>(s.dates||[]).some(x=>x>=td)))}
 function isHot(){const o=opt();return !!(o&&o.hot)}
-V[1]=()=>{const dests=[...new Set(CATALOG.trips.filter(t=>!t.hot).map(t=>t.dest))];const hot=hotTrips();
+V[1]=()=>{const dests=[...new Set(CATALOG.trips.filter(t=>!t.hot&&seeTrip(t)).map(t=>t.dest))];const hot=hotTrips();
  return `<h2>اختر الوجهة</h2><p class="sub">الوجهات المسجلة عندنا، أو اكتب وجهة ثانية.</p>
  ${hot.length?`<div class="big" style="margin-bottom:12px">${hot.map(h=>{const fp=fromPrice(h);const ds=(h.seasons||[]).flatMap(s=>s.dates||[]).filter(x=>x>=todayStr()).sort();return `<button class="opt hotopt" data-hot="${esc(h.id)}"><span class="ic">🔥</span><span><b>${esc(h.title||("آخر المقاعد — "+h.dest))}</b><small>${esc(h.dest)}${h.hotel?" · "+esc(h.hotel):""}${ds.length?" · "+ds.map(arD).join("، "):""}${fp?" · البالغ "+fmt(fp)+" "+CUR():""}${h.note?" · "+esc(h.note):""}</small></span></button>`}).join("")}</div>`:""}
  <div class="big">${dests.map(d=>{const n=CATALOG.trips.filter(t=>t.dest===d);const days=[...new Set(n.flatMap(t=>t.days||[]))].sort((a,b)=>a-b);
   return `<button class="opt ${Q.dest===d?"sel":""}" data-dest="${esc(d)}"><span class="ic">✈️</span><span><b>${esc(d)}</b><small>${days.length?days.join("، ")+" أيام":""}${n.some(t=>fromPrice(t))?" · فيها أسعار":""}</small></span></button>`}).join("")||`<div class="msg warn">ما فيه وجهات محفوظة لين الحين.</div>`}</div>
  <div class="card" style="margin-top:14px"><label class="f">وجهة أخرى<div class="row"><input id="newDest" placeholder="مثال: أذربيجان" style="flex:1"><button class="btn pri" id="addDest">اختيار</button></div></label></div>`};
-V[2]=()=>{const list=CATALOG.trips.filter(t=>t.dest===Q.dest&&(!t.hot||t.id===Q.optId));const custom=!Q.optId;
+V[2]=()=>{const list=CATALOG.trips.filter(t=>t.dest===Q.dest&&seeTrip(t)&&(!t.hot||t.id===Q.optId));const custom=!Q.optId;
  return `<h2>${esc(Q.dest)}: أي باقة؟</h2><p class="sub">اختر الفندق والمدة، والأيام تنعبى بروحها. أو اختر «أخرى» واكتب عدد الأيام.</p>
  <div class="big">${list.map(t=>{const fp=fromPrice(t);return `<button class="opt ${Q.optId===t.id?"sel":""}" data-opt="${esc(t.id)}"><span class="ic">🏨</span><span><b>${esc(t.hotel||"بدون فندق محدد")}</b><small>${(t.days||[]).join(" أو ")} أيام${t.from?" · من "+esc(t.from):""}${t.airline?" · "+esc(t.airline):""}${fp?" · البالغ من "+fmt(fp)+" "+CUR():" · بدون أسعار"}</small></span></button>`}).join("")}
  <button class="opt ${custom&&Q.step>=2&&Q.days?"sel":""}" data-opt=""><span class="ic">✍️</span><span><b>أخرى</b><small>أكتب الفندق وعدد الأيام بنفسي</small></span></button></div>
