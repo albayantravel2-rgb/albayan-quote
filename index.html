@@ -106,6 +106,13 @@ details>summary{cursor:pointer;color:light-dark(#0b5394,#9cc8f2);font-weight:800
 #gate .err{color:#b3261e;font-size:14px;min-height:20px;margin-bottom:6px}
 .qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .qrow:last-child{border:0}.qrow .who{margin:6px 0 2px;font-size:14px;color:light-dark(#0b5394,#9cc8f2)}.qrow .who b{font-size:15px}.qrow .offtag{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:999px;font-size:12px;background:light-dark(#e8f0fb,#1d2b3a);color:light-dark(#0b5394,#9cc8f2)}.qrow b{font-size:16px}.qrow .m{color:var(--mut);font-size:13px}.qrow .p{font-weight:800;color:light-dark(#0b5394,#9cc8f2);text-align:left;white-space:nowrap}
+.promoBtn{display:flex;align-items:center;gap:14px;width:100%;text-align:right;background:linear-gradient(135deg,#d7141a,#9e0b10);color:#fff;border:0;border-radius:18px;padding:18px;font:inherit;cursor:pointer;margin:0 0 18px;box-shadow:0 8px 22px rgba(215,20,26,.35)}
+.promoBtn b{display:block;font-size:20px;font-weight:900}.promoBtn small{opacity:.92;font-size:13.5px}.promoBtn .pf{font-size:34px}.promoBtn .pa{margin-inline-start:auto;font-size:26px;font-weight:900}
+.promoHead{background:#d7141a;color:#fff;font-weight:800;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:15px}
+.pgH{font-weight:900;color:#d7141a;font-size:17px;margin:18px 0 8px;border-right:4px solid #d7141a;padding-right:8px}
+.opt.popt{align-items:flex-start;border-color:#f3c2c4}.opt.popt small{display:block;margin-top:3px}
+.opt.popt .pl{color:light-dark(#14206b,#cfd8ff)}.opt.popt .pl b{display:inline;font-size:16px;color:#d7141a}
+.eidT{font-style:normal;font-size:12px;background:#ffd21f;color:#14206b;border-radius:20px;padding:1px 8px;vertical-align:middle}
 .opt.hotopt{background:#fdecea;border:2px solid #d93025;color:#7a1410}.opt.hotopt b{color:#b3261e}.opt.hotopt small{color:#9b2c23}
 .opt.hotopt.sel,.opt.hotopt:hover{background:#fbd9d5}
 .expw{color:#b3261e;background:#fdecea;border:1px solid #f3b8b2;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;margin-top:6px}
@@ -210,10 +217,30 @@ V[0]=()=>`<h2>وش نوع التسعيرة؟</h2><p class="sub">اختر وحد�
  ${dbOk?"":`<div class="msg warn">ما قدرت أحمّل الأسعار من الموقع — تأكد من الإنترنت.</div>`}`;
 function seeTrip(t){if(!t.offices)return true;const o=AUTH&&(AUTH.office||OFFICES[AUTH.pin]);return !!o&&t.offices.includes(o)}
 function hotLive(t){return !t.until||Date.now()<Date.parse(t.until)}
-function hotTrips(){const td=todayStr();return CATALOG.trips.filter(t=>t.hot&&seeTrip(t)&&hotLive(t)&&(t.seasons||[]).some(s=>(s.dates||[]).some(x=>x>=td)))}
+function hotTrips(){const td=todayStr();return CATALOG.trips.filter(t=>t.hot&&!t.promo&&seeTrip(t)&&hotLive(t)&&(t.seasons||[]).some(s=>(s.dates||[]).some(x=>x>=td)))}
 function isHot(){const o=opt();return !!(o&&o.hot)}
-V[1]=()=>{const dests=[...new Set(CATALOG.trips.filter(t=>!t.hot&&seeTrip(t)).map(t=>t.dest))];const hot=hotTrips();
- return `<h2>اختر الوجهة</h2><p class="sub">الوجهات المسجلة عندنا، أو اكتب وجهة ثانية.</p>
+/* ---------- عروض اليوم الوطني البحريني ---------- */
+const PAPT={BAH:{t:"مطار البحرين الدولي",f:"🇧🇭"},DMM:{t:"مطار الدمام الدولي",f:"🇸🇦"}};
+const PER_ORDER=["dec","jan","eid","spring"];
+function promoDates(t){const td=todayStr();return (t.seasons||[]).flatMap(s=>s.dates||[]).filter(d=>d>=td).sort()}
+function promoTrips(a){return CATALOG.trips.filter(t=>t.promo==="bh-national"&&seeTrip(t)&&hotLive(t)&&(!a||t.airport===a)&&promoDates(t).length)}
+function promoView(){
+ if(Q.pv===1)return `<div class="promoHead">🇧🇭 عروض اليوم الوطني البحريني</div><h2>من أي مطار؟</h2><p class="sub">اختر مطار السفر عشان تطلع لك الباقات.</p>
+  <div class="big">${Object.entries(PAPT).map(([k,a])=>`<button class="opt" data-papt="${k}"><span class="ic">${a.f}</span><span><b>${a.t}</b><small>${promoTrips(k).length} باقة</small></span></button>`).join("")}</div>`;
+ const list=promoTrips(Q.papt),k=curK(),A=PAPT[Q.papt]||PAPT.BAH;
+ const groups=PER_ORDER.map(p=>[p,list.filter(t=>t.period===p)]).filter(([,l])=>l.length);
+ return `<div class="promoHead">🇧🇭 عروض اليوم الوطني البحريني · ${A.f} ${A.t}</div><h2>اختر الباقة</h2><p class="sub">كل تاريخ 10 مقاعد فقط · الأسعار للشخص.</p>
+ ${groups.map(([p,l])=>`<div class="pgH">${esc(l[0].periodLabel)}</div><div class="big">${l.map(t=>{const pr=((t.seasons[0]||{}).prices||{})[k]||{};const ds=promoDates(t);
+  return `<button class="opt popt" data-popt="${esc(t.id)}"><span class="ic">🔥</span><span style="flex:1"><b>${esc(t.dest)} · ${t.days[0]} أيام${t.eid?' <i class="eidT">رحلة العيد</i>':""}</b>
+  <small>${esc(t.hotel)} · ${ds.length===1?wd(ds[0])+" "+arD(ds[0]):"كل "+WD[t.weekday]+" ("+ds.length+" تواريخ)"}</small>
+  <small class="pl">البالغ <b>${fmt(pr.adult)}</b> · طفل بسرير ${fmt(pr.childBed)} · بدون سرير ${fmt(pr.childNoBed)} · رضيع ${fmt(pr.infant)} · المفردة +${fmt(pr.singleDiff)} ${CUR()}</small>
+  <small>${esc(t.note||"")}</small></span></button>`}).join("")}</div>`).join("")||`<div class="msg warn">ما فيه باقات متاحة لهالمطار.</div>`}`}
+function pickPromo(id){const o=CATALOG.trips.find(t=>t.id===id);if(!o)return;Q.dest=o.dest;Q.date="";pickOpt(id);Q.offer=true;
+ if(o.tours==="inc"){Q.inc.tours=1;Q.inc.transport=1}else if(!o.toursOpt){Q.inc.tours=0;Q.inc.transport=0}
+ Q.inc.breakfast=o.noBreakfast?0:1;Q.inc.flight=1;Q.inc.hotel=1;
+ Q.pax.forEach(p=>fillPrice(p,true));applyToursOpt();const ds=tripDates();if(ds.length===1){Q.date=ds[0];go(4)}else go(3)}
+V[1]=()=>{if(Q.pv)return promoView();const dests=[...new Set(CATALOG.trips.filter(t=>!t.hot&&seeTrip(t)).map(t=>t.dest))];const hot=hotTrips();
+ return `${promoTrips().length?`<button class="promoBtn" data-promo="1"><span class="pf">🇧🇭</span><span><b>عروض اليوم الوطني البحريني</b><small>عروض حصرية · كل تاريخ 10 مقاعد فقط · اضغط واختر المطار</small></span><span class="pa">←</span></button>`:""}<h2>اختر الوجهة</h2><p class="sub">الوجهات المسجلة عندنا، أو اكتب وجهة ثانية.</p>
  ${hot.length?`<div class="big" style="margin-bottom:12px">${hot.map(h=>{const fp=fromPrice(h);const ds=(h.seasons||[]).flatMap(s=>s.dates||[]).filter(x=>x>=todayStr()).sort();return `<button class="opt hotopt" data-hot="${esc(h.id)}"><span class="ic">🔥</span><span><b>${esc(h.title||("آخر المقاعد — "+h.dest))}</b><small>${esc(h.dest)}${h.hotel?" · "+esc(h.hotel):""}${ds.length?" · "+ds.map(arD).join("، "):""}${fp?" · البالغ "+fmt(fp)+" "+CUR():""}${h.note?" · "+esc(h.note):""}</small></span></button>`}).join("")}</div>`:""}
  <div class="big">${dests.map(d=>{const n=CATALOG.trips.filter(t=>t.dest===d);const days=[...new Set(n.flatMap(t=>t.days||[]))].sort((a,b)=>a-b);
   return `<button class="opt ${Q.dest===d?"sel":""}" data-dest="${esc(d)}"><span class="ic">✈️</span><span><b>${esc(d)}</b><small>${days.length?days.join("، ")+" أيام":""}${n.some(t=>fromPrice(t))?" · فيها أسعار":""}</small></span></button>`}).join("")||`<div class="msg warn">ما فيه وجهات محفوظة لين الحين.</div>`}</div>
@@ -354,7 +381,7 @@ function render(){
  if(Q.step===7)drawSoon();
 }
 function go(n){Q.step=Math.max(0,Math.min(7,n));render();scrollTo({top:0,behavior:"smooth"})}
-$("#bBack").onclick=()=>go(Q.step-1);
+$("#bBack").onclick=()=>{if(Q.step===1&&Q.pv){Q.pv--;render();return}const o=opt();if(o&&o.promo&&(Q.step===3||(Q.step===4&&promoDates(o).length===1))){Q.pv=2;go(1);return}go(Q.step-1)};
 $("#bRestart").onclick=()=>ask("تمسح التسعيرة الحالية وتبدأ من البداية؟",()=>{Q=blankQ();go(0);toast("بدأنا تسعيرة جديدة")});
 $("#bNext").onclick=()=>{if(!canNext())return;
  if(Q.step===4){Q.pax.forEach(p=>{const a=p.dob?ageAt(p.dob,Q.date):null;if(a!=null&&!p._catSet)p.cat=catFor(a);fillPrice(p,!p._manual)});applyToursOpt()}
@@ -371,8 +398,12 @@ function autoRooms(){const b=bedInfo();let n=b.need;const r={single:0,dbl:0,twin
 $("#app").addEventListener("click",e=>{if(e.target.id==="bOut"){e.preventDefault();try{localStorage.removeItem("albayan_auth")}catch(_){}AUTH=null;render();return}const qr=e.target.closest("[data-qi]");if(qr&&ADM.rows){const r=ADM.rows[+qr.dataset.qi];try{const q=typeof r.q==="string"?JSON.parse(r.q):r.q;if(q&&q.mode){Q=q;Q.step=7;render();scrollTo({top:0});toast("فتحت تسعيرة "+(r.emp||""))}}catch(err){toast("ما قدرت أفتحها")}return}
  const t=e.target.closest("button");if(!t)return;const d=t.dataset;
  if(d.mode){if(Q.mode&&Q.mode!==d.mode)Q.pax.forEach(p=>{p.price="";p.comm=""});Q.mode=d.mode;Q.cur="";go(1);return}
+ if(d.dest!=null){Q.pv=0;}
  if(d.dest!=null){if(Q.dest!==d.dest){Q.optId="";Q.days="";Q.hotel="";Q.from=""}Q.dest=d.dest;const l=CATALOG.trips.filter(x=>x.dest===Q.dest&&!x.hot);if(l.length===1)pickOpt(l[0].id);go(2);return}
  if(t.id==="addDest"){const v=$("#newDest").value.trim();if(!v){toast("اكتب اسم الوجهة");return}Q.dest=v;Q.optId="";Q.days="";Q.hotel="";Q.from="";go(2);return}
+ if(d.promo){Q.pv=1;render();scrollTo({top:0});return}
+ if(d.papt){Q.papt=d.papt;Q.pv=2;render();scrollTo({top:0});return}
+ if(d.popt){pickPromo(d.popt);return}
  if(d.hot!=null){const h=CATALOG.trips.find(x=>x.id===d.hot);if(h){Q.dest=h.dest;pickOpt(h.id);Q.offer=true;const ds=tripDates();if(ds.length===1){Q.date=ds[0];go(4)}else go(3)}return}
  if(d.opt!=null){pickOpt(d.opt);render();return}
  if(d.days){Q.days=+d.days;render();return}

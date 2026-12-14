@@ -644,6 +644,2186 @@
    ],
    "comm": {},
    "seasons": []
+  },
+  {
+   "id": "nd-dmm-13",
+   "promo": "bh-national",
+   "airport": "DMM",
+   "period": "dec",
+   "periodLabel": "رحلات نهاية السنة",
+   "dest": "طرابزون",
+   "hotel": "فندق أوكسيا",
+   "from": "الدمام",
+   "airline": "",
+   "days": [
+    7
+   ],
+   "weight": 30,
+   "weekday": 6,
+   "seasons": [
+    {
+     "month": "2026-12",
+     "dates": [
+      "2026-12-19"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 135,
+       "childBed": 135,
+       "childNoBed": 125,
+       "infant": 80,
+       "singleDiff": 80,
+       "t_adult": 10,
+       "t_childBed": 10,
+       "t_childNoBed": 10
+      },
+      "sar": {
+       "adult": 1350,
+       "childBed": 1350,
+       "childNoBed": 1250,
+       "infant": 800,
+       "singleDiff": 800,
+       "t_adult": 100,
+       "t_childBed": 100,
+       "t_childNoBed": 100
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 10,
+   "toursMand": true,
+   "eid": false,
+   "extras": [
+    "مواصلات من وإلى المطار مع الإفطار: 15 د.ب"
+   ],
+   "note": "الجولات والمواصلات إلزامية 10 د.ب (100 ريال) لكل مسافر عمره سنتين فأكثر · مواصلات من وإلى المطار مع الإفطار: 15 د.ب · الإفطار والمواصلات غير مشمولة · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": true,
+   "seats": 10,
+   "hot": true,
+   "title": "طرابزون 7 أيام — عروض اليوم الوطني"
+  },
+  {
+   "id": "nd-dmm-1",
+   "promo": "bh-national",
+   "airport": "DMM",
+   "period": "eid",
+   "periodLabel": "رحلات عيد الفطر",
+   "dest": "طرابزون",
+   "hotel": "فندق أوكسيا",
+   "from": "الدمام",
+   "airline": "",
+   "days": [
+    7
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-05"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 169,
+       "childBed": 169,
+       "childNoBed": 149,
+       "infant": 80,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1690,
+       "childBed": 1690,
+       "childNoBed": 1490,
+       "infant": 800,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": true,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "طرابزون 7 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-dmm-2",
+   "promo": "bh-national",
+   "airport": "DMM",
+   "period": "eid",
+   "periodLabel": "رحلات عيد الفطر",
+   "dest": "إسطنبول",
+   "hotel": "فندق دورا",
+   "from": "الدمام",
+   "airline": "",
+   "days": [
+    7
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-05"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 169,
+       "childBed": 169,
+       "childNoBed": 149,
+       "infant": 80,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1690,
+       "childBed": 1690,
+       "childNoBed": 1490,
+       "infant": 800,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": true,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "إسطنبول 7 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-dmm-3",
+   "promo": "bh-national",
+   "airport": "DMM",
+   "period": "eid",
+   "periodLabel": "رحلات عيد الفطر",
+   "dest": "أرمينيا",
+   "hotel": "فندق شيراك",
+   "from": "الدمام",
+   "airline": "",
+   "days": [
+    7
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-05"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 159,
+       "infant": 80,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1590,
+       "infant": 800,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": true,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "أرمينيا 7 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-dmm-4",
+   "promo": "bh-national",
+   "airport": "DMM",
+   "period": "eid",
+   "periodLabel": "رحلات عيد الفطر",
+   "dest": "سوتشي",
+   "hotel": "فندق أتلانتيك",
+   "from": "الدمام",
+   "airline": "",
+   "days": [
+    7
+   ],
+   "weight": 23,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-05"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 159,
+       "infant": 80,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1590,
+       "infant": 800,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": true,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 23 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "سوتشي 7 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-dmm-5",
+   "promo": "bh-national",
+   "airport": "DMM",
+   "period": "eid",
+   "periodLabel": "رحلات عيد الفطر",
+   "dest": "أرمينيا - إسطنبول",
+   "hotel": "فندق شيراك + دورا",
+   "from": "الدمام",
+   "airline": "",
+   "days": [
+    8
+   ],
+   "weight": 23,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-05"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 159,
+       "infant": 90,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1590,
+       "infant": 900,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": true,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 23 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "أرمينيا - إسطنبول 8 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-dmm-6",
+   "promo": "bh-national",
+   "airport": "DMM",
+   "period": "eid",
+   "periodLabel": "رحلات عيد الفطر",
+   "dest": "أرمينيا - جورجيا",
+   "hotel": "فندق شيراك",
+   "from": "الدمام",
+   "airline": "",
+   "days": [
+    8
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-05"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 159,
+       "infant": 90,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1590,
+       "infant": 900,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": true,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "أرمينيا - جورجيا 8 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-dmm-7",
+   "promo": "bh-national",
+   "airport": "DMM",
+   "period": "spring",
+   "periodLabel": "رحلات الربيع (مارس – مايو)",
+   "dest": "طرابزون",
+   "hotel": "فندق أوكسيا",
+   "from": "الدمام",
+   "airline": "",
+   "days": [
+    7
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-12",
+      "2027-03-19",
+      "2027-03-26"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 99,
+       "childBed": 99,
+       "childNoBed": 99,
+       "infant": 80,
+       "singleDiff": 80,
+       "t_adult": 31,
+       "t_childBed": 31,
+       "t_childNoBed": 31
+      },
+      "sar": {
+       "adult": 990,
+       "childBed": 990,
+       "childNoBed": 990,
+       "infant": 800,
+       "singleDiff": 800,
+       "t_adult": 310,
+       "t_childBed": 310,
+       "t_childNoBed": 310
+      }
+     }
+    },
+    {
+     "month": "2027-04",
+     "dates": [
+      "2027-04-02",
+      "2027-04-09",
+      "2027-04-16",
+      "2027-04-23",
+      "2027-04-30"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 99,
+       "childBed": 99,
+       "childNoBed": 99,
+       "infant": 80,
+       "singleDiff": 80,
+       "t_adult": 31,
+       "t_childBed": 31,
+       "t_childNoBed": 31
+      },
+      "sar": {
+       "adult": 990,
+       "childBed": 990,
+       "childNoBed": 990,
+       "infant": 800,
+       "singleDiff": 800,
+       "t_adult": 310,
+       "t_childBed": 310,
+       "t_childNoBed": 310
+      }
+     }
+    },
+    {
+     "month": "2027-05",
+     "dates": [
+      "2027-05-07",
+      "2027-05-21",
+      "2027-05-28"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 99,
+       "childBed": 99,
+       "childNoBed": 99,
+       "infant": 80,
+       "singleDiff": 80,
+       "t_adult": 31,
+       "t_childBed": 31,
+       "t_childNoBed": 31
+      },
+      "sar": {
+       "adult": 990,
+       "childBed": 990,
+       "childNoBed": 990,
+       "infant": 800,
+       "singleDiff": 800,
+       "t_adult": 310,
+       "t_childBed": 310,
+       "t_childNoBed": 310
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": true,
+   "eid": false,
+   "extras": [],
+   "note": "الجولات والمواصلات إلزامية 31 د.ب (310 ريال) لكل مسافر عمره سنتين فأكثر · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "طرابزون 7 أيام — عروض اليوم الوطني"
+  },
+  {
+   "id": "nd-dmm-8",
+   "promo": "bh-national",
+   "airport": "DMM",
+   "period": "spring",
+   "periodLabel": "رحلات الربيع (مارس – مايو)",
+   "dest": "إسطنبول",
+   "hotel": "فندق دورا",
+   "from": "الدمام",
+   "airline": "",
+   "days": [
+    7
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-12",
+      "2027-03-19",
+      "2027-03-26"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 99,
+       "childBed": 99,
+       "childNoBed": 99,
+       "infant": 80,
+       "singleDiff": 80,
+       "t_adult": 31,
+       "t_childBed": 31,
+       "t_childNoBed": 31
+      },
+      "sar": {
+       "adult": 990,
+       "childBed": 990,
+       "childNoBed": 990,
+       "infant": 800,
+       "singleDiff": 800,
+       "t_adult": 310,
+       "t_childBed": 310,
+       "t_childNoBed": 310
+      }
+     }
+    },
+    {
+     "month": "2027-04",
+     "dates": [
+      "2027-04-02",
+      "2027-04-09",
+      "2027-04-16",
+      "2027-04-23",
+      "2027-04-30"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 99,
+       "childBed": 99,
+       "childNoBed": 99,
+       "infant": 80,
+       "singleDiff": 80,
+       "t_adult": 31,
+       "t_childBed": 31,
+       "t_childNoBed": 31
+      },
+      "sar": {
+       "adult": 990,
+       "childBed": 990,
+       "childNoBed": 990,
+       "infant": 800,
+       "singleDiff": 800,
+       "t_adult": 310,
+       "t_childBed": 310,
+       "t_childNoBed": 310
+      }
+     }
+    },
+    {
+     "month": "2027-05",
+     "dates": [
+      "2027-05-07",
+      "2027-05-21",
+      "2027-05-28"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 99,
+       "childBed": 99,
+       "childNoBed": 99,
+       "infant": 80,
+       "singleDiff": 80,
+       "t_adult": 31,
+       "t_childBed": 31,
+       "t_childNoBed": 31
+      },
+      "sar": {
+       "adult": 990,
+       "childBed": 990,
+       "childNoBed": 990,
+       "infant": 800,
+       "singleDiff": 800,
+       "t_adult": 310,
+       "t_childBed": 310,
+       "t_childNoBed": 310
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": true,
+   "eid": false,
+   "extras": [],
+   "note": "الجولات والمواصلات إلزامية 31 د.ب (310 ريال) لكل مسافر عمره سنتين فأكثر · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "إسطنبول 7 أيام — عروض اليوم الوطني"
+  },
+  {
+   "id": "nd-dmm-9",
+   "promo": "bh-national",
+   "airport": "DMM",
+   "period": "spring",
+   "periodLabel": "رحلات الربيع (مارس – مايو)",
+   "dest": "أرمينيا",
+   "hotel": "فندق شيراك",
+   "from": "الدمام",
+   "airline": "",
+   "days": [
+    7
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-12",
+      "2027-03-19",
+      "2027-03-26"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 159,
+       "infant": 80,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1590,
+       "infant": 800,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": "inc",
+   "toursMand": false,
+   "eid": false,
+   "extras": [],
+   "note": "الجولات والمواصلات مشمولة · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "أرمينيا 7 أيام — عروض اليوم الوطني"
+  },
+  {
+   "id": "nd-dmm-10",
+   "promo": "bh-national",
+   "airport": "DMM",
+   "period": "spring",
+   "periodLabel": "رحلات الربيع (مارس – مايو)",
+   "dest": "سوتشي",
+   "hotel": "فندق أتلانتيك",
+   "from": "الدمام",
+   "airline": "",
+   "days": [
+    7
+   ],
+   "weight": 23,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-12",
+      "2027-03-19",
+      "2027-03-26"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 159,
+       "infant": 80,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1590,
+       "infant": 800,
+       "singleDiff": 800
+      }
+     }
+    },
+    {
+     "month": "2027-04",
+     "dates": [
+      "2027-04-02",
+      "2027-04-09",
+      "2027-04-16",
+      "2027-04-23",
+      "2027-04-30"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 159,
+       "infant": 80,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1590,
+       "infant": 800,
+       "singleDiff": 800
+      }
+     }
+    },
+    {
+     "month": "2027-05",
+     "dates": [
+      "2027-05-07",
+      "2027-05-21",
+      "2027-05-28"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 159,
+       "infant": 80,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1590,
+       "infant": 800,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": "inc",
+   "toursMand": false,
+   "eid": false,
+   "extras": [],
+   "note": "الجولات والمواصلات مشمولة · وزن 23 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "سوتشي 7 أيام — عروض اليوم الوطني"
+  },
+  {
+   "id": "nd-dmm-11",
+   "promo": "bh-national",
+   "airport": "DMM",
+   "period": "spring",
+   "periodLabel": "رحلات الربيع (مارس – مايو)",
+   "dest": "أرمينيا - إسطنبول",
+   "hotel": "فندق شيراك + دورا",
+   "from": "الدمام",
+   "airline": "",
+   "days": [
+    8
+   ],
+   "weight": 23,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-12",
+      "2027-03-19",
+      "2027-03-26"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 159,
+       "infant": 90,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1590,
+       "infant": 900,
+       "singleDiff": 800
+      }
+     }
+    },
+    {
+     "month": "2027-04",
+     "dates": [
+      "2027-04-02",
+      "2027-04-09",
+      "2027-04-16",
+      "2027-04-23",
+      "2027-04-30"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 159,
+       "infant": 90,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1590,
+       "infant": 900,
+       "singleDiff": 800
+      }
+     }
+    },
+    {
+     "month": "2027-05",
+     "dates": [
+      "2027-05-07",
+      "2027-05-21",
+      "2027-05-28"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 159,
+       "infant": 90,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1590,
+       "infant": 900,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": "inc",
+   "toursMand": false,
+   "eid": false,
+   "extras": [],
+   "note": "الجولات والمواصلات مشمولة · وزن 23 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "أرمينيا - إسطنبول 8 أيام — عروض اليوم الوطني"
+  },
+  {
+   "id": "nd-dmm-12",
+   "promo": "bh-national",
+   "airport": "DMM",
+   "period": "spring",
+   "periodLabel": "رحلات الربيع (مارس – مايو)",
+   "dest": "أرمينيا - جورجيا",
+   "hotel": "فندق شيراك",
+   "from": "الدمام",
+   "airline": "",
+   "days": [
+    8
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-12",
+      "2027-03-19",
+      "2027-03-26"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 159,
+       "infant": 90,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1590,
+       "infant": 900,
+       "singleDiff": 800
+      }
+     }
+    },
+    {
+     "month": "2027-04",
+     "dates": [
+      "2027-04-02",
+      "2027-04-09",
+      "2027-04-16",
+      "2027-04-23",
+      "2027-04-30"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 159,
+       "infant": 90,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1590,
+       "infant": 900,
+       "singleDiff": 800
+      }
+     }
+    },
+    {
+     "month": "2027-05",
+     "dates": [
+      "2027-05-07",
+      "2027-05-21",
+      "2027-05-28"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 159,
+       "infant": 90,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1590,
+       "infant": 900,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": false,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "أرمينيا - جورجيا 8 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-bah-14",
+   "promo": "bh-national",
+   "airport": "BAH",
+   "period": "dec",
+   "periodLabel": "رحلات نهاية السنة",
+   "dest": "إسطنبول",
+   "hotel": "فندق دورا",
+   "from": "البحرين",
+   "airline": "",
+   "days": [
+    7
+   ],
+   "weight": 30,
+   "weekday": 6,
+   "seasons": [
+    {
+     "month": "2026-12",
+     "dates": [
+      "2026-12-19"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 139,
+       "childBed": 139,
+       "childNoBed": 125,
+       "infant": 80,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1390,
+       "childBed": 1390,
+       "childNoBed": 1250,
+       "infant": 800,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 21,
+   "toursMand": false,
+   "eid": false,
+   "extras": [
+    "إضافة الإفطار ومواصلات المطار: 11 د.ب"
+   ],
+   "note": "الجولات والمواصلات اختيارية 21 د.ب (210 ريال) · إضافة الإفطار ومواصلات المطار: 11 د.ب · الإفطار ومواصلات المطار غير مشمولة · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": true,
+   "seats": 10,
+   "hot": true,
+   "title": "إسطنبول 7 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 21,
+    "sar": 210,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-bah-15",
+   "promo": "bh-national",
+   "airport": "BAH",
+   "period": "jan",
+   "periodLabel": "رحلات يناير",
+   "dest": "طرابزون",
+   "hotel": "فندق أوكسيا",
+   "from": "البحرين",
+   "airline": "",
+   "days": [
+    8
+   ],
+   "weight": 30,
+   "weekday": 6,
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-02",
+      "2027-01-09",
+      "2027-01-16",
+      "2027-01-23",
+      "2027-01-30"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 179,
+       "childBed": 179,
+       "childNoBed": 160,
+       "infant": 80,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1790,
+       "childBed": 1790,
+       "childNoBed": 1600,
+       "infant": 800,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": false,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "طرابزون 8 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-bah-16",
+   "promo": "bh-national",
+   "airport": "BAH",
+   "period": "jan",
+   "periodLabel": "رحلات يناير",
+   "dest": "إسطنبول",
+   "hotel": "فندق دورا",
+   "from": "البحرين",
+   "airline": "",
+   "days": [
+    8
+   ],
+   "weight": 30,
+   "weekday": 6,
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-02",
+      "2027-01-09",
+      "2027-01-16",
+      "2027-01-23",
+      "2027-01-30"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 179,
+       "childBed": 179,
+       "childNoBed": 160,
+       "infant": 80,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1790,
+       "childBed": 1790,
+       "childNoBed": 1600,
+       "infant": 800,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": false,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "إسطنبول 8 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-bah-17",
+   "promo": "bh-national",
+   "airport": "BAH",
+   "period": "jan",
+   "periodLabel": "رحلات يناير",
+   "dest": "إسطنبول - طرابزون",
+   "hotel": "فندق دورا + أوكسيا",
+   "from": "البحرين",
+   "airline": "",
+   "days": [
+    8
+   ],
+   "weight": 30,
+   "weekday": 6,
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-02",
+      "2027-01-09",
+      "2027-01-16",
+      "2027-01-23",
+      "2027-01-30"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 180,
+       "infant": 90,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1800,
+       "infant": 900,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": false,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "إسطنبول - طرابزون 8 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-bah-18",
+   "promo": "bh-national",
+   "airport": "BAH",
+   "period": "jan",
+   "periodLabel": "رحلات يناير",
+   "dest": "طرابزون - إسطنبول",
+   "hotel": "فندق أوكسيا + دورا",
+   "from": "البحرين",
+   "airline": "",
+   "days": [
+    8
+   ],
+   "weight": 30,
+   "weekday": 6,
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-02",
+      "2027-01-09",
+      "2027-01-16",
+      "2027-01-23",
+      "2027-01-30"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 180,
+       "infant": 90,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1800,
+       "infant": 900,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": false,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "طرابزون - إسطنبول 8 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-bah-19",
+   "promo": "bh-national",
+   "airport": "BAH",
+   "period": "jan",
+   "periodLabel": "رحلات يناير",
+   "dest": "أرمينيا",
+   "hotel": "فندق شيراك",
+   "from": "البحرين",
+   "airline": "",
+   "days": [
+    7
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-01",
+      "2027-01-08",
+      "2027-01-15",
+      "2027-01-22",
+      "2027-01-29"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 170,
+       "infant": 80,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1700,
+       "infant": 800,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": false,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "أرمينيا 7 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-bah-20",
+   "promo": "bh-national",
+   "airport": "BAH",
+   "period": "jan",
+   "periodLabel": "رحلات يناير",
+   "dest": "أرمينيا - إسطنبول",
+   "hotel": "فندق شيراك + دورا",
+   "from": "البحرين",
+   "airline": "",
+   "days": [
+    8
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-01",
+      "2027-01-08",
+      "2027-01-15",
+      "2027-01-22",
+      "2027-01-29"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 249,
+       "childBed": 249,
+       "childNoBed": 200,
+       "infant": 90,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 2490,
+       "childBed": 2490,
+       "childNoBed": 2000,
+       "infant": 900,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": false,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "أرمينيا - إسطنبول 8 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-bah-21",
+   "promo": "bh-national",
+   "airport": "BAH",
+   "period": "jan",
+   "periodLabel": "رحلات يناير",
+   "dest": "إسطنبول - أرمينيا",
+   "hotel": "فندق دورا + شيراك",
+   "from": "البحرين",
+   "airline": "",
+   "days": [
+    7
+   ],
+   "weight": 30,
+   "weekday": 6,
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-02",
+      "2027-01-09",
+      "2027-01-16",
+      "2027-01-23",
+      "2027-01-30"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 239,
+       "childBed": 239,
+       "childNoBed": 200,
+       "infant": 90,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 2390,
+       "childBed": 2390,
+       "childNoBed": 2000,
+       "infant": 900,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": false,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "إسطنبول - أرمينيا 7 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-bah-22",
+   "promo": "bh-national",
+   "airport": "BAH",
+   "period": "eid",
+   "periodLabel": "رحلات عيد الفطر",
+   "dest": "طرابزون",
+   "hotel": "فندق أوكسيا",
+   "from": "البحرين",
+   "airline": "",
+   "days": [
+    8
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-05"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 169,
+       "childBed": 169,
+       "childNoBed": 150,
+       "infant": 80,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1690,
+       "childBed": 1690,
+       "childNoBed": 1500,
+       "infant": 800,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": true,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "طرابزون 8 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-bah-23",
+   "promo": "bh-national",
+   "airport": "BAH",
+   "period": "eid",
+   "periodLabel": "رحلات عيد الفطر",
+   "dest": "إسطنبول",
+   "hotel": "فندق دورا",
+   "from": "البحرين",
+   "airline": "",
+   "days": [
+    7
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-05"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 169,
+       "childBed": 169,
+       "childNoBed": 150,
+       "infant": 80,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1690,
+       "childBed": 1690,
+       "childNoBed": 1500,
+       "infant": 800,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": true,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "إسطنبول 7 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-bah-24",
+   "promo": "bh-national",
+   "airport": "BAH",
+   "period": "eid",
+   "periodLabel": "رحلات عيد الفطر",
+   "dest": "أرمينيا",
+   "hotel": "فندق شيراك",
+   "from": "البحرين",
+   "airline": "",
+   "days": [
+    7
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-05"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 170,
+       "infant": 80,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1700,
+       "infant": 800,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": true,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "أرمينيا 7 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-bah-25",
+   "promo": "bh-national",
+   "airport": "BAH",
+   "period": "eid",
+   "periodLabel": "رحلات عيد الفطر",
+   "dest": "أرمينيا - إسطنبول",
+   "hotel": "فندق شيراك + دورا",
+   "from": "البحرين",
+   "airline": "",
+   "days": [
+    8
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-05"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 249,
+       "childBed": 249,
+       "childNoBed": 200,
+       "infant": 90,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 2490,
+       "childBed": 2490,
+       "childNoBed": 2000,
+       "infant": 900,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": true,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "أرمينيا - إسطنبول 8 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-bah-26",
+   "promo": "bh-national",
+   "airport": "BAH",
+   "period": "eid",
+   "periodLabel": "رحلات عيد الفطر",
+   "dest": "إسطنبول - أرمينيا",
+   "hotel": "فندق دورا + شيراك",
+   "from": "البحرين",
+   "airline": "",
+   "days": [
+    7
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-05"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 239,
+       "childBed": 239,
+       "childNoBed": 200,
+       "infant": 90,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 2390,
+       "childBed": 2390,
+       "childNoBed": 2000,
+       "infant": 900,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": false,
+   "eid": true,
+   "extras": [],
+   "note": "الجولات والمواصلات اختيارية 31 د.ب (310 ريال) · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "إسطنبول - أرمينيا 7 أيام — عروض اليوم الوطني",
+   "toursOpt": {
+    "bhd": 31,
+    "sar": 310,
+    "minAge": 2
+   }
+  },
+  {
+   "id": "nd-bah-27",
+   "promo": "bh-national",
+   "airport": "BAH",
+   "period": "spring",
+   "periodLabel": "رحلات الربيع (مارس – مايو)",
+   "dest": "طرابزون",
+   "hotel": "فندق أوكسيا",
+   "from": "البحرين",
+   "airline": "",
+   "days": [
+    8
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-12",
+      "2027-03-19",
+      "2027-03-26"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 99,
+       "childBed": 99,
+       "childNoBed": 99,
+       "infant": 80,
+       "singleDiff": 80,
+       "t_adult": 31,
+       "t_childBed": 31,
+       "t_childNoBed": 31
+      },
+      "sar": {
+       "adult": 990,
+       "childBed": 990,
+       "childNoBed": 990,
+       "infant": 800,
+       "singleDiff": 800,
+       "t_adult": 310,
+       "t_childBed": 310,
+       "t_childNoBed": 310
+      }
+     }
+    },
+    {
+     "month": "2027-04",
+     "dates": [
+      "2027-04-02",
+      "2027-04-09",
+      "2027-04-16",
+      "2027-04-23",
+      "2027-04-30"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 99,
+       "childBed": 99,
+       "childNoBed": 99,
+       "infant": 80,
+       "singleDiff": 80,
+       "t_adult": 31,
+       "t_childBed": 31,
+       "t_childNoBed": 31
+      },
+      "sar": {
+       "adult": 990,
+       "childBed": 990,
+       "childNoBed": 990,
+       "infant": 800,
+       "singleDiff": 800,
+       "t_adult": 310,
+       "t_childBed": 310,
+       "t_childNoBed": 310
+      }
+     }
+    },
+    {
+     "month": "2027-05",
+     "dates": [
+      "2027-05-07",
+      "2027-05-21",
+      "2027-05-28"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 99,
+       "childBed": 99,
+       "childNoBed": 99,
+       "infant": 80,
+       "singleDiff": 80,
+       "t_adult": 31,
+       "t_childBed": 31,
+       "t_childNoBed": 31
+      },
+      "sar": {
+       "adult": 990,
+       "childBed": 990,
+       "childNoBed": 990,
+       "infant": 800,
+       "singleDiff": 800,
+       "t_adult": 310,
+       "t_childBed": 310,
+       "t_childNoBed": 310
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": true,
+   "eid": false,
+   "extras": [],
+   "note": "الجولات والمواصلات إلزامية 31 د.ب (310 ريال) لكل مسافر عمره سنتين فأكثر · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "طرابزون 8 أيام — عروض اليوم الوطني"
+  },
+  {
+   "id": "nd-bah-28",
+   "promo": "bh-national",
+   "airport": "BAH",
+   "period": "spring",
+   "periodLabel": "رحلات الربيع (مارس – مايو)",
+   "dest": "إسطنبول",
+   "hotel": "فندق دورا",
+   "from": "البحرين",
+   "airline": "",
+   "days": [
+    7
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-12",
+      "2027-03-19",
+      "2027-03-26"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 99,
+       "childBed": 99,
+       "childNoBed": 99,
+       "infant": 80,
+       "singleDiff": 80,
+       "t_adult": 31,
+       "t_childBed": 31,
+       "t_childNoBed": 31
+      },
+      "sar": {
+       "adult": 990,
+       "childBed": 990,
+       "childNoBed": 990,
+       "infant": 800,
+       "singleDiff": 800,
+       "t_adult": 310,
+       "t_childBed": 310,
+       "t_childNoBed": 310
+      }
+     }
+    },
+    {
+     "month": "2027-04",
+     "dates": [
+      "2027-04-02",
+      "2027-04-09",
+      "2027-04-16",
+      "2027-04-23",
+      "2027-04-30"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 99,
+       "childBed": 99,
+       "childNoBed": 99,
+       "infant": 80,
+       "singleDiff": 80,
+       "t_adult": 31,
+       "t_childBed": 31,
+       "t_childNoBed": 31
+      },
+      "sar": {
+       "adult": 990,
+       "childBed": 990,
+       "childNoBed": 990,
+       "infant": 800,
+       "singleDiff": 800,
+       "t_adult": 310,
+       "t_childBed": 310,
+       "t_childNoBed": 310
+      }
+     }
+    },
+    {
+     "month": "2027-05",
+     "dates": [
+      "2027-05-07",
+      "2027-05-21",
+      "2027-05-28"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 99,
+       "childBed": 99,
+       "childNoBed": 99,
+       "infant": 80,
+       "singleDiff": 80,
+       "t_adult": 31,
+       "t_childBed": 31,
+       "t_childNoBed": 31
+      },
+      "sar": {
+       "adult": 990,
+       "childBed": 990,
+       "childNoBed": 990,
+       "infant": 800,
+       "singleDiff": 800,
+       "t_adult": 310,
+       "t_childBed": 310,
+       "t_childNoBed": 310
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": true,
+   "eid": false,
+   "extras": [],
+   "note": "الجولات والمواصلات إلزامية 31 د.ب (310 ريال) لكل مسافر عمره سنتين فأكثر · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "إسطنبول 7 أيام — عروض اليوم الوطني"
+  },
+  {
+   "id": "nd-bah-29",
+   "promo": "bh-national",
+   "airport": "BAH",
+   "period": "spring",
+   "periodLabel": "رحلات الربيع (مارس – مايو)",
+   "dest": "أرمينيا",
+   "hotel": "فندق شيراك",
+   "from": "البحرين",
+   "airline": "",
+   "days": [
+    7
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-12",
+      "2027-03-19",
+      "2027-03-26"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 159,
+       "infant": 80,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1590,
+       "infant": 800,
+       "singleDiff": 800
+      }
+     }
+    },
+    {
+     "month": "2027-04",
+     "dates": [
+      "2027-04-02",
+      "2027-04-09",
+      "2027-04-16",
+      "2027-04-23",
+      "2027-04-30"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 159,
+       "infant": 80,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1590,
+       "infant": 800,
+       "singleDiff": 800
+      }
+     }
+    },
+    {
+     "month": "2027-05",
+     "dates": [
+      "2027-05-07",
+      "2027-05-21",
+      "2027-05-28"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 199,
+       "childBed": 199,
+       "childNoBed": 159,
+       "infant": 80,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 1990,
+       "childBed": 1990,
+       "childNoBed": 1590,
+       "infant": 800,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": "inc",
+   "toursMand": false,
+   "eid": false,
+   "extras": [],
+   "note": "الجولات والمواصلات مشمولة · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "أرمينيا 7 أيام — عروض اليوم الوطني"
+  },
+  {
+   "id": "nd-bah-30",
+   "promo": "bh-national",
+   "airport": "BAH",
+   "period": "spring",
+   "periodLabel": "رحلات الربيع (مارس – مايو)",
+   "dest": "أرمينيا - إسطنبول",
+   "hotel": "فندق شيراك + دورا",
+   "from": "البحرين",
+   "airline": "",
+   "days": [
+    8
+   ],
+   "weight": 30,
+   "weekday": 5,
+   "seasons": [
+    {
+     "month": "2027-03",
+     "dates": [
+      "2027-03-12",
+      "2027-03-19",
+      "2027-03-26"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 249,
+       "childBed": 249,
+       "childNoBed": 200,
+       "infant": 90,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 2490,
+       "childBed": 2490,
+       "childNoBed": 2000,
+       "infant": 900,
+       "singleDiff": 800
+      }
+     }
+    },
+    {
+     "month": "2027-04",
+     "dates": [
+      "2027-04-02",
+      "2027-04-09",
+      "2027-04-16",
+      "2027-04-23",
+      "2027-04-30"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 249,
+       "childBed": 249,
+       "childNoBed": 200,
+       "infant": 90,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 2490,
+       "childBed": 2490,
+       "childNoBed": 2000,
+       "infant": 900,
+       "singleDiff": 800
+      }
+     }
+    },
+    {
+     "month": "2027-05",
+     "dates": [
+      "2027-05-07",
+      "2027-05-21",
+      "2027-05-28"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 249,
+       "childBed": 249,
+       "childNoBed": 200,
+       "infant": 90,
+       "singleDiff": 80
+      },
+      "sar": {
+       "adult": 2490,
+       "childBed": 2490,
+       "childNoBed": 2000,
+       "infant": 900,
+       "singleDiff": 800
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": "inc",
+   "toursMand": false,
+   "eid": false,
+   "extras": [],
+   "note": "الجولات والمواصلات مشمولة · وزن 30 كيلو · 10 مقاعد فقط لكل تاريخ",
+   "noBreakfast": false,
+   "seats": 10,
+   "hot": true,
+   "title": "أرمينيا - إسطنبول 8 أيام — عروض اليوم الوطني"
   }
  ]
 }
