@@ -367,13 +367,13 @@ function isHot(){const o=opt();return !!(o&&o.hot)}
 const PAPT={BAH:{t:"مطار البحرين الدولي",f:"🇧🇭"},DMM:{t:"مطار الدمام الدولي",f:"🇸🇦"}};
 const PER_ORDER=["dec","jan","eid","spring"];
 function promoDates(t){const td=todayStr();return (t.seasons||[]).flatMap(s=>s.dates||[]).filter(d=>d>=td).sort()}
-function promoTrips(a){return CATALOG.trips.filter(t=>t.promo==="bh-national"&&seeTrip(t)&&hotLive(t)&&(!a||t.airport===a)&&promoDates(t).length)}
+function promoTrips(a){return CATALOG.trips.filter(t=>!!t.promo&&seeTrip(t)&&hotLive(t)&&(!a||t.airport===a)&&promoDates(t).length)}
 function promoView(){
- if(Q.pv===1)return `<div class="promoHead">🇧🇭 عروض اليوم الوطني البحريني</div><h2>من أي مطار؟</h2><p class="sub">اختر مطار السفر عشان تطلع لك الباقات.</p>
+ if(Q.pv===1)return `<div class="promoHead">🔥 ${esc(CATALOG.promoLabel||"عروض حصرية")}</div><h2>من أي مطار؟</h2><p class="sub">اختر مطار السفر عشان تطلع لك الباقات.</p>
   <div class="big">${Object.entries(PAPT).map(([k,a])=>`<button class="opt" data-papt="${k}"><span class="ic">${a.f}</span><span><b>${a.t}</b><small>${promoTrips(k).length} باقة</small></span></button>`).join("")}</div>`;
  const list=promoTrips(Q.papt),k=curK(),A=PAPT[Q.papt]||PAPT.BAH;
  const groups=PER_ORDER.map(p=>[p,list.filter(t=>t.period===p)]).filter(([,l])=>l.length);
- return `<div class="promoHead">🇧🇭 عروض اليوم الوطني البحريني · ${A.f} ${A.t}</div><h2>اختر الباقة</h2><p class="sub">كل تاريخ 10 مقاعد فقط · الأسعار للشخص.</p>
+ return `<div class="promoHead">🔥 ${esc(CATALOG.promoLabel||"عروض حصرية")} · ${A.f} ${A.t}</div><h2>اختر الباقة</h2><p class="sub">كل تاريخ 10 مقاعد فقط · الأسعار للشخص.</p>
  ${groups.map(([p,l])=>`<div class="pgH">${esc(l[0].periodLabel)}</div><div class="big">${l.map(t=>{const pr=((t.seasons[0]||{}).prices||{})[k]||{};const ds=promoDates(t);
   return `<button class="opt popt" data-popt="${esc(t.id)}"><span class="ic">🔥</span><span style="flex:1"><b>${esc(t.dest)} · ${t.days[0]} أيام${t.eid?' <i class="eidT">رحلة العيد</i>':""}</b>
   <small>${esc(t.hotel)} · ${ds.length===1?wd(ds[0])+" "+arD(ds[0]):"كل "+WD[t.weekday]+" ("+ds.length+" تواريخ)"}</small>
@@ -384,7 +384,7 @@ function pickPromo(id){const o=CATALOG.trips.find(t=>t.id===id);if(!o)return;Q.d
  Q.inc.breakfast=o.noBreakfast?0:1;Q.inc.flight=1;Q.inc.hotel=1;
  Q.pax.forEach(p=>fillPrice(p,true));applyToursOpt();const ds=tripDates();if(ds.length===1){Q.date=ds[0];go(4)}else go(3)}
 V[1]=()=>{if(Q.pv)return promoView();const dests=[...new Set(CATALOG.trips.filter(t=>!t.hot&&seeTrip(t)).map(t=>t.dest))];const hot=hotTrips();
- return `${promoTrips().length?`<button class="promoBtn" data-promo="1"><span class="pf">🇧🇭</span><span><b>عروض اليوم الوطني البحريني</b><small>عروض حصرية · كل تاريخ 10 مقاعد فقط · اضغط واختر المطار</small></span><span class="pa">←</span></button>`:""}<h2>اختر الوجهة</h2><p class="sub">الوجهات المسجلة عندنا، أو اكتب وجهة ثانية.</p>
+ return `${promoTrips().length?`<button class="promoBtn" data-promo="1"><span class="pf">🔥</span><span><b>${esc(CATALOG.promoLabel||"عروض حصرية")}</b><small>عروض حصرية · كل تاريخ 10 مقاعد فقط · اضغط واختر المطار</small></span><span class="pa">←</span></button>`:""}<h2>اختر الوجهة</h2><p class="sub">الوجهات المسجلة عندنا، أو اكتب وجهة ثانية.</p>
  ${hot.length?`<div class="big" style="margin-bottom:12px">${hot.map(h=>{const fp=fromPrice(h);const ds=(h.seasons||[]).flatMap(s=>s.dates||[]).filter(x=>x>=todayStr()).sort();return `<button class="opt hotopt" data-hot="${esc(h.id)}"><span class="ic">🔥</span><span><b>${esc(h.title||("آخر المقاعد — "+h.dest))}</b><small>${esc(h.dest)}${h.hotel?" · "+esc(h.hotel):""}${ds.length?" · "+ds.map(arD).join("، "):""}${fp?" · البالغ "+fmt(fp)+" "+CUR():""}${h.note?" · "+esc(h.note):""}</small></span></button>`}).join("")}</div>`:""}
  <div class="big">${dests.map(d=>{const n=CATALOG.trips.filter(t=>t.dest===d);const days=[...new Set(n.flatMap(t=>t.days||[]))].sort((a,b)=>a-b);
   return `<button class="opt ${Q.dest===d?"sel":""}" data-dest="${esc(d)}"><span class="ic">✈️</span><span><b>${esc(d)}</b><small>${days.length?days.join("، ")+" أيام":""}${n.some(t=>fromPrice(t))?" · فيها أسعار":""}</small></span></button>`}).join("")||`<div class="msg warn">ما فيه وجهات محفوظة لين الحين.</div>`}</div>
