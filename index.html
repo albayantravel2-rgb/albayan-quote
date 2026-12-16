@@ -425,7 +425,7 @@ function paxRow(p,i){const age=p.dob?ageAt(p.dob,Q.date):p.age;return `<div clas
  ${p._edit?`<div class="conf full" style="grid-column:1/-1;margin-top:6px">
    <label class="f full">الاسم<input data-p="name" value="${esc(p.name)}"></label>
    <label class="f">تاريخ الميلاد<input data-p="dob" type="date" value="${esc(p.dob)}"></label>
-   <label class="f">انتهاء الجواز<input data-p="exp" type="date" value="${esc(p.exp||"")}"></label>
+   <label class="f">انتهاء الجواز<input data-p="exp" type="date" value="${esc(p.exp||"")}"></label>${isAdm()?`<label class="f">رقم الجواز (للإدارة)<input data-p="pno" value="${esc(p.pno||"")}" style="direction:ltr;text-align:left"></label>`:""}
    <label class="f">الفئة<select data-p="cat">${Object.entries(CAT).map(([k,v])=>`<option value="${k}" ${p.cat===k?"selected":""}>${v}</option>`).join("")}</select></label>
    <button class="btn pri full" data-done="${i}">تم</button></div>`:""}</div>`}
 V[5]=()=>{const off=Q.mode==="office";const missing=Q.pax.some(p=>p.price===""||p.price==null);
@@ -434,7 +434,7 @@ V[5]=()=>{const off=Q.mode==="office";const missing=Q.pax.some(p=>p.price===""||
  ${Q.pax.map((p,i)=>{const age=p.dob?ageAt(p.dob,Q.date):null;return `<div class="card" data-i="${i}">
   <div class="row" style="justify-content:space-between;margin-bottom:8px"><b style="font-size:17px">${i+1}. ${esc(p.name)||"مسافر"}</b><span class="tag">${age!=null?age+" سنة":"العمر غير معروف"}</span></div>${expBad(p)?`<div class="expw" style="margin-bottom:8px">⚠️ ${expMsg(p)} — تقدر تكمل، وبيطلع تنبيه للعميل في التسعيرة</div>`:""}
   <div class="conf"><label class="f">الفئة<select data-p="cat">${Object.entries(CAT).map(([k,v])=>`<option value="${k}" ${p.cat===k?"selected":""}>${v} (${CAT_AGE[k]})</option>`).join("")}</select></label>
-  <label class="f">انتهاء الجواز<input data-p="exp" type="date" value="${esc(p.exp||"")}"></label>
+  <label class="f">انتهاء الجواز<input data-p="exp" type="date" value="${esc(p.exp||"")}"></label>${isAdm()?`<label class="f">رقم الجواز (للإدارة)<input data-p="pno" value="${esc(p.pno||"")}" style="direction:ltr;text-align:left"></label>`:""}
   <label class="f">سعر الرحلة (${CUR()})<input data-p="price" type="number" inputmode="decimal" value="${esc(p.price)}"></label>
   <label class="f">الفيزا (إذا عليها مبلغ)<input data-p="visa" type="number" inputmode="decimal" value="${esc(p.visa)}"></label>
   <label class="f">الجولات (إذا عليها مبلغ)<input data-p="tours" type="number" inputmode="decimal" value="${esc(p.tours)}"></label>
@@ -454,6 +454,7 @@ V[7]=()=>{const c=calc(),off=Q.mode==="office",C=CUR();
  return `<h2>التسعيرة جاهزة</h2><p class="sub">المتبقي <b>${fmt(c.remain)} ${C}</b>${off?` · صافي المطلوب من المكتب ${fmt(c.net)} ${C}`:""}</p>
  <div class="prev"><canvas id="cv"></canvas></div><div class="card"><div class="f" style="margin-bottom:6px;color:var(--mut);font-size:13px">العملة</div><div class="chips"><button class="chip ${curK()==="sar"?"on":""}" data-cur="sar">🇸🇦 ريال سعودي</button><button class="chip ${curK()==="bhd"?"on":""}" data-cur="bhd">🇧🇭 دينار بحريني</button></div></div>
  <div class="row" style="margin-bottom:12px"><button class="btn pri" id="bCopy" style="flex:1">نسخ صورة التسعيرة</button><button class="btn" id="bSave" style="flex:1">حفظ / مشاركة</button></div>
+ ${isAdm()?`<div class="card" style="border:2px dashed #94a3b8"><b>🔒 بيانات الحجز — للإدارة فقط (ما تطلع في صورة التسعيرة)</b><div style="font-size:13px;margin:8px 0;white-space:pre-wrap;line-height:1.7">${esc(bookText())}</div><button class="btn pri" id="bBook" style="width:100%">نسخ بيانات الحجز</button></div>`:""}
  <div class="card"><div class="grid2">
   <label class="f">اسم ${off?"المكتب":"العميل"}<input data-q="client" value="${esc(Q.client)}" placeholder="اختياري"></label>
   <label class="f">${off?"المدفوع من المكتب":"المدفوع"}<input data-q="paid" type="number" inputmode="decimal" value="${esc(Q.paid)}"></label>
@@ -481,6 +482,7 @@ function canNext(){switch(Q.step){
 const API="https://script.google.com/macros/s/AKfycbxUtuhtdYHISA2eVXANDRqj6A-S5HvAItc_cJaRLFOqq5H-GRAtKIoAOD76DkT73M4D_A/exec";
 let AUTH=null;try{AUTH=JSON.parse(localStorage.getItem("albayan_auth"))}catch(e){}
 const OFFICES={"4321":"السعودية","1234":"البحرين","3591":"الإدارة"};
+const isAdm=()=>!!(AUTH&&AUTH.pin==="3591");
 if(AUTH&&!AUTH.office)AUTH.office=OFFICES[AUTH.pin]||"";
 const toEn=s=>String(s||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
 function showGate(){$("#gLogo").src=LOGO1;$("#gate").classList.add("show");$("#gPin").hidden=false;$("#gName").hidden=true;$("#gT").textContent="أدخل الرقم السري";$("#gPin").value="";$("#gErr").textContent="";setTimeout(()=>$("#gPin").focus(),50)}
@@ -565,6 +567,7 @@ $("#app").addEventListener("click",e=>{if(e.target.id==="bOut"){e.preventDefault
  if(d.tg){if(d.tg==="offer"&&isHot()){Q.offer=true;toast("عرض آخر المقاعد — التخفيض إلزامي");render();return}Q[d.tg]=!Q[d.tg];render();return}
  if(d.cur){if(curK()===d.cur)return;Q.cur=d.cur;Q.pax.forEach(p=>{fillPrice(p,true)});applyToursOpt();if(Q.rooms.single)Q.single=singleDiff()*Q.rooms.single;else Q.single="";["paid","disc","fine"].forEach(k=>{if(num(Q[k]))Q[k]=Math.round((d.cur==="bhd"?num(Q[k])/10:num(Q[k])*10)*100)/100});render();toast(d.cur==="bhd"?"صارت الأسعار بالدينار البحريني":"صارت الأسعار بالريال السعودي");return}
  if(d.inc){Q.inc[d.inc]=Q.inc[d.inc]?0:1;render();return}
+ if(t.id==="bBook"){copyBook();return}
  if(t.id==="bCopy"){copyImg(t);return}
  if(t.id==="bSave"){logQuote();makeBlob().then(saveBlob);return}
  if(t.id==="admR"){loadAdmin();return}
@@ -629,10 +632,10 @@ $("#ppFile").onchange=async e=>{const files=[...e.target.files];if(!files.length
  const ok=ims.filter(Boolean);let res=[];
  try{const parts=[];for(let i=0;i<ok.length;i+=4)parts.push(ok.slice(i,i+4));res=(await Promise.all(parts.map(aiRead))).flat()}catch(err){res=[]}
  for(let i=0;i<ok.length;i++){let x=res[i],r=null;
-  if(x&&!x.unreadable&&(x.first||x.last))r={name:[x.first,x.last].filter(Boolean).join(" ").toUpperCase(),dob:/^\d{4}-\d{2}-\d{2}$/.test(String(x.dob||""))?x.dob:"",exp:/^\d{4}-\d{2}-\d{2}$/.test(String(x.exp||""))?x.exp:""};
+  if(x&&!x.unreadable&&(x.first||x.last))r={name:[x.first,x.last].filter(Boolean).join(" ").toUpperCase(),dob:/^\d{4}-\d{2}-\d{2}$/.test(String(x.dob||""))?x.dob:"",exp:/^\d{4}-\d{2}-\d{2}$/.test(String(x.exp||""))?x.exp:"",pno:String(x.pno||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12),sex:/^[MF]$/i.test(String(x.sex||""))?String(x.sex).toUpperCase():"",first:String(x.first||"").toUpperCase().slice(0,40),last:String(x.last||"").toUpperCase().slice(0,40),fa:String(x.first_ar||"").slice(0,40),la:String(x.last_ar||"").slice(0,40),nat:String(x.nat||"").slice(0,30)};
   if(!r){st.innerHTML=`<div class="msg ok"><span class="spin"></span> جاري المحاولة بالطريقة الاحتياطية…</div>`;try{r=await mrzRead(ok[i])}catch(_){r=null}}
   if(!r){bad++;continue}
-  Q.pax.push({name:shortName(r.name).slice(0,80),dob:r.dob,exp:r.exp||"",cat:r.dob&&Q.date?catFor(ageAt(r.dob,Q.date)):"adult",price:"",visa:"",tours:"",comm:""});added++}
+  Q.pax.push({name:shortName(r.name).slice(0,80),dob:r.dob,exp:r.exp||"",pno:r.pno||"",sex:r.sex||"",first:r.first||"",last:r.last||"",fa:r.fa||"",la:r.la||"",nat:r.nat||"",cat:r.dob&&Q.date?catFor(ageAt(r.dob,Q.date)):"adult",price:"",visa:"",tours:"",comm:""});added++}
  bad+=ims.length-ok.length;
  render();$("#ppStatus").innerHTML=`<div class="msg ${bad||!added?"warn":"ok"}">انضاف ${added} ${added===1?"مسافر":"مسافرين"}${bad?` · ${bad} صورة ما انقرت — جرّب صورة أوضح أو أضف يدوي`:""} — راجع الأسماء والتواريخ.</div>`;
 };
@@ -754,6 +757,20 @@ function layout(ctx,draw){
 function drawQuote(cv){const m=document.createElement("canvas").getContext("2d");const H=layout(m,false);cv.width=W;cv.height=H;const ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);layout(ctx,true)}
 async function makeBlob(){await ensureAssets();const cv=document.createElement("canvas");drawQuote(cv);return await new Promise(r=>cv.toBlob(r,"image/png"))}
 function fname(){return `تسعيرة ${Q.dest||"رحلة"} ${Q.qno}.png`.replace(/[\\/:*?"<>|]+/g," ")}
+function bookText(){const c=calc(),C=CUR(),sx={M:"ذكر",F:"أنثى"};
+ const L=["بيانات الحجز — "+(Q.qno||""),
+  "الوجهة: "+(Q.dest||"—")+" | الذهاب: "+(Q.date||"—")+" | الأيام: "+(Q.days||"—")+" | الطيران من: "+(Q.from||"—"),
+  "الفندق: "+(Q.hotel||"—")+" | الغرف: "+(roomsText()||"—"),
+  "العملة: "+C+(Q.offer||isHot()?" | عرض تخفيضات":""),
+  "المسافرون:"];
+ Q.pax.forEach((p,i)=>{const full=[p.first,p.last].filter(Boolean).join(" "),ar=[p.fa,p.la].filter(Boolean).join(" ");
+  L.push((i+1)+") "+(p.name||"—")+(full&&full!==p.name?" ("+full+")":"")+(ar?" | "+ar:"")+" | الجواز: "+(p.pno||"—")+" | الميلاد: "+(p.dob||"—")+" | الانتهاء: "+(p.exp||"—")+" | "+(sx[p.sex]||"—")+(p.nat?" | "+p.nat:"")+" | "+(CAT[p.cat]||"—")+" | المبلغ: "+fmt(c.rows[i]))});
+ L.push("الإجمالي: "+fmt(c.total)+" "+C+" | المدفوع: "+fmt(num(Q.paid))+" | المتبقي: "+fmt(c.remain));
+ if(Q.client)L.push("العميل: "+Q.client);
+ return L.join("\n")}
+async function copyBook(){const s=bookText();
+ try{await navigator.clipboard.writeText(s);toast("✅ انسخت بيانات الحجز")}
+ catch(e){const a=document.createElement("textarea");a.value=s;a.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("✅ انسخت بيانات الحجز")}catch(_){toast("ما قدرت أنسخ")}a.remove()}}
 let lastBlob=null;
 async function saveBlob(b){try{const f=new File([b],fname(),{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}const u=URL.createObjectURL(b),el=document.createElement("a");el.href=u;el.download=fname();document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("⬇️ نزلت الصورة")}catch(e){if(e&&e.name==="AbortError")return;showOv(b,true)}}
 function showOv(b,noSave){lastBlob=b;$("#ovImg").src=URL.createObjectURL(b);$("#ovSave").style.display=noSave?"none":"";$("#imgOv").classList.add("show")}
