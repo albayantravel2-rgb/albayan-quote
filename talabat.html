@@ -102,18 +102,21 @@ const MN=['يناير','فبراير','مارس','أبريل','مايو','يون
 const PK=[['a','بالغ','11 سنة وفوق'],['cb','طفل بسرير','من 6 لأقل من 11'],['cn','طفل بدون سرير','من 2 لأقل من 6'],['inf','رضيع','أقل من سنتين'],['sg','زيادة الغرفة المفردة','على سعر الشخص']];
 const TASKS=[['ad','إعلان البيان','بوست وستوري للبيان والمسار'],['offers','ملف العروض PDF','ويضاف لموقع التسعيرات'],['bc','برودكاست واتساب','رسالة العرض'],['prog','ملف برنامج رحلة بس','بدون إعلان']];
 const INC=[['fl','الطيران'],['ht','الفندق'],['bf','الإفطار'],['tr','المواصلات (استقبال وتوديع)'],['tu','الجولات السياحية']];
+const INCX=[...INC,['tt','المواصلات والجولات السياحية']];
 const TN={ad:'إعلان البيان',offers:'ملف العروض',bc:'برودكاست',prog:'برنامج رحلة'};
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const MONTHS=[...Array(12)].map((_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()+i,1);return d.getFullYear()+'-'+String(d.getMonth()).padStart(2,'0')});
 const mLabel=k=>{const[y,m]=k.split('-');return MN[+m]+' '+y};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const newTrip=()=>({dest:'',destX:'',air:'',hotels:[],hotelX:'',prices:{},dmode:'',dates:'',wd:'',months:[],noEid:false,days:'',nights:'',fl:'',flX:'',ft:'',ftX:'',prg:'',prgX:'',tours:'',toursAmt:'',tag:'',tagX:'',extras:[],oldPrice:'',svc:'',svcX:'',tamara:'',bg:'',note:''});
+const newTrip=()=>({dest:'',destX:'',air:'',hotels:[],hotelX:'',prices:{},dmode:'',dates:'',wd:'',months:[],noEid:false,days:'',nights:'',fl:'',flX:'',flSame:'',flGoN:'',flBackN:'',flGo:'',flBack:'',flW:'',flWX:'',ft:'',ftX:'',prg:'',prgX:'',tours:'',toursAmt:'',tag:'',tagX:'',extras:[],oldPrice:'',svc:'',svcX:'',tamara:'',bg:'',note:''});
 const fresh=()=>({editId:null,tasks:[],progOn:'',bc:{occ:'',time:'',seats:'',addons:''},ofName:'',trips:[newTrip()],at:'tasks',rev:false});
 let S;try{S=JSON.parse(localStorage.getItem('albayan_form_v2'))}catch(e){}
 if(!S||!S.trips)S=fresh();
 const save=()=>{try{localStorage.setItem('albayan_form_v2',JSON.stringify(S))}catch(e){}};
 const has=x=>S.tasks.includes(x);
-const D=t=>t.dest==='x'?t.destX.trim():t.dest;
+const D=t=>t.dest==='x'?(+t.destN>1?[...Array(+t.destN)].map((_,k)=>(t['dn'+k]||'').trim()).filter(Boolean).join(' و '):(t.destX||'').trim()):t.dest;
+const PG=t=>combo(t)&&t.hotels.length>1?[t.hotels.join(' + ')]:t.hotels;
+const cities=t=>D(t).split(/\s+و\s*/).filter(Boolean);
 const combo=t=>/ و/.test(D(t));
 const wdOf=t=>{if(t.wd!=='')return +t.wd;const d=D(t);if(d in WD)return WD[d];if(d.startsWith('طرابزون'))return t.air==='مطار الدمام'?6:5;return 5};
 function dates(t){if(t.dmode==='list')return t.dates.split(/[\s,،]+/).filter(Boolean);const w=wdOf(t),o=[];[...t.months].sort().forEach(k=>{const[y,m]=k.split('-').map(Number);for(let d=1;d<=31;d++){const x=new Date(y,m,d);if(x.getMonth()!==m)break;if(x.getDay()===w&&x>=today)o.push(String(d).padStart(2,'0')+'.'+String(m+1).padStart(2,'0')+'.'+y)}});return o}
@@ -135,9 +138,9 @@ function steps(){
  if(has('offers'))L.push({id:'ofName'});
  S.trips.forEach((t,i)=>{
   ['dest','air','hotels','dmode','days'].forEach(s=>L.push({id:s+':'+i}));
-  L.push({id:'prices:'+i});
   if(combo(t))L.push({id:'nights:'+i});
-  INC.forEach(([k])=>L.push({id:'inc_'+k+':'+i}));
+  L.push({id:'prices:'+i});
+  INC.forEach(([k])=>{if(k==='tr')L.push({id:'trtu:'+i});if((k==='tr'||k==='tu')&&t.trtu==='link'){if(k==='tr')L.push({id:'inc_tt:'+i});return}L.push({id:'inc_'+k+':'+i})});
   if(!t.inc||t.inc.fl?.s!=='no'||t.inc.fl?.m==='price')['fl','ft'].forEach(s=>L.push({id:s+':'+i}));
   L.push({id:'prg:'+i});
   if(has('ad'))['tag','extras','svc','tamara','bg'].forEach(s=>L.push({id:s+':'+i}));
@@ -151,7 +154,7 @@ const V={ // view + validation per step
  progOn:()=>({h:'تبي ملف برنامج الرحلة مع الإعلان؟',b:opt('progOn',[['yes','إي، مع ملف رحلة'],['no','لا، بدون ملف']]),ok:()=>(S.progOn)?true:'اختار وحدة'}),
  bc:()=>({h:'تفاصيل البرودكاست',s:'اللي ما تعرفه خله فاضي',b:`<label class="f">المناسبة أو الفترة</label>${field('bc.occ','مثال: إجازة نهاية السنة')}<label class="f">وقت الإقلاع</label>${field('bc.time','مثال: 3:50 فجر الجمعة')}<label class="f">عدد المقاعد لكل رحلة</label>${field('bc.seats','مثال: 10','inputmode="numeric"')}`}),
  ofName:()=>({h:'وش اسم العرض؟',s:'يطلع على الزر الأحمر بموقع التسعيرات',b:field('ofName','مثال: عروض اليوم الوطني البحريني'),ok:()=>(S.ofName.trim())?true:'اكتب اسم العرض'}),
- dest:i=>{const t=S.trips[i];return{h:'وين الرحلة؟',b:opt(T(i)+'dest',[...DESTS.map(d=>[d,d]),['x','وجهة ثانية']],0,1)+(t.dest==='x'?`<label class="f">اكتب الوجهة</label>${field(T(i)+'destX','مثال: أذربيجان')}`:''),ok:()=>(D(t))?true:'اختار الوجهة',stay:v=>v==='x'}},
+ dest:i=>{const t=S.trips[i];return{h:'وين الرحلة؟',b:opt(T(i)+'dest',[...DESTS.map(d=>[d,d]),['x','وجهة ثانية']],0,1)+(t.dest==='x'?`<label class="f">وجهة وحدة ولا أكثر؟</label>`+opt(T(i)+'destN',[['1','وجهة وحدة'],['2','وجهتين'],['3','3 وجهات'],['4','4 وجهات']],0,1)+(t.destN==='1'?`<label class="f">اكتب الوجهة</label>${field(T(i)+'destX','مثال: أذربيجان')}`:+t.destN>1?[...Array(+t.destN)].map((_,k)=>`<label class="f">الوجهة ${k+1}</label>${field(T(i)+'dn'+k,k?'مثال: طرابزون':'مثال: إسطنبول')}`).join(''):''):''),ok:()=>t.dest==='x'&&!t.destN?'وجهة وحدة ولا أكثر؟':t.dest==='x'&&+t.destN>1&&[...Array(+t.destN)].some((_,k)=>!(t['dn'+k]||'').trim())?'اكتب كل الوجهات':(D(t))?true:'اختار الوجهة',stay:v=>v==='x'||/^[1-4]$/.test(v)}},
  air:i=>({h:'السفر من وين؟',b:opt(T(i)+'air',[['مطار البحرين','مطار البحرين'],['مطار الدمام','مطار الدمام']]),ok:()=>(S.trips[i].air)?true:'اختار المطار'}),
  hotels:i=>{const t=S.trips[i],hs=HOTELS[D(t)]||[],extra=t.hotels.filter(h=>!hs.includes(h));return{h:'أي فندق؟',s:'لو أكثر من فندق اختارهم كلهم، كل فندق بنحط له سعره',b:(hs.length?opt(T(i)+'hotels',hs.map(h=>[h,h]),1):'')+`<label class="f">${hs.length?'إضافة فندق آخر':'اكتب اسم الفندق'}</label><div class="row">${field(T(i)+'hotelX','مثال: فندق 4 نجوم')}<button class="btn" style="flex:0 0 auto" data-add="${i}">أضف</button></div>`+(extra.length?`<div class="tags">${extra.map(h=>`<button data-rm="${i}" data-v="${esc(h)}">${esc(h)} ✕</button>`).join('')}</div>`:''),ok:()=>(t.hotels.length)?true:'اختار أو اكتب فندق'}},
  dmode:i=>{const t=S.trips[i],dl=dates(t);let b=opt(T(i)+'dmode',[['wd','يوم ثابت كل أسبوع','مثل كل جمعة من شهر كذا'],['list','تواريخ معينة','أكتبها بنفسي']]);
@@ -160,12 +163,19 @@ const V={ // view + validation per step
   else b+=`<div class="dates" id="dl">${dl.map(x=>'<span>'+x+'</span>').join('')}</div>`;
   return{h:'التواريخ؟',b,ok:()=>(dates(t).length)?true:'حدد التواريخ',stay:()=>1}},
  days:i=>{const t=S.trips[i];return{h:'كم يوم الرحلة؟',b:opt(T(i)+'days',['4','5','6','7','8','9','10'].map(d=>[d,d+' أيام']),0,1)+`<label class="f">أو اكتبها</label>${field(T(i)+'days','مثال: 7 أيام 6 ليالي')}`,ok:()=>(t.days)?true:'اختار عدد الأيام'}},
- prices:i=>{const t=S.trips[i];return{h:'الأسعار بالدينار',s:'الريال ينحسب لحاله (×10). الرضيع والمفردة لو خليتها فاضية تنحسب المعتاد',b:t.hotels.map(h=>`<div class="hname">${esc(h)}</div>`+PK.map(([k,l,s])=>{const v=t.prices[h]?.[k]??'',ph=defP(t,k);return `<div class="price"><div>${l}<small>${s}</small></div><input inputmode="decimal" data-h="${esc(h)}" data-p="${k}" data-i="${i}" value="${esc(v)}" placeholder="${ph}"><div class="s">${sar(v||ph)}</div></div>`}).join('')).join(''),ok:()=>(t.hotels.every(h=>t.prices[h]?.a))?true:'اكتب سعر البالغ لكل فندق'}},
- nights:i=>({h:'كم ليلة بكل مدينة؟',b:field(T(i)+'nights','مثال: 3 إسطنبول + 3 طرابزون')}),
- fl:i=>{const t=S.trips[i];return{h:'الطيران والوزن؟',b:opt(T(i)+'fl',[['مباشر 30','طيران مباشر','30 كيلو'],['دولي وداخلي 20','دولي وداخلي','20 كيلو'],['x','غيره']])+(t.fl==='x'?`<label class="f">اكتبه</label>${field(T(i)+'flX','مثال: مباشر 20 كيلو')}`:''),ok:()=>(t.fl)?true:'اختار وحدة',stay:v=>v==='x'}},
+ prices:i=>{const t=S.trips[i];return{h:'الأسعار بالدينار',s:(PG(t).length===1&&t.hotels.length>1?'سعر واحد للباقة كاملة. ':'')+'الريال ينحسب لحاله (×10). الرضيع والمفردة لو خليتها فاضية تنحسب المعتاد',b:PG(t).map(h=>`<div class="hname">${esc(h)}</div>`+PK.map(([k,l,s])=>{const v=t.prices[h]?.[k]??'',ph=defP(t,k);return `<div class="price"><div>${l}<small>${s}</small></div><input inputmode="decimal" data-h="${esc(h)}" data-p="${k}" data-i="${i}" value="${esc(v)}" placeholder="${ph}"><div class="s">${sar(v||ph)}</div></div>`}).join('')).join(''),ok:()=>(PG(t).every(h=>t.prices[h]?.a))?true:'اكتب سعر البالغ لكل فندق'}},
+ nights:i=>{const t=S.trips[i],c=cities(t);return{h:'كم ليلة بكل وجهة؟',s:'تنكتب تحت عدد الأيام بالإعلان',b:c.map((x,k)=>`<div class="price"><div>${esc(x)}</div><input inputmode="numeric" data-f="${T(i)}nt${k}" value="${esc(t['nt'+k]||'')}" placeholder="عدد الليالي"><div class="s">ليالي</div></div>`).join(''),ok:()=>c.every((_,k)=>(t['nt'+k]||'').trim())?true:'اكتب عدد الليالي لكل وجهة'}},
+ fl:i=>{const t=S.trips[i],P=T(i),DT=[['مباشر','مباشر'],['ترانزيت','ترانزيت']];
+  let b=`<label class="f">طيران الذهاب نفس طيران العودة؟</label>`+opt(P+'flSame',[['yes','إي، نفس الطيران'],['no','لا، يختلف']]);
+  if(t.flSame==='yes')b+=`<label class="f">اسم شركة الطيران</label>${field(P+'flGoN','مثال: فلاي ون')}`;
+  if(t.flSame==='no')b+=`<label class="f">اسم طيران الذهاب</label>${field(P+'flGoN','مثال: فلاي ون')}<label class="f">اسم طيران العودة</label>${field(P+'flBackN','مثال: طيران الخليج')}`;
+  b+=`<label class="f">طيران الذهاب مباشر ولا ترانزيت؟</label>`+opt(P+'flGo',DT,0,1)+`<label class="f">طيران العودة مباشر ولا ترانزيت؟</label>`+opt(P+'flBack',DT,0,1);
+  b+=`<label class="f">الوزن؟</label>`+opt(P+'flW',[['30','30 كيلو'],['20','20 كيلو'],['x','غيره']],0,1)+(t.flW==='x'?field(P+'flWX','مثال: 23 كيلو'):'');
+  return{h:'الطيران؟',b,ok:()=>!t.flSame?'طيران الذهاب نفس العودة ولا لا؟':(t.flSame==='no'&&!(t.flGoN||'').trim())?'اكتب اسم طيران الذهاب':(t.flSame==='no'&&!(t.flBackN||'').trim())?'اكتب اسم طيران العودة':!t.flGo?'الذهاب مباشر ولا ترانزيت؟':!t.flBack?'العودة مباشر ولا ترانزيت؟':!t.flW||(t.flW==='x'&&!(t.flWX||'').trim())?'حدد الوزن':true,stay:()=>1}},
  ft:i=>{const t=S.trips[i];return{h:'أوقات وأرقام الرحلات؟',b:opt(T(i)+'ft',[['saved','نفس المعتادة'],['sys','من السيستم'],['later','تتحدد بعدين'],['x','بكتبها']])+(t.ft==='x'?`<label class="f">اكتبها</label>${area(T(i)+'ftX','ذهاب: ...\nعودة: ...')}`:''),ok:()=>(t.ft)?true:'اختار وحدة',stay:v=>v==='x'}},
  prg:i=>{const t=S.trips[i];return{h:'البرنامج اليومي للرحلة؟',b:opt(T(i)+'prg',[['sys','من السيستم'],['saved','نفس المعتاد لهالوجهة'],['x','بكتبه'],['none','بدون']])+(t.prg==='x'?`<label class="f">اكتب البرنامج</label>${area(T(i)+'prgX','اليوم 1: ...\nاليوم 2: ...')}`:''),ok:()=>(t.prg)?true:'اختار وحدة',stay:v=>v==='x'}},
- ...Object.fromEntries(INC.map(([k,n])=>['inc_'+k,i=>{const t=S.trips[i];t.inc=t.inc||{};const c=t.inc[k]=t.inc[k]||{};const P=T(i)+'inc.'+k+'.';
+ trtu:i=>({h:'المواصلات والجولات السياحية مرتبطة ببعض ولا منفصلة؟',b:opt(T(i)+'trtu',[['link','مرتبطة ببعض','سؤال واحد لهم الاثنين'],['sep','منفصلة','كل وحدة بسؤالها']]),ok:()=>(S.trips[i].trtu)?true:'اختار وحدة'}),
+ ...Object.fromEntries(INCX.map(([k,n])=>['inc_'+k,i=>{const t=S.trips[i];t.inc=t.inc||{};const c=t.inc[k]=t.inc[k]||{};const P=T(i)+'inc.'+k+'.';
   let b=opt(P+'s',[['yes','إي، شامل'],['no','لا، مو شامل']]);
   if(c.s==='no'){b+=`<label class="f">بدون ولا بسعر؟</label>`+opt(P+'m',[['none','بدون'],['price','بسعر']]);
    if(c.m==='price')b+=`<label class="f">السعر بالدينار للشخص</label>${field(P+'p','مثال: 11','inputmode="decimal"')}<div class="note">${esc(sar(c.p))}</div><label class="f">إلزامي ولا اختياري؟</label>`+opt(P+'req',[['req','إلزامي'],['opt','اختياري']])}
@@ -178,8 +188,8 @@ const V={ // view + validation per step
  note:i=>({h:'في شي ثاني؟',s:'اختياري. فندق جديد؟ حط رابط موقعه بالخريطة هني',b:area(T(i)+'note','أي ملاحظة')}),
  more:i=>{const nx=S.trips.length>i+1;return{h:'في رحلة ثانية بنفس الطلب؟',s:nx?'ترى في رحلة بعدها، لو اخترت «لا» تنحذف':'',b:`<div class="opts"><button class="o${nx?' on':''}" data-more="new" data-i="${i}"><span>إي، رحلة جديدة${nx?'<small>تكمل على الرحلة '+(i+2)+'</small>':''}</span></button>${nx?'':`<button class="o" data-more="copy" data-i="${i}"><span>إي، نفس اللي قبل مع تعديل</span></button>`}<button class="o" data-more="no" data-i="${i}"><span>لا، خلصنا</span></button></div>`,nonav:1}},
 };
-const sec={tasks:'نوع الطلب',progOn:'ملف البرنامج',bc:'البرودكاست',ofName:'اسم العرض',dest:'الوجهة',air:'السفر من',hotels:'الفندق',dmode:'التواريخ',days:'المدة',prices:'الأسعار',nights:'الليالي',fl:'نوع الطيران والوزن',ft:'أوقات الرحلات',prg:'البرنامج اليومي',tours:'الجولات',tag:'الشريط',extras:'إضافات',svc:'الخدمات',tamara:'تحت يمين',bg:'الخلفية',note:'ملاحظة',...Object.fromEntries(INC.map(([k,n])=>['inc_'+k,n]))};
-function priceLines(t){return t.hotels.map(h=>{const p=t.prices[h]||{};return h+'\n'+PK.map(([k,l])=>{const v=p[k]||defP(t,k);return v?'  • '+l+': '+v+' دينار = '+sar(v):''}).filter(Boolean).join('\n')}).join('\n')}
+const sec={tasks:'نوع الطلب',progOn:'ملف البرنامج',bc:'البرودكاست',ofName:'اسم العرض',dest:'الوجهة',air:'السفر من',hotels:'الفندق',dmode:'التواريخ',days:'المدة',prices:'الأسعار',nights:'الليالي',fl:'الطيران',ft:'أوقات الرحلات',prg:'البرنامج اليومي',tours:'الجولات',trtu:'المواصلات والجولات',tag:'الشريط',extras:'إضافات',svc:'الخدمات',tamara:'تحت يمين',bg:'الخلفية',note:'ملاحظة',...Object.fromEntries(INCX.map(([k,n])=>['inc_'+k,n]))};
+function priceLines(t){return PG(t).map(h=>{const p=t.prices[h]||{};return h+'\n'+PK.map(([k,l])=>{const v=p[k]||defP(t,k);return v?'  • '+l+': '+v+' دينار = '+sar(v):''}).filter(Boolean).join('\n')}).join('\n')}
 function ans(id,i){const t=S.trips[i];switch(id){
  case'tasks':return S.tasks.map(x=>TN[x]).join(' + ');
  case'progOn':return S.progOn==='yes'?'مع ملف رحلة':'بدون ملف';
@@ -188,8 +198,10 @@ function ans(id,i){const t=S.trips[i];switch(id){
  case'dest':return D(t);case'air':return t.air;case'hotels':return t.hotels.join('، ');
  case'dmode':{const dl=dates(t);return t.dmode==='wd'?'كل '+WDN[wdOf(t)]+' من '+[...t.months].sort().map(mLabel).join('، ')+(t.noEid?' (بدون رحلات العيدين)':'')+'\n('+dl.join(' - ')+')':dl.join(' - ')}
  case'days':return /^\d+$/.test(t.days)?t.days+' أيام':t.days;
- case'prices':return priceLines(t);case'nights':return t.nights||'—';
- case'fl':return t.fl==='x'?t.flX:t.fl==='مباشر 30'?'طيران مباشر، 30 كيلو':'دولي وداخلي، 20 كيلو';
+ case'prices':return priceLines(t);case'nights':{const c=cities(t);return c.some((_,k)=>t['nt'+k])?c.map((x,k)=>(t['nt'+k]||'؟')+' ليالي '+x).join('، '):t.nights||'—'}
+ case'trtu':return t.trtu==='link'?'مرتبطة ببعض':'منفصلة';
+ case'fl':{if(!t.flSame)return t.fl==='x'?t.flX:t.fl==='مباشر 30'?'طيران مباشر، 30 كيلو':'دولي وداخلي، 20 كيلو';const w=t.flW==='x'?t.flWX:t.flW+' كيلو',g=(t.flGoN||'').trim(),r=(t.flBackN||'').trim();
+  return t.flSame==='yes'?'نفس الطيران ذهاب وعودة'+(g?' ('+g+')':'')+'\nالذهاب: '+t.flGo+'\nالعودة: '+t.flBack+'\nالوزن: '+w:'الذهاب: '+g+'، '+t.flGo+'\nالعودة: '+r+'، '+t.flBack+'\nالوزن: '+w}
  case'ft':return{saved:'نفس المعتادة',sys:'من السيستم',later:'تتحدد بعدين'}[t.ft]||t.ftX;
  case'prg':return{sys:'من السيستم',saved:'نفس المعتاد لهالوجهة',none:'بدون'}[t.prg]||t.prgX;
  default:if(id.startsWith('inc_')){const c=(t.inc||{})[id.slice(4)]||{};return c.s==='yes'?'شامل':c.s==='no'?(c.m==='price'?'مو شامل، بسعر '+c.p+' دينار = '+sar(c.p)+' للشخص ('+(c.req==='req'?'إلزامي':'اختياري')+')':'مو شامل، بدون'):'؟'}
@@ -260,7 +272,7 @@ function addDate(i){const el=app.querySelector('.dp');if(!el||!el.value){documen
  const key=v=>v.split('.').reverse().join('');const L=t.dates.split(' ').filter(Boolean);if(!L.includes(x))L.push(x);L.sort((a,b)=>key(a)<key(b)?-1:1);t.dates=L.join(' ');show()}
 app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();if(e.target.dataset.f?.endsWith('.hotelX'))app.querySelector('[data-add]').click();else document.getElementById('nx')?.click()}});
 
-const USERS={'3913':{name:'سيد محمد حسين',role:'staff'},'3591':{name:'محمد إبراهيم',role:'admin'}};
+const USERS={'3913':{name:'سيد محمد حسين',role:'staff'},'3591':{name:'محمد إبراهيم',role:'admin'},'1234':{name:'محمد حسن (المسار)',role:'staff'}};
 let PIN='';try{PIN=localStorage.getItem('albayan_form_pin')||''}catch(e){}
 let ok=!!USERS[PIN];
 const U=()=>USERS[PIN]||{name:'',role:''};
