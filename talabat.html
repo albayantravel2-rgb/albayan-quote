@@ -115,7 +115,7 @@ const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate
 const MONTHS=[...Array(12)].map((_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()+i,1);return d.getFullYear()+'-'+String(d.getMonth()).padStart(2,'0')});
 const mLabel=k=>{const[y,m]=k.split('-');return MN[+m]+' '+y};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const newTrip=()=>({dest:'',destX:'',air:'',hotels:[],hotelX:'',prices:{},dmode:'',dates:'',wd:'',months:[],noEid:false,days:'',nights:'',fl:'',flX:'',flSame:'',flGoN:'',flBackN:'',flGo:'',flBack:'',flW:'',flWX:'',ft:'',ftX:'',prg:'',prgX:'',tours:'',toursAmt:'',tag:'',tagX:'',extras:[],oldPrice:'',svc:'',svcX:'',tamara:'',bg:'',note:''});
+const newTrip=()=>({dest:'',destX:'',air:'',hotels:[],hotelX:'',prices:{},dmode:'',dates:'',wd:'',months:[],noEid:false,days:'',nights:'',fl:'',flX:'',flSame:'',flGoN:'',flBackN:'',flGo:'',flBack:'',flW:'',flWX:'',flWB:'',flWBX:'',ft:'',ftX:'',prg:'',prgX:'',tours:'',toursAmt:'',tag:'',tagX:'',extras:[],oldPrice:'',svc:'',svcX:'',tamara:'',bg:'',note:''});
 const fresh=()=>({editId:null,tasks:[],progOn:'',bc:{occ:'',time:'',seats:'',addons:''},ofName:'',trips:[newTrip()],at:'tasks',rev:false});
 let S;try{S=JSON.parse(localStorage.getItem('albayan_form_v2'))}catch(e){}
 if(!S||!S.trips)S=fresh();
@@ -176,9 +176,10 @@ const V={ // view + validation per step
   let b=`<label class="f">طيران الذهاب نفس طيران العودة؟</label>`+opt(P+'flSame',[['yes','إي، نفس الطيران'],['no','لا، يختلف']]);
   if(t.flSame==='yes')b+=`<label class="f">اسم شركة الطيران</label>${field(P+'flGoN','مثال: فلاي ون')}`;
   if(t.flSame==='no')b+=`<label class="f">اسم طيران الذهاب</label>${field(P+'flGoN','مثال: فلاي ون')}<label class="f">اسم طيران العودة</label>${field(P+'flBackN','مثال: طيران الخليج')}`;
-  b+=`<label class="f">طيران الذهاب مباشر ولا ترانزيت؟</label>`+opt(P+'flGo',DT,0,1)+`<label class="f">طيران العودة مباشر ولا ترانزيت؟</label>`+opt(P+'flBack',DT,0,1);
-  b+=`<label class="f">الوزن؟</label>`+opt(P+'flW',[['30','30 كيلو'],['20','20 كيلو'],['x','غيره']],0,1)+(t.flW==='x'?field(P+'flWX','مثال: 23 كيلو'):'');
-  return{h:'الطيران؟',b,ok:()=>!t.flSame?'طيران الذهاب نفس العودة ولا لا؟':(t.flSame==='no'&&!(t.flGoN||'').trim())?'اكتب اسم طيران الذهاب':(t.flSame==='no'&&!(t.flBackN||'').trim())?'اكتب اسم طيران العودة':!t.flGo?'الذهاب مباشر ولا ترانزيت؟':!t.flBack?'العودة مباشر ولا ترانزيت؟':!t.flW||(t.flW==='x'&&!(t.flWX||'').trim())?'حدد الوزن':true,stay:()=>1}},
+  const WT=[['30','30 كيلو'],['20','20 كيلو'],['x','غيره']],one=t.flSame==='yes';
+  if(t.flSame){if(one)b+=`<label class="f">الطيران مباشر ولا ترانزيت؟</label>`+opt(P+'flGo',DT,0,1)+`<label class="f">الوزن كم كيلو؟</label>`+opt(P+'flW',WT,0,1)+(t.flW==='x'?field(P+'flWX','مثال: 23 كيلو'):'');
+  else b+=`<label class="f">طيران الذهاب مباشر ولا ترانزيت؟</label>`+opt(P+'flGo',DT,0,1)+`<label class="f">طيران العودة مباشر ولا ترانزيت؟</label>`+opt(P+'flBack',DT,0,1)+`<label class="f">وزن الذهاب كم كيلو؟</label>`+opt(P+'flW',WT,0,1)+(t.flW==='x'?field(P+'flWX','مثال: 23 كيلو'):'')+`<label class="f">وزن العودة كم كيلو؟</label>`+opt(P+'flWB',WT,0,1)+(t.flWB==='x'?field(P+'flWBX','مثال: 23 كيلو'):'');}
+  return{h:'الطيران؟',b,ok:()=>!t.flSame?'طيران الذهاب نفس العودة ولا لا؟':(t.flSame==='no'&&!(t.flGoN||'').trim())?'اكتب اسم طيران الذهاب':(t.flSame==='no'&&!(t.flBackN||'').trim())?'اكتب اسم طيران العودة':!t.flGo?'الذهاب مباشر ولا ترانزيت؟':!one&&!t.flBack?'العودة مباشر ولا ترانزيت؟':!t.flW||(t.flW==='x'&&!(t.flWX||'').trim())?'حدد وزن الذهاب':!one&&!t.flWB||!one&&(t.flWB==='x'&&!(t.flWBX||'').trim())?'حدد وزن العودة':true,stay:()=>1}},
  ft:i=>{const t=S.trips[i];return{h:'أوقات وأرقام الرحلات؟',b:opt(T(i)+'ft',[['saved','نفس المعتادة'],['sys','من السيستم'],['later','تتحدد بعدين'],['x','بكتبها']])+(t.ft==='x'?`<label class="f">اكتبها</label>${area(T(i)+'ftX','ذهاب: ...\nعودة: ...')}`:''),ok:()=>(t.ft)?true:'اختار وحدة',stay:v=>v==='x'}},
  prg:i=>{const t=S.trips[i];return{h:'البرنامج اليومي للرحلة؟',b:opt(T(i)+'prg',[['sys','من السيستم'],['saved','نفس المعتاد لهالوجهة'],['x','بكتبه'],['none','بدون']])+(t.prg==='x'?`<label class="f">اكتب البرنامج</label>${area(T(i)+'prgX','اليوم 1: ...\nاليوم 2: ...')}`:''),ok:()=>(t.prg)?true:'اختار وحدة',stay:v=>v==='x'}},
  trtu:i=>({h:'المواصلات والجولات السياحية مرتبطة ببعض ولا منفصلة؟',b:opt(T(i)+'trtu',[['link','مرتبطة ببعض','سؤال واحد لهم الاثنين'],['sep','منفصلة','كل وحدة بسؤالها']]),ok:()=>(S.trips[i].trtu)?true:'اختار وحدة'}),
@@ -207,8 +208,8 @@ function ans(id,i){const t=S.trips[i];switch(id){
  case'days':return /^\d+$/.test(t.days)?t.days+' أيام':t.days;
  case'prices':return priceLines(t);case'nights':{const c=cities(t);return c.some((_,k)=>t['nt'+k])?c.map((x,k)=>(t['nt'+k]||'؟')+' ليالي '+x).join('، '):t.nights||'—'}
  case'trtu':return t.trtu==='link'?'مرتبطة ببعض':'منفصلة';
- case'fl':{if(!t.flSame)return t.fl==='x'?t.flX:t.fl==='مباشر 30'?'طيران مباشر، 30 كيلو':'دولي وداخلي، 20 كيلو';const w=t.flW==='x'?t.flWX:t.flW+' كيلو',g=(t.flGoN||'').trim(),r=(t.flBackN||'').trim();
-  return t.flSame==='yes'?'نفس الطيران ذهاب وعودة'+(g?' ('+g+')':'')+'\nالذهاب: '+t.flGo+'\nالعودة: '+t.flBack+'\nالوزن: '+w:'الذهاب: '+g+'، '+t.flGo+'\nالعودة: '+r+'، '+t.flBack+'\nالوزن: '+w}
+ case'fl':{if(!t.flSame)return t.fl==='x'?t.flX:t.fl==='مباشر 30'?'طيران مباشر، 30 كيلو':'دولي وداخلي، 20 كيلو';const wg=t.flW==='x'?t.flWX:t.flW+' كيلو',wb=t.flWB&&t.flSame!=='yes'?(t.flWB==='x'?t.flWBX:t.flWB+' كيلو'):wg,w='ذهاب '+wg+'، عودة '+wb,g=(t.flGoN||'').trim(),r=(t.flBackN||'').trim();
+  return t.flSame==='yes'?'نفس الطيران ذهاب وعودة'+(g?' ('+g+')':'')+'\nالطيران: '+t.flGo+'\nالوزن: '+wg:'الذهاب: '+g+'، '+t.flGo+'\nالعودة: '+r+'، '+t.flBack+'\nالوزن: '+w}
  case'ft':return{saved:'نفس المعتادة',sys:'من السيستم',later:'تتحدد بعدين'}[t.ft]||t.ftX;
  case'prg':return{sys:'من السيستم',saved:'نفس المعتاد لهالوجهة',none:'بدون'}[t.prg]||t.prgX;
  default:if(id.startsWith('inc_')){const c=(t.inc||{})[id.slice(4)]||{};return c.s==='yes'?'شامل':c.s==='no'?(c.m==='price'?'مو شامل، بسعر '+c.p+' دينار = '+sar(c.p)+' للشخص ('+(c.req==='req'?'إلزامي':'اختياري')+')':'مو شامل، بدون'):'؟'}
