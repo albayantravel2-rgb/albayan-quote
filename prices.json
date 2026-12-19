@@ -342,6 +342,29 @@
        "singleDiff": 80
       }
      }
+    },
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-16",
+      "2027-01-23"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2990,
+       "childBed": 2890,
+       "childNoBed": 2290,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 299,
+       "childBed": 289,
+       "childNoBed": 229,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
     }
    ]
   },
@@ -398,6 +421,50 @@
        "childNoBed": 180,
        "infant": 80,
        "singleDiff": 81
+      }
+     }
+    },
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-02"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2290,
+       "childBed": 2190,
+       "childNoBed": 1590,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 229,
+       "childBed": 219,
+       "childNoBed": 159,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    },
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-09"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2890,
+       "childBed": 2790,
+       "childNoBed": 2190,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 289,
+       "childBed": 279,
+       "childNoBed": 219,
+       "infant": 80,
+       "singleDiff": 80
       }
      }
     }
@@ -700,6 +767,818 @@
    "seats": 10,
    "hot": true,
    "title": "طرابزون 7 أيام — عروض 5 ساعات حصرية"
+  },
+  {
+   "id": "tzx-oxseya-bah",
+   "dest": "طرابزون",
+   "hotel": "فندق أوكسيا",
+   "from": "البحرين",
+   "airline": "Pegasus",
+   "days": [
+    7
+   ],
+   "comm": {},
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-16",
+      "2027-01-23"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2700,
+       "childBed": 2600,
+       "childNoBed": 2000,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 270,
+       "childBed": 260,
+       "childNoBed": 200,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tzx-aselia-dmm",
+   "dest": "طرابزون",
+   "hotel": "فندق اسيليا",
+   "from": "الدمام",
+   "airline": "AJet",
+   "days": [
+    7
+   ],
+   "comm": {},
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-02"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2490,
+       "childBed": 2390,
+       "childNoBed": 1790,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 249,
+       "childBed": 239,
+       "childNoBed": 179,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    },
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-09"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 3100,
+       "childBed": 3000,
+       "childNoBed": 2400,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 310,
+       "childBed": 300,
+       "childNoBed": 240,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ist-windham",
+   "dest": "إسطنبول",
+   "hotel": "فندق ويندهام",
+   "from": "البحرين",
+   "airline": "AJet",
+   "days": [
+    7
+   ],
+   "weekday": 6,
+   "comm": {},
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-02",
+      "2027-01-09",
+      "2027-01-16",
+      "2027-01-23"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2990,
+       "childBed": 2890,
+       "childNoBed": 2290,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 299,
+       "childBed": 289,
+       "childNoBed": 229,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ist-eco-5",
+   "dest": "إسطنبول",
+   "hotel": "فندق دورا (اقتصادي)",
+   "from": "البحرين",
+   "airline": "AJet",
+   "days": [
+    5
+   ],
+   "comm": {},
+   "toursOpt": {
+    "sar": 310,
+    "bhd": 31,
+    "minAge": 2
+   },
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-31"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 1350,
+       "childBed": 1250,
+       "childNoBed": 650,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 135,
+       "childBed": 125,
+       "childNoBed": 65,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ist-eco-7",
+   "dest": "إسطنبول",
+   "hotel": "فندق دورا (اقتصادي)",
+   "from": "البحرين",
+   "airline": "AJet",
+   "days": [
+    7
+   ],
+   "comm": {},
+   "toursOpt": {
+    "sar": 310,
+    "bhd": 31,
+    "minAge": 2
+   },
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-31"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 1590,
+       "childBed": 1490,
+       "childNoBed": 890,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 159,
+       "childBed": 149,
+       "childNoBed": 89,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ist-eco-8",
+   "dest": "إسطنبول",
+   "hotel": "فندق دورا (اقتصادي)",
+   "from": "البحرين",
+   "airline": "AJet",
+   "days": [
+    8
+   ],
+   "comm": {},
+   "toursOpt": {
+    "sar": 310,
+    "bhd": 31,
+    "minAge": 2
+   },
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-31"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 1690,
+       "childBed": 1590,
+       "childNoBed": 990,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 169,
+       "childBed": 159,
+       "childNoBed": 99,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ist-eco-9",
+   "dest": "إسطنبول",
+   "hotel": "فندق دورا (اقتصادي)",
+   "from": "البحرين",
+   "airline": "AJet",
+   "days": [
+    9
+   ],
+   "comm": {},
+   "toursOpt": {
+    "sar": 310,
+    "bhd": 31,
+    "minAge": 2
+   },
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-31"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 1790,
+       "childBed": 1690,
+       "childNoBed": 1090,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 179,
+       "childBed": 169,
+       "childNoBed": 109,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "evn-eco-6",
+   "dest": "أرمينيا",
+   "hotel": "فنادق راقية (اقتصادي)",
+   "from": "البحرين",
+   "airline": "FlyOne · العربية للطيران",
+   "days": [
+    6
+   ],
+   "comm": {},
+   "toursOpt": {
+    "sar": 310,
+    "bhd": 31,
+    "minAge": 2
+   },
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-29"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 1990,
+       "childBed": 1890,
+       "childNoBed": 1290,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 199,
+       "childBed": 189,
+       "childNoBed": 129,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "evn-eco-7",
+   "dest": "أرمينيا",
+   "hotel": "فنادق راقية (اقتصادي)",
+   "from": "البحرين",
+   "airline": "FlyOne · العربية للطيران",
+   "days": [
+    7
+   ],
+   "comm": {},
+   "toursOpt": {
+    "sar": 310,
+    "bhd": 31,
+    "minAge": 2
+   },
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-29"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2100,
+       "childBed": 2000,
+       "childNoBed": 1400,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 210,
+       "childBed": 200,
+       "childNoBed": 140,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "evn-eco-8",
+   "dest": "أرمينيا",
+   "hotel": "فنادق راقية (اقتصادي)",
+   "from": "البحرين",
+   "airline": "FlyOne · العربية للطيران",
+   "days": [
+    8
+   ],
+   "comm": {},
+   "toursOpt": {
+    "sar": 310,
+    "bhd": 31,
+    "minAge": 2
+   },
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-29"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2190,
+       "childBed": 2090,
+       "childNoBed": 1490,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 219,
+       "childBed": 209,
+       "childNoBed": 149,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "evn-tbs-8",
+   "dest": "أرمينيا - جورجيا",
+   "hotel": "يريفان (4 ليالي) + تبليسي (3 ليالي)",
+   "from": "البحرين",
+   "airline": "FlyOne · العربية للطيران",
+   "days": [
+    8
+   ],
+   "comm": {},
+   "toursOpt": {
+    "sar": 310,
+    "bhd": 31,
+    "minAge": 2
+   },
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-29"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2590,
+       "childBed": 2490,
+       "childNoBed": 1890,
+       "infant": 900,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 259,
+       "childBed": 249,
+       "childNoBed": 189,
+       "infant": 90,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "evn-tbs-9",
+   "dest": "أرمينيا - جورجيا",
+   "hotel": "يريفان (5 ليالي) + تبليسي (3 ليالي)",
+   "from": "البحرين",
+   "airline": "FlyOne · العربية للطيران",
+   "days": [
+    9
+   ],
+   "comm": {},
+   "toursOpt": {
+    "sar": 310,
+    "bhd": 31,
+    "minAge": 2
+   },
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-29"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2690,
+       "childBed": 2590,
+       "childNoBed": 1990,
+       "infant": 900,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 269,
+       "childBed": 259,
+       "childNoBed": 199,
+       "infant": 90,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "evn-tbs-10",
+   "dest": "أرمينيا - جورجيا",
+   "hotel": "يريفان (5 ليالي) + تبليسي (4 ليالي)",
+   "from": "البحرين",
+   "airline": "FlyOne · العربية للطيران",
+   "days": [
+    10
+   ],
+   "comm": {},
+   "toursOpt": {
+    "sar": 310,
+    "bhd": 31,
+    "minAge": 2
+   },
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-29"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2790,
+       "childBed": 2690,
+       "childNoBed": 2090,
+       "infant": 900,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 279,
+       "childBed": 269,
+       "childNoBed": 209,
+       "infant": 90,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tzx-ist-dmm-8",
+   "dest": "طرابزون - إسطنبول",
+   "hotel": "فنادق مميزة: طرابزون (4 ليالي) + إسطنبول (3 ليالي) — العودة للدمام",
+   "from": "البحرين",
+   "airline": "AJet",
+   "days": [
+    8
+   ],
+   "comm": {},
+   "toursOpt": {
+    "sar": 310,
+    "bhd": 31,
+    "minAge": 2
+   },
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-30"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 1990,
+       "childBed": 1890,
+       "childNoBed": 1290,
+       "infant": 900,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 199,
+       "childBed": 189,
+       "childNoBed": 129,
+       "infant": 90,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tzx-ist-dmm-9",
+   "dest": "طرابزون - إسطنبول",
+   "hotel": "فنادق مميزة: طرابزون (5 ليالي) + إسطنبول (3 ليالي) — العودة للدمام",
+   "from": "البحرين",
+   "airline": "AJet",
+   "days": [
+    9
+   ],
+   "comm": {},
+   "toursOpt": {
+    "sar": 310,
+    "bhd": 31,
+    "minAge": 2
+   },
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-30"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2100,
+       "childBed": 2000,
+       "childNoBed": 1400,
+       "infant": 900,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 210,
+       "childBed": 200,
+       "childNoBed": 140,
+       "infant": 90,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tzx-ist-dmm-10",
+   "dest": "طرابزون - إسطنبول",
+   "hotel": "فنادق مميزة: طرابزون (6 ليالي) + إسطنبول (3 ليالي) — العودة للدمام",
+   "from": "البحرين",
+   "airline": "AJet",
+   "days": [
+    10
+   ],
+   "comm": {},
+   "toursOpt": {
+    "sar": 310,
+    "bhd": 31,
+    "minAge": 2
+   },
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-30"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2290,
+       "childBed": 2190,
+       "childNoBed": 1590,
+       "infant": 900,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 229,
+       "childBed": 219,
+       "childNoBed": 159,
+       "infant": 90,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ist-ruh-8",
+   "dest": "إسطنبول - الرياض",
+   "hotel": "فنادق مميزة: إسطنبول (6 ليالي) + الرياض (ليلة)",
+   "from": "البحرين",
+   "airline": "AJet",
+   "days": [
+    8
+   ],
+   "comm": {},
+   "toursOpt": {
+    "sar": 310,
+    "bhd": 31,
+    "minAge": 2
+   },
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-30"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 1990,
+       "childBed": 1890,
+       "childNoBed": 1290,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 199,
+       "childBed": 189,
+       "childNoBed": 129,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ist-ruh-9",
+   "dest": "إسطنبول - الرياض",
+   "hotel": "فنادق مميزة: إسطنبول (7 ليالي) + الرياض (ليلة)",
+   "from": "البحرين",
+   "airline": "AJet",
+   "days": [
+    9
+   ],
+   "comm": {},
+   "toursOpt": {
+    "sar": 310,
+    "bhd": 31,
+    "minAge": 2
+   },
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-30"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2100,
+       "childBed": 2000,
+       "childNoBed": 1400,
+       "infant": 800,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 210,
+       "childBed": 200,
+       "childNoBed": 140,
+       "infant": 80,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tzx-ist-ruh-9",
+   "dest": "طرابزون - إسطنبول - الرياض",
+   "hotel": "إسطنبول (3 ليالي) + طرابزون (4 ليالي) + الرياض (ليلة)",
+   "from": "البحرين",
+   "airline": "AJet",
+   "days": [
+    9
+   ],
+   "comm": {},
+   "toursOpt": {
+    "sar": 310,
+    "bhd": 31,
+    "minAge": 2
+   },
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-30"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2190,
+       "childBed": 2090,
+       "childNoBed": 1490,
+       "infant": 900,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 219,
+       "childBed": 209,
+       "childNoBed": 149,
+       "infant": 90,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tzx-ist-ruh-10",
+   "dest": "طرابزون - إسطنبول - الرياض",
+   "hotel": "طرابزون (5 ليالي) + إسطنبول (3 ليالي) + الرياض (ليلة)",
+   "from": "البحرين",
+   "airline": "AJet",
+   "days": [
+    10
+   ],
+   "comm": {},
+   "toursOpt": {
+    "sar": 310,
+    "bhd": 31,
+    "minAge": 2
+   },
+   "seasons": [
+    {
+     "month": "2027-01",
+     "dates": [
+      "2027-01-30"
+     ],
+     "prices": {
+      "sar": {
+       "adult": 2290,
+       "childBed": 2190,
+       "childNoBed": 1590,
+       "infant": 900,
+       "singleDiff": 800
+      },
+      "bhd": {
+       "adult": 229,
+       "childBed": 219,
+       "childNoBed": 159,
+       "infant": 90,
+       "singleDiff": 80
+      }
+     }
+    }
+   ]
   }
  ],
  "promoLabel": "عروض 5 ساعات حصرية"
