@@ -1,6 +1,58 @@
 {
  "trips": [
   {
+   "id": "hot-tzx-queens-20261226",
+   "hot": true,
+   "title": "آخر المقاعد — طرابزون 26 ديسمبر",
+   "airport": "DMM",
+   "dest": "طرابزون",
+   "hotel": "فندق ذا كوينز (The Queens Suite)",
+   "from": "الدمام",
+   "airline": "AJet",
+   "days": [
+    7
+   ],
+   "weight": 30,
+   "weekday": 6,
+   "seasons": [
+    {
+     "month": "2026-12",
+     "dates": [
+      "2026-12-26"
+     ],
+     "prices": {
+      "bhd": {
+       "adult": 99,
+       "childBed": 99,
+       "childNoBed": 90,
+       "infant": 80,
+       "singleDiff": 80,
+       "t_adult": 31,
+       "t_childBed": 31,
+       "t_childNoBed": 31
+      },
+      "sar": {
+       "adult": 990,
+       "childBed": 990,
+       "childNoBed": 900,
+       "infant": 800,
+       "singleDiff": 800,
+       "t_adult": 310,
+       "t_childBed": 310,
+       "t_childNoBed": 310
+      }
+     }
+    }
+   ],
+   "comm": {},
+   "tours": 31,
+   "toursMand": true,
+   "eid": false,
+   "extras": [],
+   "note": "المواصلات والجولات السياحية إلزامية 310 ريال (31 د.ب) للشخص · وزن 30 كيلو",
+   "noBreakfast": false
+  },
+  {
    "id": "hot-tzx-fire-20261212",
    "hot": true,
    "title": "عرض نار وشرار — طرابزون 12 ديسمبر",
